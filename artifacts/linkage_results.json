@@ -1,0 +1,32 @@
+{
+  "dataset": {
+    "documents": 100,
+    "subjects": 25,
+    "seed": 20261205
+  },
+  "profile_labels": [
+    "DATE",
+    "DISEASE",
+    "EVENT",
+    "HOSPITAL",
+    "LOCATION",
+    "OCCUPATION"
+  ],
+  "configurations": {
+    "regex_dictionary_direct_only": {
+      "document_top1_accuracy": 1.0,
+      "document_topk_accuracy": 1.0,
+      "document_mrr": 1.0,
+      "subject_trir": 1.0,
+      "candidate_subjects": 25.0
+    },
+    "gold_direct_and_context": {
+      "document_top1_accuracy": 0.04,
+      "document_topk_accuracy": 0.2,
+      "document_mrr": 0.15263832711014028,
+      "subject_trir": 0.04,
+      "candidate_subjects": 25.0
+    }
+  },
+  "interpretation": "Controlled synthetic profile-linkage attack; not a population-level real-world re-identification estimate."
+}
