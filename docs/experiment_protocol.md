@@ -47,11 +47,17 @@ pip install -e ".[local]"
 python scripts/run_local_llm.py --subjects 5 --docs-per-subject 2
 ```
 
-## 내일 실행할 로컬 LLM 조건
+## 내일 실행할 Ollama 조건
 
-- primary: `Qwen/Qwen2.5-3B-Instruct`
-- CPU smoke test: `Qwen/Qwen2.5-1.5B-Instruct`
+- primary: `llama3.1:8b`, `llama3-groq-tool-use:8b`
+- supplementary: `qwen2.5:14b`
 - LLM 출력: `{ "entities": [{"label": "...", "text": "..."}] }`
 - 모델 offset은 신뢰하지 않고, 반환된 문자열을 원문에 deterministic하게 재정렬
 - 가명 생성: LLM이 아닌 `PseudonymVault`
 - raw private text: 외부 API로 전송하지 않음
+
+```powershell
+python scripts/run_ollama_compare.py `
+  --models llama3.1:8b,llama3-groq-tool-use:8b,qwen2.5:14b `
+  --subjects 5 --docs-per-subject 2
+```

@@ -15,25 +15,26 @@
 
 ## 로컬 LLM 설정
 
-주요 생성형 detector는 `Qwen/Qwen2.5-3B-Instruct`로 고정합니다. Qwen은 한국어를
-포함한 다국어 instruction 모델이며, 이 실험에서는 LLM이 원문 span과 label만 반환하고
-실제 치환은 `PseudonymVault`가 수행합니다. 따라서 LLM이 가명을 직접 생성하는 방식과
-detector–vault 분리 방식을 비교할 수 있습니다.
+기본 생성형 detector는 Ollama에 설치된 모델을 사용합니다. 현재 비교 후보는
+`llama3.1:8b`, `llama3-groq-tool-use:8b`, `qwen2.5:14b`입니다. 이 실험에서는
+LLM이 원문 span과 label만 반환하고 실제 치환은 `PseudonymVault`가 수행합니다.
+따라서 모델별 탐지 성능과 detector–vault 분리 방식의 효과를 비교할 수 있습니다.
 
 ```powershell
-pip install -e ".[local]"
-python scripts/run_local_llm.py --subjects 5 --docs-per-subject 2
+python scripts/run_ollama_compare.py --subjects 5 --docs-per-subject 2
 ```
 
-현재 환경처럼 CUDA를 사용할 수 없는 경우에는 3B 모델 다운로드·CPU 추론이 매우 느릴
-수 있습니다. GPU 환경에서는 다음과 같이 4-bit 실행을 사용할 수 있습니다.
+Ollama가 실행 중이어야 하며 모델별 오류는 결과 JSON에 기록되어 비교가 중단되지 않습니다.
+주 비교는 8B 모델로 하고, `qwen2.5:14b`는 GPU 메모리와 실행시간을 고려한 보조
+품질 기준점으로 취급합니다.
 
 ```powershell
-python scripts/run_local_llm.py --load-in-4bit
+ollama serve
+ollama list
 ```
 
-CPU smoke test가 필요하면 `--model Qwen/Qwen2.5-1.5B-Instruct`를 사용하되, 논문의
-주요 결과는 3B 모델과 모델 revision을 고정해 보고합니다.
+Hugging Face 모델을 직접 로컬 실행하는 adapter도 `run_local_llm.py`에 남겨 두었지만,
+현재 실험의 기본 경로는 Ollama입니다.
 
 ## 실행
 
