@@ -1,0 +1,103 @@
+{
+  "dataset": {
+    "documents": 100,
+    "subjects": 25,
+    "seed": 20261205
+  },
+  "configurations": {
+    "regex_direct_only": {
+      "span": {
+        "micro_precision": 1.0,
+        "micro_recall": 0.37593984962406013,
+        "micro_f1": 0.5464480874316939,
+        "true_positive": 300.0,
+        "false_positive": 0.0,
+        "false_negative": 498.0,
+        "DATE.precision": 1.0,
+        "DATE.recall": 1.0,
+        "DATE.f1": 1.0,
+        "DISEASE.precision": 0.0,
+        "DISEASE.recall": 0.0,
+        "DISEASE.f1": 0.0,
+        "EMAIL.precision": 1.0,
+        "EMAIL.recall": 1.0,
+        "EMAIL.f1": 1.0,
+        "EVENT.precision": 0.0,
+        "EVENT.recall": 0.0,
+        "EVENT.f1": 0.0,
+        "HOSPITAL.precision": 0.0,
+        "HOSPITAL.recall": 0.0,
+        "HOSPITAL.f1": 0.0,
+        "LOCATION.precision": 0.0,
+        "LOCATION.recall": 0.0,
+        "LOCATION.f1": 0.0,
+        "OCCUPATION.precision": 0.0,
+        "OCCUPATION.recall": 0.0,
+        "OCCUPATION.f1": 0.0,
+        "PERSON.precision": 0.0,
+        "PERSON.recall": 0.0,
+        "PERSON.f1": 0.0,
+        "PHONE.precision": 1.0,
+        "PHONE.recall": 1.0,
+        "PHONE.f1": 1.0
+      },
+      "masking": {
+        "direct_identifier_residual_rate": 0.3333333333333333,
+        "all_entity_removal_rate": 0.2506265664160401,
+        "direct_identifier_occurrences": 300.0
+      },
+      "consistency": {
+        "same_entity_pseudonym_consistency": 0.6666666666666666,
+        "pseudonym_collision_rate": 0.0
+      },
+      "vault_entries": 75
+    },
+    "regex_plus_dictionary": {
+      "span": {
+        "micro_precision": 1.0,
+        "micro_recall": 0.8032581453634086,
+        "micro_f1": 0.8908964558721335,
+        "true_positive": 641.0,
+        "false_positive": 0.0,
+        "false_negative": 157.0,
+        "DATE.precision": 1.0,
+        "DATE.recall": 1.0,
+        "DATE.f1": 1.0,
+        "DISEASE.precision": 0.0,
+        "DISEASE.recall": 0.0,
+        "DISEASE.f1": 0.0,
+        "EMAIL.precision": 1.0,
+        "EMAIL.recall": 1.0,
+        "EMAIL.f1": 1.0,
+        "EVENT.precision": 0.0,
+        "EVENT.recall": 0.0,
+        "EVENT.f1": 0.0,
+        "HOSPITAL.precision": 1.0,
+        "HOSPITAL.recall": 1.0,
+        "HOSPITAL.f1": 1.0,
+        "LOCATION.precision": 1.0,
+        "LOCATION.recall": 1.0,
+        "LOCATION.f1": 1.0,
+        "OCCUPATION.precision": 1.0,
+        "OCCUPATION.recall": 1.0,
+        "OCCUPATION.f1": 1.0,
+        "PERSON.precision": 1.0,
+        "PERSON.recall": 1.0,
+        "PERSON.f1": 1.0,
+        "PHONE.precision": 1.0,
+        "PHONE.recall": 1.0,
+        "PHONE.f1": 1.0
+      },
+      "masking": {
+        "direct_identifier_residual_rate": 0.0,
+        "all_entity_removal_rate": 0.37593984962406013,
+        "direct_identifier_occurrences": 300.0
+      },
+      "consistency": {
+        "same_entity_pseudonym_consistency": 1.0,
+        "pseudonym_collision_rate": 0.0
+      },
+      "vault_entries": 75
+    }
+  }
+}
