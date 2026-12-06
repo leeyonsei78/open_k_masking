@@ -1,0 +1,41 @@
+{
+  "design": {
+    "subjects": 200,
+    "docs_per_subject": 10,
+    "cluster_unit": "subject",
+    "alpha": 0.05,
+    "simulations": 5000,
+    "seed": 20261205,
+    "comparison": "conservative two-arm cluster-level planning simulation"
+  },
+  "endpoint": {
+    "name": "direct_identifier_residual_rate",
+    "baseline": 0.334,
+    "alternative": 0.2,
+    "absolute_reduction": 0.134
+  },
+  "results": [
+    {
+      "icc": 0.1,
+      "power": 0.9986,
+      "baseline_residual": 0.334,
+      "alternative_residual": 0.2,
+      "absolute_reduction": 0.134
+    },
+    {
+      "icc": 0.3,
+      "power": 0.9442,
+      "baseline_residual": 0.334,
+      "alternative_residual": 0.2,
+      "absolute_reduction": 0.134
+    },
+    {
+      "icc": 0.5,
+      "power": 0.8336,
+      "baseline_residual": 0.334,
+      "alternative_residual": 0.2,
+      "absolute_reduction": 0.134
+    }
+  ],
+  "interpretation": "Planning simulation only. It is not a confirmatory p-value and does not replace a preregistered analysis or observed confidence interval."
+}

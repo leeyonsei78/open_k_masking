@@ -16,6 +16,9 @@ SUPPORTED_LABELS = frozenset(
         "EMAIL",
         "DATE",
         "PATIENT_ID",
+        "RESIDENT_ID",
+        "ACCOUNT_NUMBER",
+        "BIRTH_DATE",
         "ADDRESS",
         "HOSPITAL",
         "LOCATION",
@@ -26,11 +29,25 @@ SUPPORTED_LABELS = frozenset(
 )
 
 
-def build_prompt(text: str) -> str:
-    labels = ", ".join(sorted(SUPPORTED_LABELS))
+def build_prompt(
+    text: str,
+    allowed_labels: Iterable[str] = SUPPORTED_LABELS,
+    *,
+    include_context: bool = True,
+) -> str:
+    labels = ", ".join(sorted(set(allowed_labels)))
+    if include_context:
+        instruction = (
+            "직접식별자뿐 아니라 날짜, 장소, 직업, 병원, 질환, 사건처럼 "
+            "문맥상 식별위험이 있는 항목도 포함한다."
+        )
+    else:
+        instruction = (
+            "문맥상 준식별자는 무시하고 이름, 연락처, 이메일, 환자번호, "
+            "주소, 생년월일, 주민번호, 계좌번호처럼 직접식별자만 찾는다."
+        )
     return f"""다음 한국어 비정형 임상 텍스트에서 개인정보 또는 재식별에 사용될 수 있는
-개체를 찾아라. 직접식별자뿐 아니라 날짜, 장소, 직업, 병원, 질환, 사건처럼
-문맥상 식별위험이 있는 항목도 포함한다.
+개체를 찾아라. {instruction}
 
 허용 label은 다음뿐이다: {labels}
 

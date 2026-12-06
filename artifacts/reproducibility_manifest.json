@@ -1,0 +1,32 @@
+{
+  "purpose": "Reproducibility manifest; no raw text or vault mapping included.",
+  "python": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+  "package_versions": {
+    "torch": "2.7.1+cpu",
+    "transformers": "4.53.2",
+    "accelerate": "1.9.0",
+    "pytest": "8.3.5"
+  },
+  "cuda": "{'available': False, 'version': None, 'device_count': 0}",
+  "ollama_version": "ollama version is 0.40.21",
+  "ollama_list": "NAME                       ID              SIZE      MODIFIED    \nqwen2.5:14b                7cdf5a0187d5    9.0 GB    4 days ago     \nnomic-embed-text:latest    0a109f422b47    274 MB    2 weeks ago    \nllama3-groq-tool-use:8b    36211dad2b15    4.7 GB    2 weeks ago    \nllama3.1:8b                46e0c10c039e    4.9 GB    2 weeks ago    \ndeepseek-r1-16k:latest     1e1875dac3d8    5.2 GB    2 weeks ago    \ndeepseek-r1:8b             6995872bfe4c    5.2 GB    2 weeks ago    \ndeepseek-coder-v2:16b      63fb193b3a9b    8.9 GB    2 weeks ago    \nqwen14b-16k:latest         d1e7c6ba5057    9.0 GB    4 weeks ago    \nqwen2.5-coder:14b          9ec8897f747e    9.0 GB    4 weeks ago",
+  "network_policy": {
+    "configured_base_url": "http://127.0.0.1:11434",
+    "external_llm_api": false
+  },
+  "file_sha256": {
+    "src/pseudonym_lab/synthetic.py": "a63650e0b8c6302664fac643037bc2aaa144123598a9a0bb0d25121950eeee39",
+    "src/pseudonym_lab/detectors.py": "a2bace15369cacc90e571ad3b9c4094cc4d7e3655e0ced52cd877699d9ebe4b7",
+    "src/pseudonym_lab/llm_detector.py": "3b7a34a31b8099195bce8611be44b1a52b2bbd97a238921e19aa70a5dea4084f",
+    "src/pseudonym_lab/ollama_detector.py": "820ad9a5605e113a46ef7a6d863e38c0fce008196f2a0fa193a49a9f9566988f",
+    "src/pseudonym_lab/pseudonymizer.py": "443963543ff32bf35bfa2455eb148e3cb416f8dc814adc149d3cca700a8db050",
+    "src/pseudonym_lab/metrics.py": "933ff79b12229458ae0f7790cea3957c3c044756f2608ff3fb56abc445d2d067",
+    "src/pseudonym_lab/utility.py": "35673c9b740d52e16dba440538f0440f0bd3a1a8f09f0d4643f92999172f6feb",
+    "scripts/run_scie_experiment.py": "22a8b33ae5fc96871da1fc230beb3f1e02a244acd024aae0fc5f1ec69b661ab0",
+    "scripts/run_detector_comparison.py": "d64c1423723e065329814f16997122206fa81adb398fc10a2e3979a474517198",
+    "docs/experiment_protocol.md": "8c8b0b5a7f0ed9b3a8dcf4b2325cffbdb1a530c3d23c1ea2bc1edf58a7dd3ed4"
+  }
+}

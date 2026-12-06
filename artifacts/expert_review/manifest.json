@@ -1,0 +1,17 @@
+{
+  "documents": 100,
+  "documents_per_stage": 25,
+  "stages": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "seed": 20261205,
+  "split_seed": 20261205,
+  "review_set": "blind_review_set.jsonl",
+  "answer_key": "answer_key.jsonl",
+  "blind_mapping": true,
+  "synthetic_only": true,
+  "note": "The answer key must remain unavailable to the reviewer until annotation is complete."
+}

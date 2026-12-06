@@ -24,6 +24,13 @@ class RegexDetector(Detector):
         # "이다" would otherwise be missed.
         ("EMAIL", r"(?<![A-Za-z0-9_.-])[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+(?![A-Za-z0-9_.-])"),
         ("PHONE", r"(?<!\d)01[016789][-\s]?\d{3,4}[-\s]?\d{4}(?!\d)"),
+        ("RESIDENT_ID", r"(?<!\d)\d{6}-[78]\d{6}(?!\d)"),
+        (
+            "ACCOUNT_NUMBER",
+            r"(?<!\d)(?!01[016789]-)\d{3}-\d{4}-\d{4}(?!\d)",
+        ),
+        ("PATIENT_ID", r"(?<![A-Za-z0-9])PT-\d{6}(?![A-Za-z0-9])"),
+        ("BIRTH_DATE", r"(?<!\d)19\d{2}[-./]\d{1,2}[-./]\d{1,2}(?!\d)"),
         ("DATE", r"(?<!\d)20\d{2}[-./]\d{1,2}[-./]\d{1,2}(?!\d)"),
     )
 
@@ -56,7 +63,15 @@ class DictionaryDetector(Detector):
 
     def __init__(self, documents: Sequence[Document], labels: Iterable[str] | None = None) -> None:
         allowed = set(labels) if labels is not None else {
-            "PERSON", "HOSPITAL", "LOCATION", "OCCUPATION"
+            "PERSON",
+            "HOSPITAL",
+            "LOCATION",
+            "OCCUPATION",
+            "ADDRESS",
+            "BIRTH_DATE",
+            "PATIENT_ID",
+            "RESIDENT_ID",
+            "ACCOUNT_NUMBER",
         }
         self._entries: dict[str, set[str]] = {}
         for document in documents:
@@ -92,7 +107,16 @@ def merge_spans(*span_groups: Iterable[DetectedSpan]) -> tuple[DetectedSpan, ...
             candidates.append((span.start, -(span.end - span.start), priority, span))
     selected: list[DetectedSpan] = []
     occupied: list[tuple[int, int]] = []
-    for _, _, _, span in sorted(candidates):
+    for _, _, _, span in sorted(
+        candidates,
+        key=lambda item: (
+            item[0],
+            item[1],
+            item[2],
+            item[3].label,
+            item[3].text,
+        ),
+    ):
         if any(span.start < end and start < span.end for start, end in occupied):
             continue
         selected.append(span)

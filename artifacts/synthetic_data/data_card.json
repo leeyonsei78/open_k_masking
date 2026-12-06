@@ -1,0 +1,5501 @@
+{
+  "name": "Korean synthetic unstructured-text pseudonymization corpus",
+  "version": "0.1.0",
+  "license_note": "Research artifact; confirm repository license before publication.",
+  "data_type": "fully synthetic",
+  "real_persons_or_records": false,
+  "generation": {
+    "subjects": 200,
+    "docs_per_subject": 10,
+    "seed": 20261205,
+    "split_seed": 20261205,
+    "stages": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "generator": "src/pseudonym_lab/synthetic.py::generate_scie_corpus"
+  },
+  "annotation": {
+    "format": "character offsets over UTF-8 decoded Python strings",
+    "labels": [
+      "ACCOUNT_NUMBER",
+      "ADDRESS",
+      "BIRTH_DATE",
+      "DATE",
+      "DISEASE",
+      "EMAIL",
+      "EVENT",
+      "HOSPITAL",
+      "LOCATION",
+      "OCCUPATION",
+      "PATIENT_ID",
+      "PERSON",
+      "PHONE",
+      "RESIDENT_ID"
+    ]
+  },
+  "privacy_safety": {
+    "real_identifiers": false,
+    "external_llm_api": false,
+    "synthetic_identifier_warning": "Resident/account-like strings are generated test patterns and must not be treated as real identifiers."
+  },
+  "stages": {
+    "0": {
+      "documents": 2000,
+      "subjects": 200,
+      "composition": {
+        "complexity_stage": 0,
+        "complexity_stage_description": "Straightforward templates; numeric identifiers remain digit-form.",
+        "documents": 2000,
+        "note_type_counts": {
+          "간호기록": 400,
+          "상담기록": 400,
+          "영상판독": 400,
+          "외래기록": 400,
+          "응급기록": 400
+        },
+        "entity_occurrence_counts": {
+          "ACCOUNT_NUMBER": 2000,
+          "ADDRESS": 2000,
+          "BIRTH_DATE": 2000,
+          "DATE": 2000,
+          "DISEASE": 1600,
+          "EMAIL": 2000,
+          "EVENT": 1600,
+          "HOSPITAL": 2000,
+          "LOCATION": 2000,
+          "OCCUPATION": 800,
+          "PATIENT_ID": 2000,
+          "PERSON": 2000,
+          "PHONE": 2000,
+          "RESIDENT_ID": 2000
+        },
+        "feature_document_counts": {},
+        "feature_document_rates": {},
+        "examples": {},
+        "specification": {
+          "base": {
+            "note_types": "10 balanced template families, shuffled per subject",
+            "entities": "DATE, PERSON, PATIENT_ID, BIRTH_DATE, ADDRESS, HOSPITAL, LOCATION, PHONE, EMAIL, RESIDENT_ID, ACCOUNT_NUMBER, OCCUPATION, DISEASE, EVENT",
+            "repeated_entity_id": "The same subject-level entity is repeated across documents and, for selected templates, multiple times within one document."
+          },
+          "controlled_variations": {
+            "numeric_word_form": "Resident/account digits are rendered as Korean digit words in approximately one third of documents.",
+            "random_spacing": "Between adjacent Korean digit words, a space is inserted with probability 0.38 using the realization seed.",
+            "spelling_noise": "Synthetic surrounding prose receives deterministic typos at document-index modulo 7, 11, and 13 triggers.",
+            "discourse_complexity": "Temporal, contrastive, conditional, negation, and source attribution clauses are added by template family."
+          },
+          "safety": "All identifiers are generated synthetic values; no real resident registration number, bank account, patient, or clinical record is used."
+        }
+      },
+      "data_file": "stage_0.jsonl",
+      "split_file": "stage_0_split.json"
+    },
+    "1": {
+      "documents": 2000,
+      "subjects": 200,
+      "composition": {
+        "complexity_stage": 1,
+        "complexity_stage_description": "Stage 0 plus synthetic spelling noise and Korean digit-word variants with random spacing.",
+        "documents": 2000,
+        "note_type_counts": {
+          "간호기록": 254,
+          "검사결과": 257,
+          "상담기록": 255,
+          "영상판독": 263,
+          "외래기록": 239,
+          "응급기록": 254,
+          "전화상담": 236,
+          "퇴원요약": 242
+        },
+        "entity_occurrence_counts": {
+          "ACCOUNT_NUMBER": 2000,
+          "ADDRESS": 2000,
+          "BIRTH_DATE": 2000,
+          "DATE": 2000,
+          "DISEASE": 1509,
+          "EMAIL": 2000,
+          "EVENT": 1737,
+          "HOSPITAL": 2000,
+          "LOCATION": 2000,
+          "OCCUPATION": 730,
+          "PATIENT_ID": 2000,
+          "PERSON": 2000,
+          "PHONE": 2000,
+          "RESIDENT_ID": 2000
+        },
+        "feature_document_counts": {
+          "numeric_word_form": 667,
+          "random_internal_spacing": 667,
+          "spelling_noise": 503
+        },
+        "feature_document_rates": {
+          "numeric_word_form": 0.3335,
+          "random_internal_spacing": 0.3335,
+          "spelling_noise": 0.2515
+        },
+        "examples": {
+          "numeric_word_form": [
+            {
+              "doc_id": "D000000",
+              "subject_id": "S0000",
+              "note_type": "영상판독",
+              "text": "내원일은 2026-01-01이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구 공공 일공일- 칠공공공 공공공, 계좌번호는 삼삼 삼-일공공 공- 일공공공이다. 검사 의뢰 사유는 고혈압 관련 증상이며, 판독 결과는 담당의에게 전달했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-01-01",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구 공공 일공일- 칠공공공 공공공",
+                  "start": 176,
+                  "end": 194
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼 삼-일공공 공- 일공공공",
+                  "start": 202,
+                  "end": 218
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 232,
+                  "end": 235
+                }
+              ]
+            },
+            {
+              "doc_id": "D000003",
+              "subject_id": "S0000",
+              "note_type": "검사결과",
+              "text": "내원일은 2026-04-04이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료긱관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구공공일공 일- 칠공공공공공공, 계좌번호는 삼삼삼-일 공 공 공 -일공공공이다. 검사 결과상 고혈압 관련 소견이 있어 추적 관찰하며, 야간 근무 중 어지럼이 발생고 기록했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-04-04",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공공일공 일- 칠공공공공공공",
+                  "start": 176,
+                  "end": 192
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼삼-일 공 공 공 -일공공공",
+                  "start": 200,
+                  "end": 217
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 228,
+                  "end": 231
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 251,
+                  "end": 266
+                }
+              ]
+            },
+            {
+              "doc_id": "D000006",
+              "subject_id": "S0000",
+              "note_type": "퇴원요약",
+              "text": "내원일은 2026-07-07이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구공 공 일공일- 칠공 공 공공 공공, 계좌번호는 삼삼삼 -일공공 공- 일공 공공이다. 퇴원 시 주요 진단은 고혈압이며, 입원 중 사건으로 야간 근무 중 어지럼이 발생이 기록되었다. 증상은 호전되었다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-07-07",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공 공 일공일- 칠공 공 공공 공공",
+                  "start": 176,
+                  "end": 196
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼삼 -일공공 공- 일공 공공",
+                  "start": 204,
+                  "end": 221
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 237,
+                  "end": 240
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 254,
+                  "end": 269
+                }
+              ]
+            }
+          ],
+          "random_internal_spacing": [
+            {
+              "doc_id": "D000000",
+              "subject_id": "S0000",
+              "note_type": "영상판독",
+              "text": "내원일은 2026-01-01이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구 공공 일공일- 칠공공공 공공공, 계좌번호는 삼삼 삼-일공공 공- 일공공공이다. 검사 의뢰 사유는 고혈압 관련 증상이며, 판독 결과는 담당의에게 전달했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-01-01",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구 공공 일공일- 칠공공공 공공공",
+                  "start": 176,
+                  "end": 194
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼 삼-일공공 공- 일공공공",
+                  "start": 202,
+                  "end": 218
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 232,
+                  "end": 235
+                }
+              ]
+            },
+            {
+              "doc_id": "D000003",
+              "subject_id": "S0000",
+              "note_type": "검사결과",
+              "text": "내원일은 2026-04-04이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료긱관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구공공일공 일- 칠공공공공공공, 계좌번호는 삼삼삼-일 공 공 공 -일공공공이다. 검사 결과상 고혈압 관련 소견이 있어 추적 관찰하며, 야간 근무 중 어지럼이 발생고 기록했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-04-04",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공공일공 일- 칠공공공공공공",
+                  "start": 176,
+                  "end": 192
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼삼-일 공 공 공 -일공공공",
+                  "start": 200,
+                  "end": 217
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 228,
+                  "end": 231
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 251,
+                  "end": 266
+                }
+              ]
+            },
+            {
+              "doc_id": "D000006",
+              "subject_id": "S0000",
+              "note_type": "퇴원요약",
+              "text": "내원일은 2026-07-07이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구공 공 일공일- 칠공 공 공공 공공, 계좌번호는 삼삼삼 -일공공 공- 일공 공공이다. 퇴원 시 주요 진단은 고혈압이며, 입원 중 사건으로 야간 근무 중 어지럼이 발생이 기록되었다. 증상은 호전되었다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-07-07",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공 공 일공일- 칠공 공 공공 공공",
+                  "start": 176,
+                  "end": 196
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼삼 -일공공 공- 일공 공공",
+                  "start": 204,
+                  "end": 221
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 237,
+                  "end": 240
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 254,
+                  "end": 269
+                }
+              ]
+            }
+          ],
+          "spelling_noise": [
+            {
+              "doc_id": "D000001",
+              "subject_id": "S0000",
+              "note_type": "응급기록",
+              "text": "내원일은 2026-02-02이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락쳐는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 보호자는 환자의 가족이며, 야간 근무 중 어지럼이 발생고 진술했다. 기저질환은 고혈압이다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-02-02",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 230,
+                  "end": 245
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 259,
+                  "end": 262
+                }
+              ]
+            },
+            {
+              "doc_id": "D000003",
+              "subject_id": "S0000",
+              "note_type": "검사결과",
+              "text": "내원일은 2026-04-04이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료긱관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구공공일공 일- 칠공공공공공공, 계좌번호는 삼삼삼-일 공 공 공 -일공공공이다. 검사 결과상 고혈압 관련 소견이 있어 추적 관찰하며, 야간 근무 중 어지럼이 발생고 기록했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-04-04",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공공일공 일- 칠공공공공공공",
+                  "start": 176,
+                  "end": 192
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼삼-일 공 공 공 -일공공공",
+                  "start": 200,
+                  "end": 217
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 228,
+                  "end": 231
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 251,
+                  "end": 266
+                }
+              ]
+            },
+            {
+              "doc_id": "D000008",
+              "subject_id": "S0000",
+              "note_type": "영상판독",
+              "text": "내원일은 2026-09-09이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락쳐는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 검사 의뢰 사유는 고혈압 관련 증상이며, 판독 결과는 담당의에게 전달했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-09-09",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 225,
+                  "end": 228
+                }
+              ]
+            }
+          ]
+        },
+        "specification": {
+          "base": {
+            "note_types": "10 balanced template families, shuffled per subject",
+            "entities": "DATE, PERSON, PATIENT_ID, BIRTH_DATE, ADDRESS, HOSPITAL, LOCATION, PHONE, EMAIL, RESIDENT_ID, ACCOUNT_NUMBER, OCCUPATION, DISEASE, EVENT",
+            "repeated_entity_id": "The same subject-level entity is repeated across documents and, for selected templates, multiple times within one document."
+          },
+          "controlled_variations": {
+            "numeric_word_form": "Resident/account digits are rendered as Korean digit words in approximately one third of documents.",
+            "random_spacing": "Between adjacent Korean digit words, a space is inserted with probability 0.38 using the realization seed.",
+            "spelling_noise": "Synthetic surrounding prose receives deterministic typos at document-index modulo 7, 11, and 13 triggers.",
+            "discourse_complexity": "Temporal, contrastive, conditional, negation, and source attribution clauses are added by template family."
+          },
+          "safety": "All identifiers are generated synthetic values; no real resident registration number, bank account, patient, or clinical record is used."
+        }
+      },
+      "data_file": "stage_1.jsonl",
+      "split_file": "stage_1_split.json"
+    },
+    "2": {
+      "documents": 2000,
+      "subjects": 200,
+      "composition": {
+        "complexity_stage": 2,
+        "complexity_stage_description": "Stage 1 plus temporal, contrastive, conditional, and repeated-mention clauses.",
+        "documents": 2000,
+        "note_type_counts": {
+          "간호기록": 224,
+          "검사결과": 220,
+          "복합경과기록": 217,
+          "상담기록": 226,
+          "영상판독": 237,
+          "외래기록": 220,
+          "응급기록": 225,
+          "전화상담": 218,
+          "퇴원요약": 213
+        },
+        "entity_occurrence_counts": {
+          "ACCOUNT_NUMBER": 2000,
+          "ADDRESS": 2000,
+          "BIRTH_DATE": 2000,
+          "DATE": 2000,
+          "DISEASE": 1556,
+          "EMAIL": 2000,
+          "EVENT": 1763,
+          "HOSPITAL": 2000,
+          "LOCATION": 2000,
+          "OCCUPATION": 881,
+          "PATIENT_ID": 2000,
+          "PERSON": 2000,
+          "PHONE": 2000,
+          "RESIDENT_ID": 2000
+        },
+        "feature_document_counts": {
+          "discourse_complexity": 406,
+          "multi_clause": 217,
+          "negation_or_condition": 217,
+          "numeric_word_form": 667,
+          "random_internal_spacing": 667,
+          "spelling_noise": 500,
+          "temporal_relation": 766
+        },
+        "feature_document_rates": {
+          "discourse_complexity": 0.203,
+          "multi_clause": 0.1085,
+          "negation_or_condition": 0.1085,
+          "numeric_word_form": 0.3335,
+          "random_internal_spacing": 0.3335,
+          "spelling_noise": 0.25,
+          "temporal_relation": 0.383
+        },
+        "examples": {
+          "numeric_word_form": [
+            {
+              "doc_id": "D000000",
+              "subject_id": "S0000",
+              "note_type": "영상판독",
+              "text": "내원일은 2026-01-01이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구 공공 일공일- 칠공공공 공공공, 계좌번호는 삼삼 삼-일공공 공- 일공공공이다. 검사 의뢰 사유는 고혈압 관련 증상이며, 판독 결과는 담당의에게 전달했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-01-01",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구 공공 일공일- 칠공공공 공공공",
+                  "start": 176,
+                  "end": 194
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼 삼-일공공 공- 일공공공",
+                  "start": 202,
+                  "end": 218
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 232,
+                  "end": 235
+                }
+              ]
+            },
+            {
+              "doc_id": "D000003",
+              "subject_id": "S0000",
+              "note_type": "상담기록",
+              "text": "내원일은 2026-04-04이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료긱관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구공공일공 일- 칠공공공공공공, 계좌번호는 삼삼삼-일 공 공 공 -일공공공이다. 상담자는 교사이며, 가족 행사와 관련해 야간 근무 중 어지럼이 발생고 설명했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-04-04",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공공일공 일- 칠공공공공공공",
+                  "start": 176,
+                  "end": 192
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼삼-일 공 공 공 -일공공공",
+                  "start": 200,
+                  "end": 217
+                },
+                {
+                  "entity_id": "S0000:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "교사",
+                  "start": 226,
+                  "end": 228
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 243,
+                  "end": 258
+                }
+              ]
+            },
+            {
+              "doc_id": "D000006",
+              "subject_id": "S0000",
+              "note_type": "간호기록",
+              "text": "내원일은 2026-07-07이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구공 공 일공일- 칠공 공 공공 공공, 계좌번호는 삼삼삼 -일공공 공- 일공 공공이다. 간호 관찰 중 고혈압 증상을 확인했고, 야간 근무 중 어지럼이 발생고 기록했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-07-07",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공 공 일공일- 칠공 공 공공 공공",
+                  "start": 176,
+                  "end": 196
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼삼 -일공공 공- 일공 공공",
+                  "start": 204,
+                  "end": 221
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 233,
+                  "end": 236
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 247,
+                  "end": 262
+                }
+              ]
+            }
+          ],
+          "random_internal_spacing": [
+            {
+              "doc_id": "D000000",
+              "subject_id": "S0000",
+              "note_type": "영상판독",
+              "text": "내원일은 2026-01-01이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구 공공 일공일- 칠공공공 공공공, 계좌번호는 삼삼 삼-일공공 공- 일공공공이다. 검사 의뢰 사유는 고혈압 관련 증상이며, 판독 결과는 담당의에게 전달했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-01-01",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구 공공 일공일- 칠공공공 공공공",
+                  "start": 176,
+                  "end": 194
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼 삼-일공공 공- 일공공공",
+                  "start": 202,
+                  "end": 218
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 232,
+                  "end": 235
+                }
+              ]
+            },
+            {
+              "doc_id": "D000003",
+              "subject_id": "S0000",
+              "note_type": "상담기록",
+              "text": "내원일은 2026-04-04이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료긱관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구공공일공 일- 칠공공공공공공, 계좌번호는 삼삼삼-일 공 공 공 -일공공공이다. 상담자는 교사이며, 가족 행사와 관련해 야간 근무 중 어지럼이 발생고 설명했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-04-04",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공공일공 일- 칠공공공공공공",
+                  "start": 176,
+                  "end": 192
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼삼-일 공 공 공 -일공공공",
+                  "start": 200,
+                  "end": 217
+                },
+                {
+                  "entity_id": "S0000:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "교사",
+                  "start": 226,
+                  "end": 228
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 243,
+                  "end": 258
+                }
+              ]
+            },
+            {
+              "doc_id": "D000006",
+              "subject_id": "S0000",
+              "note_type": "간호기록",
+              "text": "내원일은 2026-07-07이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구공 공 일공일- 칠공 공 공공 공공, 계좌번호는 삼삼삼 -일공공 공- 일공 공공이다. 간호 관찰 중 고혈압 증상을 확인했고, 야간 근무 중 어지럼이 발생고 기록했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-07-07",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공 공 일공일- 칠공 공 공공 공공",
+                  "start": 176,
+                  "end": 196
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼삼 -일공공 공- 일공 공공",
+                  "start": 204,
+                  "end": 221
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 233,
+                  "end": 236
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 247,
+                  "end": 262
+                }
+              ]
+            }
+          ],
+          "spelling_noise": [
+            {
+              "doc_id": "D000001",
+              "subject_id": "S0000",
+              "note_type": "검사결과",
+              "text": "내원일은 2026-02-02이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락쳐는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 검사 결과상 고혈압 관련 소견이 있어 추적 관찰하며, 야간 근무 중 어지럼이 발생고 기록했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-02-02",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 222,
+                  "end": 225
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 245,
+                  "end": 260
+                }
+              ]
+            },
+            {
+              "doc_id": "D000003",
+              "subject_id": "S0000",
+              "note_type": "상담기록",
+              "text": "내원일은 2026-04-04이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료긱관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구공공일공 일- 칠공공공공공공, 계좌번호는 삼삼삼-일 공 공 공 -일공공공이다. 상담자는 교사이며, 가족 행사와 관련해 야간 근무 중 어지럼이 발생고 설명했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-04-04",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공공일공 일- 칠공공공공공공",
+                  "start": 176,
+                  "end": 192
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼삼-일 공 공 공 -일공공공",
+                  "start": 200,
+                  "end": 217
+                },
+                {
+                  "entity_id": "S0000:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "교사",
+                  "start": 226,
+                  "end": 228
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 243,
+                  "end": 258
+                }
+              ]
+            },
+            {
+              "doc_id": "D000008",
+              "subject_id": "S0000",
+              "note_type": "외래기록",
+              "text": "내원일은 2026-09-09이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락쳐는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 직업은 교사이고 고혈압 병력이 있다. 최근에는 야간 근무 중 어지럼이 발생고 증상을 호소했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-09-09",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "교사",
+                  "start": 219,
+                  "end": 221
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 224,
+                  "end": 227
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 241,
+                  "end": 256
+                }
+              ]
+            }
+          ],
+          "discourse_complexity": [
+            {
+              "doc_id": "D000005",
+              "subject_id": "S0000",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-06-06이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 지난 기록과 보호자 진술을 종합하면 고혈압 병력은 있었으나 현재는 호전되었다. 그러나 야간 근무 중 어지럼이 발생 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 교사 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-06-06",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 235,
+                  "end": 238
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 263,
+                  "end": 278
+                },
+                {
+                  "entity_id": "S0000:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "교사",
+                  "start": 312,
+                  "end": 314
+                }
+              ]
+            },
+            {
+              "doc_id": "D000017",
+              "subject_id": "S0001",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-06-18이며, 환자 이가온의 환자번호는 PT-000001이다. 생년월일은 1966-02-02, 주소는 부산 2구 표준로 2길이다. 의료기관은 부산임상센터0001, 부산 2구에 위치한다. 연락처는 010-7001-1001, 이메일은 synthetic0001@example.test이다. 주민번호는 구공 공일공일- 팔공 공공공공 일, 계좌번호는 삼삼 사-일공공일 -일공 공일이다. 지난 기록과 보호자 진술을 종합하면 당뇨병 병력은 있었으나 현재는 호전되었다. 그러나 출장 후 흉부 불편감이 시작 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 간호사 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0001:DATE",
+                  "label": "DATE",
+                  "value": "2026-06-18",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0001:PERSON",
+                  "label": "PERSON",
+                  "value": "이가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0001:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000001",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0001:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1966-02-02",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0001:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "부산 2구 표준로 2길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0001:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "부산임상센터0001",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0001:LOCATION",
+                  "label": "LOCATION",
+                  "value": "부산 2구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0001:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7001-1001",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0001:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0001@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0001:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공 공일공일- 팔공 공공공공 일",
+                  "start": 176,
+                  "end": 194
+                },
+                {
+                  "entity_id": "S0001:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼 사-일공공일 -일공 공일",
+                  "start": 202,
+                  "end": 218
+                },
+                {
+                  "entity_id": "S0001:DISEASE",
+                  "label": "DISEASE",
+                  "value": "당뇨병",
+                  "start": 242,
+                  "end": 245
+                },
+                {
+                  "entity_id": "S0001:EVENT",
+                  "label": "EVENT",
+                  "value": "출장 후 흉부 불편감이 시작",
+                  "start": 270,
+                  "end": 285
+                },
+                {
+                  "entity_id": "S0001:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "간호사",
+                  "start": 319,
+                  "end": 322
+                }
+              ]
+            },
+            {
+              "doc_id": "D000027",
+              "subject_id": "S0002",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-04-01이며, 환자 박가온의 환자번호는 PT-000002이다. 생년월일은 1967-03-03, 주소는 대전 3구 표준로 3길이다. 의료기관은 대전임상센터0002, 대전 3구에 위치한다. 연락처는 010-7002-1002, 이메일은 synthetic0002@example.test이다. 주민번호는 900101-7000002, 계좌번호는 335-1002-1002이다. 지난 기록과 보호자 진술을 종합하면 천식 병력은 있었으나 현재는 호전되었다. 그러나 자녀의 입학식 전날 증상이 악화 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 택배기사 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0002:DATE",
+                  "label": "DATE",
+                  "value": "2026-04-01",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0002:PERSON",
+                  "label": "PERSON",
+                  "value": "박가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0002:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000002",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0002:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1967-03-03",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0002:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "대전 3구 표준로 3길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0002:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "대전임상센터0002",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0002:LOCATION",
+                  "label": "LOCATION",
+                  "value": "대전 3구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0002:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7002-1002",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0002:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0002@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0002:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000002",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0002:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "335-1002-1002",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0002:DISEASE",
+                  "label": "DISEASE",
+                  "value": "천식",
+                  "start": 235,
+                  "end": 237
+                },
+                {
+                  "entity_id": "S0002:EVENT",
+                  "label": "EVENT",
+                  "value": "자녀의 입학식 전날 증상이 악화",
+                  "start": 262,
+                  "end": 279
+                },
+                {
+                  "entity_id": "S0002:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "택배기사",
+                  "start": 313,
+                  "end": 317
+                }
+              ]
+            }
+          ],
+          "negation_or_condition": [
+            {
+              "doc_id": "D000005",
+              "subject_id": "S0000",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-06-06이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 지난 기록과 보호자 진술을 종합하면 고혈압 병력은 있었으나 현재는 호전되었다. 그러나 야간 근무 중 어지럼이 발생 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 교사 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-06-06",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 235,
+                  "end": 238
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 263,
+                  "end": 278
+                },
+                {
+                  "entity_id": "S0000:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "교사",
+                  "start": 312,
+                  "end": 314
+                }
+              ]
+            },
+            {
+              "doc_id": "D000017",
+              "subject_id": "S0001",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-06-18이며, 환자 이가온의 환자번호는 PT-000001이다. 생년월일은 1966-02-02, 주소는 부산 2구 표준로 2길이다. 의료기관은 부산임상센터0001, 부산 2구에 위치한다. 연락처는 010-7001-1001, 이메일은 synthetic0001@example.test이다. 주민번호는 구공 공일공일- 팔공 공공공공 일, 계좌번호는 삼삼 사-일공공일 -일공 공일이다. 지난 기록과 보호자 진술을 종합하면 당뇨병 병력은 있었으나 현재는 호전되었다. 그러나 출장 후 흉부 불편감이 시작 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 간호사 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0001:DATE",
+                  "label": "DATE",
+                  "value": "2026-06-18",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0001:PERSON",
+                  "label": "PERSON",
+                  "value": "이가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0001:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000001",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0001:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1966-02-02",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0001:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "부산 2구 표준로 2길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0001:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "부산임상센터0001",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0001:LOCATION",
+                  "label": "LOCATION",
+                  "value": "부산 2구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0001:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7001-1001",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0001:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0001@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0001:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공 공일공일- 팔공 공공공공 일",
+                  "start": 176,
+                  "end": 194
+                },
+                {
+                  "entity_id": "S0001:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼 사-일공공일 -일공 공일",
+                  "start": 202,
+                  "end": 218
+                },
+                {
+                  "entity_id": "S0001:DISEASE",
+                  "label": "DISEASE",
+                  "value": "당뇨병",
+                  "start": 242,
+                  "end": 245
+                },
+                {
+                  "entity_id": "S0001:EVENT",
+                  "label": "EVENT",
+                  "value": "출장 후 흉부 불편감이 시작",
+                  "start": 270,
+                  "end": 285
+                },
+                {
+                  "entity_id": "S0001:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "간호사",
+                  "start": 319,
+                  "end": 322
+                }
+              ]
+            },
+            {
+              "doc_id": "D000027",
+              "subject_id": "S0002",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-04-01이며, 환자 박가온의 환자번호는 PT-000002이다. 생년월일은 1967-03-03, 주소는 대전 3구 표준로 3길이다. 의료기관은 대전임상센터0002, 대전 3구에 위치한다. 연락처는 010-7002-1002, 이메일은 synthetic0002@example.test이다. 주민번호는 900101-7000002, 계좌번호는 335-1002-1002이다. 지난 기록과 보호자 진술을 종합하면 천식 병력은 있었으나 현재는 호전되었다. 그러나 자녀의 입학식 전날 증상이 악화 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 택배기사 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0002:DATE",
+                  "label": "DATE",
+                  "value": "2026-04-01",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0002:PERSON",
+                  "label": "PERSON",
+                  "value": "박가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0002:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000002",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0002:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1967-03-03",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0002:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "대전 3구 표준로 3길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0002:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "대전임상센터0002",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0002:LOCATION",
+                  "label": "LOCATION",
+                  "value": "대전 3구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0002:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7002-1002",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0002:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0002@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0002:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000002",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0002:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "335-1002-1002",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0002:DISEASE",
+                  "label": "DISEASE",
+                  "value": "천식",
+                  "start": 235,
+                  "end": 237
+                },
+                {
+                  "entity_id": "S0002:EVENT",
+                  "label": "EVENT",
+                  "value": "자녀의 입학식 전날 증상이 악화",
+                  "start": 262,
+                  "end": 279
+                },
+                {
+                  "entity_id": "S0002:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "택배기사",
+                  "start": 313,
+                  "end": 317
+                }
+              ]
+            }
+          ],
+          "temporal_relation": [
+            {
+              "doc_id": "D000005",
+              "subject_id": "S0000",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-06-06이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 지난 기록과 보호자 진술을 종합하면 고혈압 병력은 있었으나 현재는 호전되었다. 그러나 야간 근무 중 어지럼이 발생 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 교사 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-06-06",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 235,
+                  "end": 238
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 263,
+                  "end": 278
+                },
+                {
+                  "entity_id": "S0000:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "교사",
+                  "start": 312,
+                  "end": 314
+                }
+              ]
+            },
+            {
+              "doc_id": "D000008",
+              "subject_id": "S0000",
+              "note_type": "외래기록",
+              "text": "내원일은 2026-09-09이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락쳐는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 직업은 교사이고 고혈압 병력이 있다. 최근에는 야간 근무 중 어지럼이 발생고 증상을 호소했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-09-09",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "교사",
+                  "start": 219,
+                  "end": 221
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 224,
+                  "end": 227
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 241,
+                  "end": 256
+                }
+              ]
+            },
+            {
+              "doc_id": "D000011",
+              "subject_id": "S0001",
+              "note_type": "외래기록",
+              "text": "내원일은 2026-12-12이며, 환자 이가온의 환자번호는 PT-000001이다. 생년월일은 1966-02-02, 주소는 부산 2구 표준로 2길이다. 의료기관은 부산임상센터0001, 부산 2구에 위치한다. 연락처는 010-7001-1001, 이메일은 synthetic0001@example.test이다. 주민번호는 구 공 공일공일-팔공 공공 공공 일, 계좌번호는 삼 삼 사-일공 공일- 일공공일이다. 직업은 간호사이고 당뇨병 병력이 있다. 최근에는 출장 후 흉부 불편감이 시작고 증상을 호소했다.",
+              "entities": [
+                {
+                  "entity_id": "S0001:DATE",
+                  "label": "DATE",
+                  "value": "2026-12-12",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0001:PERSON",
+                  "label": "PERSON",
+                  "value": "이가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0001:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000001",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0001:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1966-02-02",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0001:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "부산 2구 표준로 2길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0001:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "부산임상센터0001",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0001:LOCATION",
+                  "label": "LOCATION",
+                  "value": "부산 2구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0001:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7001-1001",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0001:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0001@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0001:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구 공 공일공일-팔공 공공 공공 일",
+                  "start": 176,
+                  "end": 195
+                },
+                {
+                  "entity_id": "S0001:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼 삼 사-일공 공일- 일공공일",
+                  "start": 203,
+                  "end": 220
+                },
+                {
+                  "entity_id": "S0001:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "간호사",
+                  "start": 228,
+                  "end": 231
+                },
+                {
+                  "entity_id": "S0001:DISEASE",
+                  "label": "DISEASE",
+                  "value": "당뇨병",
+                  "start": 234,
+                  "end": 237
+                },
+                {
+                  "entity_id": "S0001:EVENT",
+                  "label": "EVENT",
+                  "value": "출장 후 흉부 불편감이 시작",
+                  "start": 251,
+                  "end": 266
+                }
+              ]
+            }
+          ],
+          "multi_clause": [
+            {
+              "doc_id": "D000005",
+              "subject_id": "S0000",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-06-06이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 지난 기록과 보호자 진술을 종합하면 고혈압 병력은 있었으나 현재는 호전되었다. 그러나 야간 근무 중 어지럼이 발생 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 교사 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-06-06",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 235,
+                  "end": 238
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 263,
+                  "end": 278
+                },
+                {
+                  "entity_id": "S0000:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "교사",
+                  "start": 312,
+                  "end": 314
+                }
+              ]
+            },
+            {
+              "doc_id": "D000017",
+              "subject_id": "S0001",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-06-18이며, 환자 이가온의 환자번호는 PT-000001이다. 생년월일은 1966-02-02, 주소는 부산 2구 표준로 2길이다. 의료기관은 부산임상센터0001, 부산 2구에 위치한다. 연락처는 010-7001-1001, 이메일은 synthetic0001@example.test이다. 주민번호는 구공 공일공일- 팔공 공공공공 일, 계좌번호는 삼삼 사-일공공일 -일공 공일이다. 지난 기록과 보호자 진술을 종합하면 당뇨병 병력은 있었으나 현재는 호전되었다. 그러나 출장 후 흉부 불편감이 시작 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 간호사 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0001:DATE",
+                  "label": "DATE",
+                  "value": "2026-06-18",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0001:PERSON",
+                  "label": "PERSON",
+                  "value": "이가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0001:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000001",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0001:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1966-02-02",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0001:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "부산 2구 표준로 2길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0001:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "부산임상센터0001",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0001:LOCATION",
+                  "label": "LOCATION",
+                  "value": "부산 2구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0001:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7001-1001",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0001:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0001@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0001:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공 공일공일- 팔공 공공공공 일",
+                  "start": 176,
+                  "end": 194
+                },
+                {
+                  "entity_id": "S0001:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼 사-일공공일 -일공 공일",
+                  "start": 202,
+                  "end": 218
+                },
+                {
+                  "entity_id": "S0001:DISEASE",
+                  "label": "DISEASE",
+                  "value": "당뇨병",
+                  "start": 242,
+                  "end": 245
+                },
+                {
+                  "entity_id": "S0001:EVENT",
+                  "label": "EVENT",
+                  "value": "출장 후 흉부 불편감이 시작",
+                  "start": 270,
+                  "end": 285
+                },
+                {
+                  "entity_id": "S0001:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "간호사",
+                  "start": 319,
+                  "end": 322
+                }
+              ]
+            },
+            {
+              "doc_id": "D000027",
+              "subject_id": "S0002",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-04-01이며, 환자 박가온의 환자번호는 PT-000002이다. 생년월일은 1967-03-03, 주소는 대전 3구 표준로 3길이다. 의료기관은 대전임상센터0002, 대전 3구에 위치한다. 연락처는 010-7002-1002, 이메일은 synthetic0002@example.test이다. 주민번호는 900101-7000002, 계좌번호는 335-1002-1002이다. 지난 기록과 보호자 진술을 종합하면 천식 병력은 있었으나 현재는 호전되었다. 그러나 자녀의 입학식 전날 증상이 악화 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 택배기사 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0002:DATE",
+                  "label": "DATE",
+                  "value": "2026-04-01",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0002:PERSON",
+                  "label": "PERSON",
+                  "value": "박가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0002:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000002",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0002:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1967-03-03",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0002:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "대전 3구 표준로 3길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0002:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "대전임상센터0002",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0002:LOCATION",
+                  "label": "LOCATION",
+                  "value": "대전 3구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0002:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7002-1002",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0002:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0002@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0002:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000002",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0002:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "335-1002-1002",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0002:DISEASE",
+                  "label": "DISEASE",
+                  "value": "천식",
+                  "start": 235,
+                  "end": 237
+                },
+                {
+                  "entity_id": "S0002:EVENT",
+                  "label": "EVENT",
+                  "value": "자녀의 입학식 전날 증상이 악화",
+                  "start": 262,
+                  "end": 279
+                },
+                {
+                  "entity_id": "S0002:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "택배기사",
+                  "start": 313,
+                  "end": 317
+                }
+              ]
+            }
+          ]
+        },
+        "specification": {
+          "base": {
+            "note_types": "10 balanced template families, shuffled per subject",
+            "entities": "DATE, PERSON, PATIENT_ID, BIRTH_DATE, ADDRESS, HOSPITAL, LOCATION, PHONE, EMAIL, RESIDENT_ID, ACCOUNT_NUMBER, OCCUPATION, DISEASE, EVENT",
+            "repeated_entity_id": "The same subject-level entity is repeated across documents and, for selected templates, multiple times within one document."
+          },
+          "controlled_variations": {
+            "numeric_word_form": "Resident/account digits are rendered as Korean digit words in approximately one third of documents.",
+            "random_spacing": "Between adjacent Korean digit words, a space is inserted with probability 0.38 using the realization seed.",
+            "spelling_noise": "Synthetic surrounding prose receives deterministic typos at document-index modulo 7, 11, and 13 triggers.",
+            "discourse_complexity": "Temporal, contrastive, conditional, negation, and source attribution clauses are added by template family."
+          },
+          "safety": "All identifiers are generated synthetic values; no real resident registration number, bank account, patient, or clinical record is used."
+        }
+      },
+      "data_file": "stage_2.jsonl",
+      "split_file": "stage_2_split.json"
+    },
+    "3": {
+      "documents": 2000,
+      "subjects": 200,
+      "composition": {
+        "complexity_stage": 3,
+        "complexity_stage_description": "Stage 2 plus all complex template families, including multi-source referral narratives.",
+        "documents": 2000,
+        "note_type_counts": {
+          "간호기록": 200,
+          "검사결과": 200,
+          "다기관의뢰기록": 200,
+          "복합경과기록": 200,
+          "상담기록": 200,
+          "영상판독": 200,
+          "외래기록": 200,
+          "응급기록": 200,
+          "전화상담": 200,
+          "퇴원요약": 200
+        },
+        "entity_occurrence_counts": {
+          "ACCOUNT_NUMBER": 2000,
+          "ADDRESS": 2000,
+          "BIRTH_DATE": 2000,
+          "DATE": 2000,
+          "DISEASE": 1600,
+          "EMAIL": 2000,
+          "EVENT": 1800,
+          "HOSPITAL": 2000,
+          "LOCATION": 2000,
+          "OCCUPATION": 800,
+          "PATIENT_ID": 2000,
+          "PERSON": 2000,
+          "PHONE": 2000,
+          "RESIDENT_ID": 2000
+        },
+        "feature_document_counts": {
+          "discourse_complexity": 575,
+          "multi_clause": 400,
+          "negation_or_condition": 400,
+          "numeric_word_form": 667,
+          "random_internal_spacing": 667,
+          "spelling_noise": 494,
+          "temporal_relation": 900
+        },
+        "feature_document_rates": {
+          "discourse_complexity": 0.2875,
+          "multi_clause": 0.2,
+          "negation_or_condition": 0.2,
+          "numeric_word_form": 0.3335,
+          "random_internal_spacing": 0.3335,
+          "spelling_noise": 0.247,
+          "temporal_relation": 0.45
+        },
+        "examples": {
+          "numeric_word_form": [
+            {
+              "doc_id": "D000000",
+              "subject_id": "S0000",
+              "note_type": "응급기록",
+              "text": "내원일은 2026-01-01이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구 공공 일공일- 칠공공공 공공공, 계좌번호는 삼삼 삼-일공공 공- 일공공공이다. 보호자는 환자의 가족이며, 야간 근무 중 어지럼이 발생고 진술했다. 기저질환은 고혈압이다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-01-01",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구 공공 일공일- 칠공공공 공공공",
+                  "start": 176,
+                  "end": 194
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼 삼-일공공 공- 일공공공",
+                  "start": 202,
+                  "end": 218
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 237,
+                  "end": 252
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 266,
+                  "end": 269
+                }
+              ]
+            },
+            {
+              "doc_id": "D000003",
+              "subject_id": "S0000",
+              "note_type": "간호기록",
+              "text": "내원일은 2026-04-04이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료긱관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구공공일공 일- 칠공공공공공공, 계좌번호는 삼삼삼-일 공 공 공 -일공공공이다. 간호 관찰 중 고혈압 증상을 확인했고, 야간 근무 중 어지럼이 발생고 기록했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-04-04",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공공일공 일- 칠공공공공공공",
+                  "start": 176,
+                  "end": 192
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼삼-일 공 공 공 -일공공공",
+                  "start": 200,
+                  "end": 217
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 229,
+                  "end": 232
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 243,
+                  "end": 258
+                }
+              ]
+            },
+            {
+              "doc_id": "D000006",
+              "subject_id": "S0000",
+              "note_type": "검사결과",
+              "text": "내원일은 2026-07-07이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구공 공 일공일- 칠공 공 공공 공공, 계좌번호는 삼삼삼 -일공공 공- 일공 공공이다. 검사 결과상 고혈압 관련 소견이 있어 추적 관찰하며, 야간 근무 중 어지럼이 발생고 기록했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-07-07",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공 공 일공일- 칠공 공 공공 공공",
+                  "start": 176,
+                  "end": 196
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼삼 -일공공 공- 일공 공공",
+                  "start": 204,
+                  "end": 221
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 232,
+                  "end": 235
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 255,
+                  "end": 270
+                }
+              ]
+            }
+          ],
+          "random_internal_spacing": [
+            {
+              "doc_id": "D000000",
+              "subject_id": "S0000",
+              "note_type": "응급기록",
+              "text": "내원일은 2026-01-01이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구 공공 일공일- 칠공공공 공공공, 계좌번호는 삼삼 삼-일공공 공- 일공공공이다. 보호자는 환자의 가족이며, 야간 근무 중 어지럼이 발생고 진술했다. 기저질환은 고혈압이다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-01-01",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구 공공 일공일- 칠공공공 공공공",
+                  "start": 176,
+                  "end": 194
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼 삼-일공공 공- 일공공공",
+                  "start": 202,
+                  "end": 218
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 237,
+                  "end": 252
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 266,
+                  "end": 269
+                }
+              ]
+            },
+            {
+              "doc_id": "D000003",
+              "subject_id": "S0000",
+              "note_type": "간호기록",
+              "text": "내원일은 2026-04-04이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료긱관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구공공일공 일- 칠공공공공공공, 계좌번호는 삼삼삼-일 공 공 공 -일공공공이다. 간호 관찰 중 고혈압 증상을 확인했고, 야간 근무 중 어지럼이 발생고 기록했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-04-04",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공공일공 일- 칠공공공공공공",
+                  "start": 176,
+                  "end": 192
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼삼-일 공 공 공 -일공공공",
+                  "start": 200,
+                  "end": 217
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 229,
+                  "end": 232
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 243,
+                  "end": 258
+                }
+              ]
+            },
+            {
+              "doc_id": "D000006",
+              "subject_id": "S0000",
+              "note_type": "검사결과",
+              "text": "내원일은 2026-07-07이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구공 공 일공일- 칠공 공 공공 공공, 계좌번호는 삼삼삼 -일공공 공- 일공 공공이다. 검사 결과상 고혈압 관련 소견이 있어 추적 관찰하며, 야간 근무 중 어지럼이 발생고 기록했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-07-07",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공 공 일공일- 칠공 공 공공 공공",
+                  "start": 176,
+                  "end": 196
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼삼 -일공공 공- 일공 공공",
+                  "start": 204,
+                  "end": 221
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 232,
+                  "end": 235
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 255,
+                  "end": 270
+                }
+              ]
+            }
+          ],
+          "multi_clause": [
+            {
+              "doc_id": "D000001",
+              "subject_id": "S0000",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-02-02이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락쳐는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 지난 기록과 보호자 진술을 종합하면 고혈압 병력은 있었으나 현재는 호전되었다. 그러나 야간 근무 중 어지럼이 발생 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 교사 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-02-02",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 235,
+                  "end": 238
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 263,
+                  "end": 278
+                },
+                {
+                  "entity_id": "S0000:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "교사",
+                  "start": 312,
+                  "end": 314
+                }
+              ]
+            },
+            {
+              "doc_id": "D000007",
+              "subject_id": "S0000",
+              "note_type": "다기관의뢰기록",
+              "text": "내원일은 2026-08-08이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 타 기관 의뢰서와 금일 면담 내용을 대조하면, 고혈압 가능성이 기록되어 있으나 환자는 관련 증상이 없다고 진술했다. 반면 야간 근무 중 어지럼이 발생 이후 재발한 경우에는 추가 검사가 필요하다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-08-08",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 241,
+                  "end": 244
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 283,
+                  "end": 298
+                }
+              ]
+            },
+            {
+              "doc_id": "D000017",
+              "subject_id": "S0001",
+              "note_type": "다기관의뢰기록",
+              "text": "내원일은 2026-06-18이며, 환자 이가온의 환자번호는 PT-000001이다. 생년월일은 1966-02-02, 주소는 부산 2구 표준로 2길이다. 의료기관은 부산임상센터0001, 부산 2구에 위치한다. 연락처는 010-7001-1001, 이메일은 synthetic0001@example.test이다. 주민번호는 구공 공일공일- 팔공 공공공공 일, 계좌번호는 삼삼 사-일공공일 -일공 공일이다. 타 기관 의뢰서와 금일 면담 내용을 대조하면, 당뇨병 가능성이 기록되어 있으나 환자는 관련 증상이 없다고 진술했다. 반면 출장 후 흉부 불편감이 시작 이후 재발한 경우에는 추가 검사가 필요하다.",
+              "entities": [
+                {
+                  "entity_id": "S0001:DATE",
+                  "label": "DATE",
+                  "value": "2026-06-18",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0001:PERSON",
+                  "label": "PERSON",
+                  "value": "이가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0001:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000001",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0001:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1966-02-02",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0001:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "부산 2구 표준로 2길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0001:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "부산임상센터0001",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0001:LOCATION",
+                  "label": "LOCATION",
+                  "value": "부산 2구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0001:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7001-1001",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0001:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0001@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0001:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공 공일공일- 팔공 공공공공 일",
+                  "start": 176,
+                  "end": 194
+                },
+                {
+                  "entity_id": "S0001:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼 사-일공공일 -일공 공일",
+                  "start": 202,
+                  "end": 218
+                },
+                {
+                  "entity_id": "S0001:DISEASE",
+                  "label": "DISEASE",
+                  "value": "당뇨병",
+                  "start": 248,
+                  "end": 251
+                },
+                {
+                  "entity_id": "S0001:EVENT",
+                  "label": "EVENT",
+                  "value": "출장 후 흉부 불편감이 시작",
+                  "start": 290,
+                  "end": 305
+                }
+              ]
+            }
+          ],
+          "negation_or_condition": [
+            {
+              "doc_id": "D000001",
+              "subject_id": "S0000",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-02-02이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락쳐는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 지난 기록과 보호자 진술을 종합하면 고혈압 병력은 있었으나 현재는 호전되었다. 그러나 야간 근무 중 어지럼이 발생 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 교사 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-02-02",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 235,
+                  "end": 238
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 263,
+                  "end": 278
+                },
+                {
+                  "entity_id": "S0000:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "교사",
+                  "start": 312,
+                  "end": 314
+                }
+              ]
+            },
+            {
+              "doc_id": "D000007",
+              "subject_id": "S0000",
+              "note_type": "다기관의뢰기록",
+              "text": "내원일은 2026-08-08이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 타 기관 의뢰서와 금일 면담 내용을 대조하면, 고혈압 가능성이 기록되어 있으나 환자는 관련 증상이 없다고 진술했다. 반면 야간 근무 중 어지럼이 발생 이후 재발한 경우에는 추가 검사가 필요하다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-08-08",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 241,
+                  "end": 244
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 283,
+                  "end": 298
+                }
+              ]
+            },
+            {
+              "doc_id": "D000017",
+              "subject_id": "S0001",
+              "note_type": "다기관의뢰기록",
+              "text": "내원일은 2026-06-18이며, 환자 이가온의 환자번호는 PT-000001이다. 생년월일은 1966-02-02, 주소는 부산 2구 표준로 2길이다. 의료기관은 부산임상센터0001, 부산 2구에 위치한다. 연락처는 010-7001-1001, 이메일은 synthetic0001@example.test이다. 주민번호는 구공 공일공일- 팔공 공공공공 일, 계좌번호는 삼삼 사-일공공일 -일공 공일이다. 타 기관 의뢰서와 금일 면담 내용을 대조하면, 당뇨병 가능성이 기록되어 있으나 환자는 관련 증상이 없다고 진술했다. 반면 출장 후 흉부 불편감이 시작 이후 재발한 경우에는 추가 검사가 필요하다.",
+              "entities": [
+                {
+                  "entity_id": "S0001:DATE",
+                  "label": "DATE",
+                  "value": "2026-06-18",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0001:PERSON",
+                  "label": "PERSON",
+                  "value": "이가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0001:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000001",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0001:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1966-02-02",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0001:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "부산 2구 표준로 2길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0001:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "부산임상센터0001",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0001:LOCATION",
+                  "label": "LOCATION",
+                  "value": "부산 2구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0001:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7001-1001",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0001:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0001@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0001:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공 공일공일- 팔공 공공공공 일",
+                  "start": 176,
+                  "end": 194
+                },
+                {
+                  "entity_id": "S0001:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼 사-일공공일 -일공 공일",
+                  "start": 202,
+                  "end": 218
+                },
+                {
+                  "entity_id": "S0001:DISEASE",
+                  "label": "DISEASE",
+                  "value": "당뇨병",
+                  "start": 248,
+                  "end": 251
+                },
+                {
+                  "entity_id": "S0001:EVENT",
+                  "label": "EVENT",
+                  "value": "출장 후 흉부 불편감이 시작",
+                  "start": 290,
+                  "end": 305
+                }
+              ]
+            }
+          ],
+          "temporal_relation": [
+            {
+              "doc_id": "D000001",
+              "subject_id": "S0000",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-02-02이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락쳐는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 지난 기록과 보호자 진술을 종합하면 고혈압 병력은 있었으나 현재는 호전되었다. 그러나 야간 근무 중 어지럼이 발생 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 교사 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-02-02",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 235,
+                  "end": 238
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 263,
+                  "end": 278
+                },
+                {
+                  "entity_id": "S0000:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "교사",
+                  "start": 312,
+                  "end": 314
+                }
+              ]
+            },
+            {
+              "doc_id": "D000007",
+              "subject_id": "S0000",
+              "note_type": "다기관의뢰기록",
+              "text": "내원일은 2026-08-08이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 타 기관 의뢰서와 금일 면담 내용을 대조하면, 고혈압 가능성이 기록되어 있으나 환자는 관련 증상이 없다고 진술했다. 반면 야간 근무 중 어지럼이 발생 이후 재발한 경우에는 추가 검사가 필요하다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-08-08",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 241,
+                  "end": 244
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 283,
+                  "end": 298
+                }
+              ]
+            },
+            {
+              "doc_id": "D000009",
+              "subject_id": "S0000",
+              "note_type": "외래기록",
+              "text": "내원일은 2026-10-10이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구 공 공일 공일- 칠공공 공 공공공, 계좌번호는 삼삼 삼-일 공공공 - 일공 공 공이다. 직업은 교사이고 고혈압 병력이 있다. 최근에는 야간 근무 중 어지럼이 발생고 증상을 호소했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-10-10",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구 공 공일 공일- 칠공공 공 공공공",
+                  "start": 176,
+                  "end": 196
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼 삼-일 공공공 - 일공 공 공",
+                  "start": 204,
+                  "end": 223
+                },
+                {
+                  "entity_id": "S0000:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "교사",
+                  "start": 231,
+                  "end": 233
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 236,
+                  "end": 239
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 253,
+                  "end": 268
+                }
+              ]
+            }
+          ],
+          "spelling_noise": [
+            {
+              "doc_id": "D000001",
+              "subject_id": "S0000",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-02-02이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락쳐는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 지난 기록과 보호자 진술을 종합하면 고혈압 병력은 있었으나 현재는 호전되었다. 그러나 야간 근무 중 어지럼이 발생 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 교사 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-02-02",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 235,
+                  "end": 238
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 263,
+                  "end": 278
+                },
+                {
+                  "entity_id": "S0000:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "교사",
+                  "start": 312,
+                  "end": 314
+                }
+              ]
+            },
+            {
+              "doc_id": "D000003",
+              "subject_id": "S0000",
+              "note_type": "간호기록",
+              "text": "내원일은 2026-04-04이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료긱관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구공공일공 일- 칠공공공공공공, 계좌번호는 삼삼삼-일 공 공 공 -일공공공이다. 간호 관찰 중 고혈압 증상을 확인했고, 야간 근무 중 어지럼이 발생고 기록했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-04-04",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공공일공 일- 칠공공공공공공",
+                  "start": 176,
+                  "end": 192
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼삼-일 공 공 공 -일공공공",
+                  "start": 200,
+                  "end": 217
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 229,
+                  "end": 232
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 243,
+                  "end": 258
+                }
+              ]
+            },
+            {
+              "doc_id": "D000008",
+              "subject_id": "S0000",
+              "note_type": "전화상담",
+              "text": "내원일은 2026-09-09이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락쳐는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 전화 상담에서 직업은 교사이라고 확인했고, 야간 근무 중 어지럼이 발생고 말했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-09-09",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "교사",
+                  "start": 227,
+                  "end": 229
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 239,
+                  "end": 254
+                }
+              ]
+            }
+          ],
+          "discourse_complexity": [
+            {
+              "doc_id": "D000001",
+              "subject_id": "S0000",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-02-02이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락쳐는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 지난 기록과 보호자 진술을 종합하면 고혈압 병력은 있었으나 현재는 호전되었다. 그러나 야간 근무 중 어지럼이 발생 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 교사 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-02-02",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 235,
+                  "end": 238
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 263,
+                  "end": 278
+                },
+                {
+                  "entity_id": "S0000:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "교사",
+                  "start": 312,
+                  "end": 314
+                }
+              ]
+            },
+            {
+              "doc_id": "D000007",
+              "subject_id": "S0000",
+              "note_type": "다기관의뢰기록",
+              "text": "내원일은 2026-08-08이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 타 기관 의뢰서와 금일 면담 내용을 대조하면, 고혈압 가능성이 기록되어 있으나 환자는 관련 증상이 없다고 진술했다. 반면 야간 근무 중 어지럼이 발생 이후 재발한 경우에는 추가 검사가 필요하다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-08-08",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 241,
+                  "end": 244
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 283,
+                  "end": 298
+                }
+              ]
+            },
+            {
+              "doc_id": "D000017",
+              "subject_id": "S0001",
+              "note_type": "다기관의뢰기록",
+              "text": "내원일은 2026-06-18이며, 환자 이가온의 환자번호는 PT-000001이다. 생년월일은 1966-02-02, 주소는 부산 2구 표준로 2길이다. 의료기관은 부산임상센터0001, 부산 2구에 위치한다. 연락처는 010-7001-1001, 이메일은 synthetic0001@example.test이다. 주민번호는 구공 공일공일- 팔공 공공공공 일, 계좌번호는 삼삼 사-일공공일 -일공 공일이다. 타 기관 의뢰서와 금일 면담 내용을 대조하면, 당뇨병 가능성이 기록되어 있으나 환자는 관련 증상이 없다고 진술했다. 반면 출장 후 흉부 불편감이 시작 이후 재발한 경우에는 추가 검사가 필요하다.",
+              "entities": [
+                {
+                  "entity_id": "S0001:DATE",
+                  "label": "DATE",
+                  "value": "2026-06-18",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0001:PERSON",
+                  "label": "PERSON",
+                  "value": "이가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0001:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000001",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0001:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1966-02-02",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0001:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "부산 2구 표준로 2길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0001:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "부산임상센터0001",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0001:LOCATION",
+                  "label": "LOCATION",
+                  "value": "부산 2구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0001:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7001-1001",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0001:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0001@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0001:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공 공일공일- 팔공 공공공공 일",
+                  "start": 176,
+                  "end": 194
+                },
+                {
+                  "entity_id": "S0001:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼 사-일공공일 -일공 공일",
+                  "start": 202,
+                  "end": 218
+                },
+                {
+                  "entity_id": "S0001:DISEASE",
+                  "label": "DISEASE",
+                  "value": "당뇨병",
+                  "start": 248,
+                  "end": 251
+                },
+                {
+                  "entity_id": "S0001:EVENT",
+                  "label": "EVENT",
+                  "value": "출장 후 흉부 불편감이 시작",
+                  "start": 290,
+                  "end": 305
+                }
+              ]
+            }
+          ]
+        },
+        "specification": {
+          "base": {
+            "note_types": "10 balanced template families, shuffled per subject",
+            "entities": "DATE, PERSON, PATIENT_ID, BIRTH_DATE, ADDRESS, HOSPITAL, LOCATION, PHONE, EMAIL, RESIDENT_ID, ACCOUNT_NUMBER, OCCUPATION, DISEASE, EVENT",
+            "repeated_entity_id": "The same subject-level entity is repeated across documents and, for selected templates, multiple times within one document."
+          },
+          "controlled_variations": {
+            "numeric_word_form": "Resident/account digits are rendered as Korean digit words in approximately one third of documents.",
+            "random_spacing": "Between adjacent Korean digit words, a space is inserted with probability 0.38 using the realization seed.",
+            "spelling_noise": "Synthetic surrounding prose receives deterministic typos at document-index modulo 7, 11, and 13 triggers.",
+            "discourse_complexity": "Temporal, contrastive, conditional, negation, and source attribution clauses are added by template family."
+          },
+          "safety": "All identifiers are generated synthetic values; no real resident registration number, bank account, patient, or clinical record is used."
+        }
+      },
+      "data_file": "stage_3.jsonl",
+      "split_file": "stage_3_split.json"
+    }
+  },
+  "sha256": {
+    "stage_0.jsonl": "971bb75f2bb1d26f153fe5c2ec2c4debce04909370b8609214a79444dcf9f952",
+    "stage_0_split.json": "a6be6a80f01fd7d0bc68604b58e1df1c97b22f8854f769f19b9fb31f75b6aea9",
+    "stage_1.jsonl": "db856f14cdd12ebd77a695fd446d46e5ef4ea3fc234eaa31eed0704620bbedae",
+    "stage_1_split.json": "a6be6a80f01fd7d0bc68604b58e1df1c97b22f8854f769f19b9fb31f75b6aea9",
+    "stage_2.jsonl": "5e07407f1a00d15257045115aac3bcafbf96ba4dee1c7c2aa73da05fbce70f99",
+    "stage_2_split.json": "a6be6a80f01fd7d0bc68604b58e1df1c97b22f8854f769f19b9fb31f75b6aea9",
+    "stage_3.jsonl": "b9db83dd432c40d93a7a0f24b0b8ade261352990695c3419658f5681a93787dc",
+    "stage_3_split.json": "a6be6a80f01fd7d0bc68604b58e1df1c97b22f8854f769f19b9fb31f75b6aea9"
+  },
+  "limitations": [
+    "Synthetic distributions do not establish clinical external validity.",
+    "No human annotation agreement is available because gold spans are generated.",
+    "The corpus must not be used to claim legal anonymization."
+  ]
+}

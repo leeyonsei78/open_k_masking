@@ -35,6 +35,7 @@ class OllamaDetector(Detector):
         temperature: float = 0.0,
         seed: int = 20261205,
         allowed_labels: Iterable[str] = SUPPORTED_LABELS,
+        prompt_mode: str = "context",
     ) -> None:
         self.model = model
         self.base_url = base_url.rstrip("/")
@@ -42,6 +43,9 @@ class OllamaDetector(Detector):
         self.temperature = temperature
         self.seed = seed
         self.allowed_labels = tuple(sorted(set(allowed_labels)))
+        if prompt_mode not in {"context", "blind"}:
+            raise ValueError("prompt_mode must be 'context' or 'blind'")
+        self.prompt_mode = prompt_mode
         self.last_raw_output = ""
 
     def _request(self, payload: dict[str, Any]) -> dict[str, Any]:
@@ -74,7 +78,14 @@ class OllamaDetector(Detector):
             "model": self.model,
             "messages": [
                 {"role": "system", "content": system},
-                {"role": "user", "content": build_prompt(document.text)},
+                {
+                    "role": "user",
+                    "content": build_prompt(
+                        document.text,
+                        self.allowed_labels,
+                        include_context=self.prompt_mode == "context",
+                    ),
+                },
             ],
             "stream": False,
             "format": "json",

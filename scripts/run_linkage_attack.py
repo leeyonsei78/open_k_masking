@@ -14,7 +14,16 @@ from pseudonym_lab.pseudonymizer import PseudonymVault, apply_gold_policy, apply
 from pseudonym_lab.synthetic import generate_corpus
 
 
-DIRECT_LABELS = {"PERSON", "PHONE", "EMAIL", "PATIENT_ID"}
+DIRECT_LABELS = {
+    "PERSON",
+    "PHONE",
+    "EMAIL",
+    "PATIENT_ID",
+    "ADDRESS",
+    "BIRTH_DATE",
+    "RESIDENT_ID",
+    "ACCOUNT_NUMBER",
+}
 CONTEXT_LABELS = DIRECT_LABELS | set(DEFAULT_PROFILE_LABELS)
 
 

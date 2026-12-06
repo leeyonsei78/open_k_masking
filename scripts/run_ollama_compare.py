@@ -15,7 +15,16 @@ from pseudonym_lab.pseudonymizer import PseudonymVault, apply_policy
 from pseudonym_lab.synthetic import generate_corpus
 
 
-DIRECT_LABELS = {"PERSON", "PHONE", "EMAIL", "PATIENT_ID"}
+DIRECT_LABELS = {
+    "PERSON",
+    "PHONE",
+    "EMAIL",
+    "PATIENT_ID",
+    "ADDRESS",
+    "BIRTH_DATE",
+    "RESIDENT_ID",
+    "ACCOUNT_NUMBER",
+}
 
 
 def run_model(

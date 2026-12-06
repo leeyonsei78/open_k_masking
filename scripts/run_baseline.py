@@ -14,8 +14,22 @@ from pseudonym_lab.pseudonymizer import PseudonymVault, apply_policy
 from pseudonym_lab.synthetic import generate_corpus
 
 
-DIRECT_LABELS = {"PERSON", "PHONE", "EMAIL", "PATIENT_ID"}
-ALL_SUPPORTED_LABELS = DIRECT_LABELS | {"DATE", "HOSPITAL", "LOCATION", "OCCUPATION"}
+DIRECT_LABELS = {
+    "PERSON",
+    "PHONE",
+    "EMAIL",
+    "PATIENT_ID",
+    "ADDRESS",
+    "BIRTH_DATE",
+    "RESIDENT_ID",
+    "ACCOUNT_NUMBER",
+}
+ALL_SUPPORTED_LABELS = DIRECT_LABELS | {
+    "DATE",
+    "HOSPITAL",
+    "LOCATION",
+    "OCCUPATION",
+}
 
 
 def run(subjects: int, docs_per_subject: int, seed: int) -> dict:

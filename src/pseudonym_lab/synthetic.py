@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections import Counter
 import random
 from dataclasses import dataclass
 
@@ -19,6 +20,9 @@ class Subject:
     occupation: str
     disease: str
     event: str
+    patient_id: str = ""
+    resident_id: str = ""
+    account_number: str = ""
 
 
 NAMES = [
@@ -143,4 +147,449 @@ def generate_corpus(
         for offset in range(docs_per_subject):
             doc_index = len(documents)
             documents.append(_note(subject, doc_index, note_types[offset % len(note_types)]))
+    return tuple(documents)
+
+
+# The original generator is intentionally kept stable for the pilot artifacts.
+# This second generator is used by the larger validity track.  Its values are
+# deterministic but substantially less repetitive: unique subject attributes
+# make subject-level holdout and independent-profile tests meaningful.
+SCIE_NOTE_TYPES = (
+    "외래기록",
+    "응급기록",
+    "영상판독",
+    "상담기록",
+    "간호기록",
+    "퇴원요약",
+    "전화상담",
+    "검사결과",
+    "복합경과기록",
+    "다기관의뢰기록",
+)
+SCIE_STAGE_NOTE_TYPES = {
+    0: SCIE_NOTE_TYPES[:5],
+    1: SCIE_NOTE_TYPES[:8],
+    2: SCIE_NOTE_TYPES[:9],
+    3: SCIE_NOTE_TYPES,
+}
+SCIE_TYPO_MARKERS = ("의료긱관은", "연락쳐는", "증샹")
+SCIE_COMPLEXITY_MARKERS = (
+    "그러나",
+    "다만",
+    "반면",
+    "경우",
+    "이후",
+    "대조",
+    "종합하면",
+)
+SCIE_COMPOSITION_SPEC = {
+    "base": {
+        "note_types": "10 balanced template families, shuffled per subject",
+        "entities": (
+            "DATE, PERSON, PATIENT_ID, BIRTH_DATE, ADDRESS, HOSPITAL, "
+            "LOCATION, PHONE, EMAIL, RESIDENT_ID, ACCOUNT_NUMBER, "
+            "OCCUPATION, DISEASE, EVENT"
+        ),
+        "repeated_entity_id": (
+            "The same subject-level entity is repeated across documents and, "
+            "for selected templates, multiple times within one document."
+        ),
+    },
+    "controlled_variations": {
+        "numeric_word_form": (
+            "Resident/account digits are rendered as Korean digit words in "
+            "approximately one third of documents."
+        ),
+        "random_spacing": (
+            "Between adjacent Korean digit words, a space is inserted with "
+            "probability 0.38 using the realization seed."
+        ),
+        "spelling_noise": (
+            "Synthetic surrounding prose receives deterministic typos at "
+            "document-index modulo 7, 11, and 13 triggers."
+        ),
+        "discourse_complexity": (
+            "Temporal, contrastive, conditional, negation, and source "
+            "attribution clauses are added by template family."
+        ),
+    },
+    "safety": (
+        "All identifiers are generated synthetic values; no real resident "
+        "registration number, bank account, patient, or clinical record is used."
+    ),
+}
+SCIE_STAGE_SPEC = {
+    0: "Straightforward templates; numeric identifiers remain digit-form.",
+    1: "Stage 0 plus synthetic spelling noise and Korean digit-word variants with random spacing.",
+    2: "Stage 1 plus temporal, contrastive, conditional, and repeated-mention clauses.",
+    3: "Stage 2 plus all complex template families, including multi-source referral narratives.",
+}
+SCIE_FAMILY_NAMES = (
+    "김", "이", "박", "최", "정", "윤", "한", "오", "서", "문",
+    "임", "강", "배", "신", "류", "고", "남", "전", "백", "송",
+)
+SCIE_GIVEN_SYLLABLES = (
+    "가온", "도윤", "서윤", "하준", "다은", "지호", "유진", "민재",
+    "하린", "지안", "수현", "도현", "예린", "현우", "채원", "은결",
+    "준서", "유나", "지훈", "아린", "현서", "서준", "유림", "태윤",
+)
+SCIE_REGIONS = (
+    "서울", "부산", "대전", "광주", "인천", "대구", "울산", "세종",
+    "수원", "청주", "전주", "춘천", "제주",
+)
+SCIE_OCCUPATIONS = (
+    "교사", "간호사", "택배기사", "연구원", "자영업자", "공무원",
+    "회계사", "디자이너", "개발자", "조리사", "상담사", "기술자",
+)
+SCIE_DISEASES = (
+    "고혈압", "당뇨병", "천식", "편두통", "위염", "불면증",
+    "갑상선기능저하증", "알레르기비염", "요추염좌", "피부염",
+    "역류성식도염", "긴장성두통",
+)
+SCIE_EVENTS = (
+    "야간 근무 중 어지럼이 발생",
+    "출장 후 흉부 불편감이 시작",
+    "자녀의 입학식 전날 증상이 악화",
+    "교통사고 이후 통증이 지속",
+    "장시간 운전 후 허리 통증이 심해짐",
+    "계단을 오른 뒤 호흡곤란을 느낌",
+    "식사 후 복부 불편감이 반복됨",
+    "수면 부족 뒤 두통이 악화됨",
+)
+KOREAN_DIGITS = {
+    "0": "공",
+    "1": "일",
+    "2": "이",
+    "3": "삼",
+    "4": "사",
+    "5": "오",
+    "6": "육",
+    "7": "칠",
+    "8": "팔",
+    "9": "구",
+}
+
+
+def _scie_subject(index: int) -> Subject:
+    family = SCIE_FAMILY_NAMES[index % len(SCIE_FAMILY_NAMES)]
+    given = SCIE_GIVEN_SYLLABLES[
+        (index // len(SCIE_FAMILY_NAMES)) % len(SCIE_GIVEN_SYLLABLES)
+    ]
+    region = SCIE_REGIONS[index % len(SCIE_REGIONS)]
+    return Subject(
+        subject_id=f"S{index:04d}",
+        name=f"{family}{given}",
+        phone=f"010-{7000 + (index % 3000):04d}-{1000 + index:04d}",
+        email=f"synthetic{index:04d}@example.test",
+        address=f"{region} {index % 40 + 1}구 표준로 {index % 80 + 1}길",
+        birth_date=f"{1965 + index % 35}-{index % 12 + 1:02d}-{index % 27 + 1:02d}",
+        hospital=f"{region}임상센터{index:04d}",
+        location=f"{region} {index % 40 + 1}구",
+        occupation=SCIE_OCCUPATIONS[index % len(SCIE_OCCUPATIONS)],
+        disease=SCIE_DISEASES[index % len(SCIE_DISEASES)],
+        event=SCIE_EVENTS[index % len(SCIE_EVENTS)],
+        patient_id=f"PT-{index:06d}",
+        # These are deliberately synthetic, non-routable identifiers.  They
+        # are included to test high-risk numeric strings without using real
+        # resident or bank-account data.
+        resident_id=f"900101-{7 + index % 2}{index:06d}",
+        account_number=f"{333 + index % 600:03d}-{1000 + index % 9000:04d}-{1000 + index % 9000:04d}",
+    )
+
+
+def _as_spaced_korean_digits(value: str, *, seed: int) -> str:
+    """Render digits as Korean words with deterministic random spacing."""
+
+    rng = random.Random(seed)
+    chunks: list[str] = []
+    for character in value:
+        if character.isdigit():
+            chunks.append(KOREAN_DIGITS[character])
+        else:
+            chunks.append(character)
+    output: list[str] = []
+    for index, chunk in enumerate(chunks):
+        if index and rng.random() < 0.38:
+            output.append(" ")
+        output.append(chunk)
+    return "".join(output)
+
+
+def _scie_note(
+    subject: Subject,
+    doc_index: int,
+    note_type: str,
+    *,
+    seed: int,
+    complexity_stage: int,
+) -> Document:
+    visit_date = f"2026-{doc_index % 12 + 1:02d}-{doc_index % 27 + 1:02d}"
+    p = lambda label, value: (f"{subject.subject_id}:{label}", label, value)
+    subject_index = int(subject.subject_id[1:])
+    use_word_numbers = (
+        complexity_stage >= 1
+        and (subject_index + doc_index + seed) % 3 == 0
+    )
+    resident_value = (
+        _as_spaced_korean_digits(subject.resident_id, seed=seed + doc_index)
+        if use_word_numbers
+        else subject.resident_id
+    )
+    account_value = (
+        _as_spaced_korean_digits(subject.account_number, seed=seed + doc_index + 17)
+        if use_word_numbers
+        else subject.account_number
+    )
+    # Controlled spelling noise is applied to surrounding prose, not silently
+    # removed from the gold spans.  This keeps the challenge set auditable.
+    noisy_common = (
+        "의료긱관은 "
+        if complexity_stage >= 1 and (doc_index + seed) % 11 == 0
+        else "의료기관은 "
+    )
+    noisy_contact = (
+        "연락쳐는 "
+        if complexity_stage >= 1 and (doc_index + seed) % 7 == 0
+        else "연락처는 "
+    )
+    noisy_symptom = (
+        "증샹"
+        if complexity_stage >= 1 and (doc_index + seed) % 13 == 0
+        else "증상"
+    )
+    common = [
+        "내원일은 ", p("DATE", visit_date), "이며, 환자 ",
+        p("PERSON", subject.name), "의 환자번호는 ",
+        p("PATIENT_ID", subject.patient_id), "이다. ",
+        "생년월일은 ", p("BIRTH_DATE", subject.birth_date),
+        ", 주소는 ", p("ADDRESS", subject.address), "이다. ",
+        noisy_common, p("HOSPITAL", subject.hospital), ", ",
+        p("LOCATION", subject.location), "에 위치한다. ",
+        noisy_contact, p("PHONE", subject.phone), ", 이메일은 ",
+        p("EMAIL", subject.email), "이다. ",
+        "주민번호는 ", p("RESIDENT_ID", resident_value),
+        ", 계좌번호는 ", p("ACCOUNT_NUMBER", account_value), "이다. ",
+    ]
+    if note_type == "외래기록":
+        tail = [
+            "직업은 ", p("OCCUPATION", subject.occupation), "이고 ",
+            p("DISEASE", subject.disease), " 병력이 있다. 최근에는 ",
+            p("EVENT", subject.event), "고 ",
+            noisy_symptom if complexity_stage >= 1 else "증상",
+            "을 호소했다.",
+        ]
+    elif note_type == "응급기록":
+        tail = [
+            "보호자는 환자의 가족이며, ", p("EVENT", subject.event),
+            "고 진술했다. 기저질환은 ", p("DISEASE", subject.disease), "이다.",
+        ]
+    elif note_type == "영상판독":
+        tail = [
+            "검사 의뢰 사유는 ", p("DISEASE", subject.disease),
+            " 관련 ",
+            noisy_symptom if complexity_stage >= 1 else "증상",
+            "이며, 판독 결과는 담당의에게 전달했다.",
+        ]
+    elif note_type == "상담기록":
+        tail = [
+            "상담자는 ", p("OCCUPATION", subject.occupation),
+            "이며, 가족 행사와 관련해 ", p("EVENT", subject.event),
+            "고 설명했다.",
+        ]
+    elif note_type == "간호기록":
+        tail = [
+            "간호 관찰 중 ", p("DISEASE", subject.disease),
+            " ",
+            noisy_symptom if complexity_stage >= 1 else "증상",
+            "을 확인했고, ", p("EVENT", subject.event), "고 기록했다.",
+        ]
+    elif note_type == "퇴원요약":
+        tail = [
+            "퇴원 시 주요 진단은 ", p("DISEASE", subject.disease),
+            "이며, 입원 중 사건으로 ", p("EVENT", subject.event),
+            "이 기록되었다. ",
+            noisy_symptom if complexity_stage >= 1 else "증상",
+            "은 호전되었다.",
+        ]
+    elif note_type == "전화상담":
+        tail = [
+            "전화 상담에서 직업은 ", p("OCCUPATION", subject.occupation),
+            "이라고 확인했고, ", p("EVENT", subject.event), "고 말했다.",
+        ]
+    elif note_type == "복합경과기록":
+        tail = [
+            "지난 기록과 보호자 진술을 종합하면 ", p("DISEASE", subject.disease),
+            " 병력은 있었으나 현재는 호전되었다. 그러나 ",
+            p("EVENT", subject.event),
+            " 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 ",
+            p("OCCUPATION", subject.occupation),
+            " 업무를 중단하도록 안내했다.",
+        ]
+    elif note_type == "다기관의뢰기록":
+        tail = [
+            "타 기관 의뢰서와 금일 면담 내용을 대조하면, ",
+            p("DISEASE", subject.disease),
+            " 가능성이 기록되어 있으나 환자는 관련 증상이 없다고 진술했다. ",
+            "반면 ", p("EVENT", subject.event),
+            " 이후 재발한 경우에는 추가 검사가 필요하다.",
+        ]
+    else:
+        tail = [
+            "검사 결과상 ", p("DISEASE", subject.disease),
+            " 관련 소견이 있어 추적 관찰하며, ", p("EVENT", subject.event),
+            "고 기록했다.",
+        ]
+    text, entities = _render(common + tail)
+    return Document(
+        doc_id=f"D{doc_index:06d}",
+        subject_id=subject.subject_id,
+        note_type=note_type,
+        text=text,
+        entities=entities,
+    )
+
+
+def scie_composition_inventory(
+    documents: tuple[Document, ...] | list[Document],
+    *,
+    complexity_stage: int | None = None,
+    example_limit: int = 3,
+) -> dict:
+    """Describe how the complex synthetic challenge corpus was constructed."""
+
+    note_type_counts = Counter(document.note_type for document in documents)
+    label_counts = Counter(
+        entity.label
+        for document in documents
+        for entity in document.entities
+    )
+    feature_counts: Counter[str] = Counter()
+    examples: dict[str, list[dict[str, object]]] = {}
+
+    def add_example(feature: str, document: Document) -> None:
+        bucket = examples.setdefault(feature, [])
+        if len(bucket) >= example_limit:
+            return
+        bucket.append(
+            {
+                "doc_id": document.doc_id,
+                "subject_id": document.subject_id,
+                "note_type": document.note_type,
+                "text": document.text,
+                "entities": [
+                    {
+                        "entity_id": entity.entity_id,
+                        "label": entity.label,
+                        "value": entity.value,
+                        "start": entity.start,
+                        "end": entity.end,
+                    }
+                    for entity in document.entities
+                ],
+            }
+        )
+
+    for document in documents:
+        values = [entity.value for entity in document.entities]
+        features: set[str] = set()
+        if complexity_stage is None or complexity_stage >= 1:
+            numeric_word_present = any(
+                any(character in KOREAN_DIGITS.values() for character in value)
+                for entity, value in zip(
+                    (entity for entity in document.entities),
+                    values,
+                )
+                if entity.label in {"RESIDENT_ID", "ACCOUNT_NUMBER"}
+            )
+        else:
+            numeric_word_present = False
+        if numeric_word_present:
+            features.add("numeric_word_form")
+        if (complexity_stage is None or complexity_stage >= 1) and any(
+            " " in entity.value
+            for entity in document.entities
+            if entity.label in {"RESIDENT_ID", "ACCOUNT_NUMBER"}
+        ):
+            features.add("random_internal_spacing")
+        if (complexity_stage is None or complexity_stage >= 1) and any(
+            marker in document.text for marker in SCIE_TYPO_MARKERS
+        ):
+            features.add("spelling_noise")
+        if (complexity_stage is None or complexity_stage >= 2) and any(
+            marker in document.text for marker in SCIE_COMPLEXITY_MARKERS
+        ):
+            features.add("discourse_complexity")
+        if (complexity_stage is None or complexity_stage >= 2) and any(
+            values.count(value) > 1
+            for value in values
+        ):
+            features.add("repeated_entity_mention")
+        if (complexity_stage is None or complexity_stage >= 2) and any(
+            marker in document.text for marker in ("없다고", "가능성이", "중단")
+        ):
+            features.add("negation_or_condition")
+        if (complexity_stage is None or complexity_stage >= 2) and any(
+            marker in document.text for marker in ("지난", "이후", "최근", "전날")
+        ):
+            features.add("temporal_relation")
+        if (complexity_stage is None or complexity_stage >= 2) and (
+            document.text.count("그러나") > 0
+            or document.text.count("반면") > 0
+            or document.text.count("다만") > 0
+        ):
+            features.add("multi_clause")
+        for feature in features:
+            feature_counts[feature] += 1
+            add_example(feature, document)
+
+    total = len(documents)
+    return {
+        "complexity_stage": complexity_stage,
+        "complexity_stage_description": (
+            SCIE_STAGE_SPEC.get(complexity_stage, "unspecified")
+            if complexity_stage is not None
+            else "unspecified"
+        ),
+        "documents": total,
+        "note_type_counts": dict(sorted(note_type_counts.items())),
+        "entity_occurrence_counts": dict(sorted(label_counts.items())),
+        "feature_document_counts": dict(sorted(feature_counts.items())),
+        "feature_document_rates": {
+            feature: count / total if total else 0.0
+            for feature, count in sorted(feature_counts.items())
+        },
+        "examples": examples,
+        "specification": SCIE_COMPOSITION_SPEC,
+    }
+
+
+def generate_scie_corpus(
+    subjects: int = 200,
+    docs_per_subject: int = 10,
+    seed: int = 20261205,
+    complexity_stage: int = 3,
+) -> tuple[Document, ...]:
+    """Generate the larger, varied synthetic corpus for the validity track."""
+
+    if subjects < 1 or docs_per_subject < 1:
+        raise ValueError("subjects and docs_per_subject must be positive")
+    if complexity_stage not in SCIE_STAGE_NOTE_TYPES:
+        raise ValueError("complexity_stage must be one of 0, 1, 2, 3")
+    rng = random.Random(seed)
+    subject_list = [_scie_subject(index) for index in range(subjects)]
+    documents: list[Document] = []
+    for subject in subject_list:
+        note_types = list(SCIE_STAGE_NOTE_TYPES[complexity_stage])
+        rng.shuffle(note_types)
+        for offset in range(docs_per_subject):
+            doc_index = len(documents)
+            documents.append(
+                _scie_note(
+                    subject,
+                    doc_index,
+                    note_types[offset % len(note_types)],
+                    seed=seed,
+                    complexity_stage=complexity_stage,
+                )
+            )
     return tuple(documents)

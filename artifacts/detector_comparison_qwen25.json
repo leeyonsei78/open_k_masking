@@ -1,0 +1,3139 @@
+{
+  "manifest": {
+    "name": "rule-vs-llm-context-blind-comparison",
+    "version": "0.1.0",
+    "timeout_seconds": 600.0,
+    "same_test_documents": true,
+    "dictionary_fit": "train-only",
+    "agent_claim": "Not an agentic tool-use evaluation; context/blind refers to prompt and label policy."
+  },
+  "models": [
+    "qwen2.5:14b"
+  ],
+  "dataset": {
+    "subjects": 25,
+    "docs_per_subject": 2,
+    "seed": 20261205,
+    "stages": [
+      0,
+      3
+    ]
+  },
+  "stages": {
+    "0": {
+      "complexity_stage": 0,
+      "composition": {
+        "complexity_stage": 0,
+        "complexity_stage_description": "Straightforward templates; numeric identifiers remain digit-form.",
+        "documents": 50,
+        "note_type_counts": {
+          "간호기록": 9,
+          "상담기록": 8,
+          "영상판독": 12,
+          "외래기록": 9,
+          "응급기록": 12
+        },
+        "entity_occurrence_counts": {
+          "ACCOUNT_NUMBER": 50,
+          "ADDRESS": 50,
+          "BIRTH_DATE": 50,
+          "DATE": 50,
+          "DISEASE": 42,
+          "EMAIL": 50,
+          "EVENT": 38,
+          "HOSPITAL": 50,
+          "LOCATION": 50,
+          "OCCUPATION": 17,
+          "PATIENT_ID": 50,
+          "PERSON": 50,
+          "PHONE": 50,
+          "RESIDENT_ID": 50
+        },
+        "feature_document_counts": {},
+        "feature_document_rates": {},
+        "examples": {},
+        "specification": {
+          "base": {
+            "note_types": "10 balanced template families, shuffled per subject",
+            "entities": "DATE, PERSON, PATIENT_ID, BIRTH_DATE, ADDRESS, HOSPITAL, LOCATION, PHONE, EMAIL, RESIDENT_ID, ACCOUNT_NUMBER, OCCUPATION, DISEASE, EVENT",
+            "repeated_entity_id": "The same subject-level entity is repeated across documents and, for selected templates, multiple times within one document."
+          },
+          "controlled_variations": {
+            "numeric_word_form": "Resident/account digits are rendered as Korean digit words in approximately one third of documents.",
+            "random_spacing": "Between adjacent Korean digit words, a space is inserted with probability 0.38 using the realization seed.",
+            "spelling_noise": "Synthetic surrounding prose receives deterministic typos at document-index modulo 7, 11, and 13 triggers.",
+            "discourse_complexity": "Temporal, contrastive, conditional, negation, and source attribution clauses are added by template family."
+          },
+          "safety": "All identifiers are generated synthetic values; no real resident registration number, bank account, patient, or clinical record is used."
+        }
+      },
+      "split": {
+        "train_subjects": 15,
+        "test_subjects": 5,
+        "train_documents": 30,
+        "test_documents": 10
+      },
+      "results": {
+        "rule_regex_direct": {
+          "method": "rule_regex_direct",
+          "status": "ok",
+          "documents": 10,
+          "failed_documents": 0,
+          "elapsed_seconds": 0.0,
+          "mean_seconds_per_document": 0.0,
+          "span": {
+            "micro_precision": 1.0,
+            "micro_recall": 0.5343511450381679,
+            "micro_f1": 0.6965174129353234,
+            "true_positive": 70.0,
+            "false_positive": 0.0,
+            "false_negative": 61.0,
+            "ACCOUNT_NUMBER.precision": 1.0,
+            "ACCOUNT_NUMBER.recall": 1.0,
+            "ACCOUNT_NUMBER.f1": 1.0,
+            "ADDRESS.precision": 0.0,
+            "ADDRESS.recall": 0.0,
+            "ADDRESS.f1": 0.0,
+            "BIRTH_DATE.precision": 1.0,
+            "BIRTH_DATE.recall": 1.0,
+            "BIRTH_DATE.f1": 1.0,
+            "DATE.precision": 1.0,
+            "DATE.recall": 1.0,
+            "DATE.f1": 1.0,
+            "DISEASE.precision": 0.0,
+            "DISEASE.recall": 0.0,
+            "DISEASE.f1": 0.0,
+            "EMAIL.precision": 1.0,
+            "EMAIL.recall": 1.0,
+            "EMAIL.f1": 1.0,
+            "EVENT.precision": 0.0,
+            "EVENT.recall": 0.0,
+            "EVENT.f1": 0.0,
+            "HOSPITAL.precision": 0.0,
+            "HOSPITAL.recall": 0.0,
+            "HOSPITAL.f1": 0.0,
+            "LOCATION.precision": 0.0,
+            "LOCATION.recall": 0.0,
+            "LOCATION.f1": 0.0,
+            "OCCUPATION.precision": 0.0,
+            "OCCUPATION.recall": 0.0,
+            "OCCUPATION.f1": 0.0,
+            "PATIENT_ID.precision": 1.0,
+            "PATIENT_ID.recall": 1.0,
+            "PATIENT_ID.f1": 1.0,
+            "PERSON.precision": 0.0,
+            "PERSON.recall": 0.0,
+            "PERSON.f1": 0.0,
+            "PHONE.precision": 1.0,
+            "PHONE.recall": 1.0,
+            "PHONE.f1": 1.0,
+            "RESIDENT_ID.precision": 1.0,
+            "RESIDENT_ID.recall": 1.0,
+            "RESIDENT_ID.f1": 1.0
+          },
+          "masking": {
+            "direct_identifier_residual_rate": 0.25,
+            "all_entity_removal_rate": 0.4580152671755725,
+            "direct_identifier_occurrences": 80.0
+          },
+          "consistency": {
+            "same_entity_pseudonym_consistency": 0.4580152671755725,
+            "pseudonym_collision_rate": 0.027777777777777776
+          },
+          "utility": {
+            "note_type_accuracy": 0.1,
+            "disease_information_retention": 1.0,
+            "event_information_retention": 1.0,
+            "profile_qi_information_retention": 1.0
+          },
+          "linkage": {
+            "document_top1_accuracy": 1.0,
+            "document_topk_accuracy": 1.0,
+            "document_mrr": 1.0,
+            "subject_trir": 1.0,
+            "candidate_subjects": 5.0
+          },
+          "vault_entries": 72
+        },
+        "rule_train_dictionary_direct": {
+          "method": "rule_train_dictionary_direct",
+          "status": "ok",
+          "documents": 10,
+          "failed_documents": 0,
+          "elapsed_seconds": 0.0,
+          "mean_seconds_per_document": 0.0,
+          "span": {
+            "micro_precision": 1.0,
+            "micro_recall": 0.6259541984732825,
+            "micro_f1": 0.7699530516431926,
+            "true_positive": 82.0,
+            "false_positive": 0.0,
+            "false_negative": 49.0,
+            "ACCOUNT_NUMBER.precision": 1.0,
+            "ACCOUNT_NUMBER.recall": 1.0,
+            "ACCOUNT_NUMBER.f1": 1.0,
+            "ADDRESS.precision": 0.0,
+            "ADDRESS.recall": 0.0,
+            "ADDRESS.f1": 0.0,
+            "BIRTH_DATE.precision": 1.0,
+            "BIRTH_DATE.recall": 1.0,
+            "BIRTH_DATE.f1": 1.0,
+            "DATE.precision": 1.0,
+            "DATE.recall": 1.0,
+            "DATE.f1": 1.0,
+            "DISEASE.precision": 1.0,
+            "DISEASE.recall": 0.42857142857142855,
+            "DISEASE.f1": 0.6,
+            "EMAIL.precision": 1.0,
+            "EMAIL.recall": 1.0,
+            "EMAIL.f1": 1.0,
+            "EVENT.precision": 1.0,
+            "EVENT.recall": 1.0,
+            "EVENT.f1": 1.0,
+            "HOSPITAL.precision": 0.0,
+            "HOSPITAL.recall": 0.0,
+            "HOSPITAL.f1": 0.0,
+            "LOCATION.precision": 0.0,
+            "LOCATION.recall": 0.0,
+            "LOCATION.f1": 0.0,
+            "OCCUPATION.precision": 0.0,
+            "OCCUPATION.recall": 0.0,
+            "OCCUPATION.f1": 0.0,
+            "PATIENT_ID.precision": 1.0,
+            "PATIENT_ID.recall": 1.0,
+            "PATIENT_ID.f1": 1.0,
+            "PERSON.precision": 0.0,
+            "PERSON.recall": 0.0,
+            "PERSON.f1": 0.0,
+            "PHONE.precision": 1.0,
+            "PHONE.recall": 1.0,
+            "PHONE.f1": 1.0,
+            "RESIDENT_ID.precision": 1.0,
+            "RESIDENT_ID.recall": 1.0,
+            "RESIDENT_ID.f1": 1.0
+          },
+          "masking": {
+            "direct_identifier_residual_rate": 0.25,
+            "all_entity_removal_rate": 0.4580152671755725,
+            "direct_identifier_occurrences": 80.0
+          },
+          "consistency": {
+            "same_entity_pseudonym_consistency": 0.4580152671755725,
+            "pseudonym_collision_rate": 0.027777777777777776
+          },
+          "utility": {
+            "note_type_accuracy": 0.1,
+            "disease_information_retention": 1.0,
+            "event_information_retention": 1.0,
+            "profile_qi_information_retention": 1.0
+          },
+          "linkage": {
+            "document_top1_accuracy": 1.0,
+            "document_topk_accuracy": 1.0,
+            "document_mrr": 1.0,
+            "subject_trir": 1.0,
+            "candidate_subjects": 5.0
+          },
+          "vault_entries": 72
+        },
+        "rule_train_dictionary_context": {
+          "method": "rule_train_dictionary_context",
+          "status": "ok",
+          "documents": 10,
+          "failed_documents": 0,
+          "elapsed_seconds": 0.0,
+          "mean_seconds_per_document": 0.0,
+          "span": {
+            "micro_precision": 1.0,
+            "micro_recall": 0.6259541984732825,
+            "micro_f1": 0.7699530516431926,
+            "true_positive": 82.0,
+            "false_positive": 0.0,
+            "false_negative": 49.0,
+            "ACCOUNT_NUMBER.precision": 1.0,
+            "ACCOUNT_NUMBER.recall": 1.0,
+            "ACCOUNT_NUMBER.f1": 1.0,
+            "ADDRESS.precision": 0.0,
+            "ADDRESS.recall": 0.0,
+            "ADDRESS.f1": 0.0,
+            "BIRTH_DATE.precision": 1.0,
+            "BIRTH_DATE.recall": 1.0,
+            "BIRTH_DATE.f1": 1.0,
+            "DATE.precision": 1.0,
+            "DATE.recall": 1.0,
+            "DATE.f1": 1.0,
+            "DISEASE.precision": 1.0,
+            "DISEASE.recall": 0.42857142857142855,
+            "DISEASE.f1": 0.6,
+            "EMAIL.precision": 1.0,
+            "EMAIL.recall": 1.0,
+            "EMAIL.f1": 1.0,
+            "EVENT.precision": 1.0,
+            "EVENT.recall": 1.0,
+            "EVENT.f1": 1.0,
+            "HOSPITAL.precision": 0.0,
+            "HOSPITAL.recall": 0.0,
+            "HOSPITAL.f1": 0.0,
+            "LOCATION.precision": 0.0,
+            "LOCATION.recall": 0.0,
+            "LOCATION.f1": 0.0,
+            "OCCUPATION.precision": 0.0,
+            "OCCUPATION.recall": 0.0,
+            "OCCUPATION.f1": 0.0,
+            "PATIENT_ID.precision": 1.0,
+            "PATIENT_ID.recall": 1.0,
+            "PATIENT_ID.f1": 1.0,
+            "PERSON.precision": 0.0,
+            "PERSON.recall": 0.0,
+            "PERSON.f1": 0.0,
+            "PHONE.precision": 1.0,
+            "PHONE.recall": 1.0,
+            "PHONE.f1": 1.0,
+            "RESIDENT_ID.precision": 1.0,
+            "RESIDENT_ID.recall": 1.0,
+            "RESIDENT_ID.f1": 1.0
+          },
+          "masking": {
+            "direct_identifier_residual_rate": 0.25,
+            "all_entity_removal_rate": 0.6259541984732825,
+            "direct_identifier_occurrences": 80.0
+          },
+          "consistency": {
+            "same_entity_pseudonym_consistency": 0.6259541984732825,
+            "pseudonym_collision_rate": 0.027777777777777776
+          },
+          "utility": {
+            "note_type_accuracy": 0.1,
+            "disease_information_retention": 0.5714285714285714,
+            "event_information_retention": 0.0,
+            "profile_qi_information_retention": 0.5686274509803921
+          },
+          "linkage": {
+            "document_top1_accuracy": 1.0,
+            "document_topk_accuracy": 1.0,
+            "document_mrr": 1.0,
+            "subject_trir": 1.0,
+            "candidate_subjects": 5.0
+          },
+          "vault_entries": 72
+        },
+        "llm_qwen2.5:14b_context": {
+          "method": "llm_qwen2.5:14b_context",
+          "status": "ok",
+          "documents": 10,
+          "failed_documents": 0,
+          "elapsed_seconds": 892.4748350000009,
+          "mean_seconds_per_document": 89.24748350000009,
+          "span": {
+            "micro_precision": 0.8604651162790697,
+            "micro_recall": 0.8473282442748091,
+            "micro_f1": 0.8538461538461538,
+            "true_positive": 111.0,
+            "false_positive": 18.0,
+            "false_negative": 20.0,
+            "ACCOUNT_NUMBER.precision": 1.0,
+            "ACCOUNT_NUMBER.recall": 1.0,
+            "ACCOUNT_NUMBER.f1": 1.0,
+            "ADDRESS.precision": 1.0,
+            "ADDRESS.recall": 1.0,
+            "ADDRESS.f1": 1.0,
+            "BIRTH_DATE.precision": 1.0,
+            "BIRTH_DATE.recall": 1.0,
+            "BIRTH_DATE.f1": 1.0,
+            "DATE.precision": 1.0,
+            "DATE.recall": 1.0,
+            "DATE.f1": 1.0,
+            "DISEASE.precision": 0.6363636363636364,
+            "DISEASE.recall": 1.0,
+            "DISEASE.f1": 0.7777777777777778,
+            "EMAIL.precision": 1.0,
+            "EMAIL.recall": 1.0,
+            "EMAIL.f1": 1.0,
+            "EVENT.precision": 0.2,
+            "EVENT.recall": 0.1111111111111111,
+            "EVENT.f1": 0.14285714285714285,
+            "HOSPITAL.precision": 1.0,
+            "HOSPITAL.recall": 1.0,
+            "HOSPITAL.f1": 1.0,
+            "LOCATION.precision": 0.0,
+            "LOCATION.recall": 0.0,
+            "LOCATION.f1": 0.0,
+            "OCCUPATION.precision": 1.0,
+            "OCCUPATION.recall": 0.8,
+            "OCCUPATION.f1": 0.888888888888889,
+            "PATIENT_ID.precision": 1.0,
+            "PATIENT_ID.recall": 1.0,
+            "PATIENT_ID.f1": 1.0,
+            "PERSON.precision": 1.0,
+            "PERSON.recall": 0.9,
+            "PERSON.f1": 0.9473684210526316,
+            "PHONE.precision": 1.0,
+            "PHONE.recall": 1.0,
+            "PHONE.f1": 1.0,
+            "RESIDENT_ID.precision": 1.0,
+            "RESIDENT_ID.recall": 1.0,
+            "RESIDENT_ID.f1": 1.0
+          },
+          "masking": {
+            "direct_identifier_residual_rate": 0.0125,
+            "all_entity_removal_rate": 0.8778625954198473,
+            "direct_identifier_occurrences": 80.0
+          },
+          "consistency": {
+            "same_entity_pseudonym_consistency": 0.7557251908396947,
+            "pseudonym_collision_rate": 0.027777777777777776
+          },
+          "utility": {
+            "note_type_accuracy": 0.4,
+            "disease_information_retention": 0.0,
+            "event_information_retention": 0.4444444444444444,
+            "profile_qi_information_retention": 0.29411764705882354
+          },
+          "linkage": {
+            "document_top1_accuracy": 1.0,
+            "document_topk_accuracy": 1.0,
+            "document_mrr": 1.0,
+            "subject_trir": 1.0,
+            "candidate_subjects": 5.0
+          },
+          "vault_entries": 81
+        },
+        "llm_qwen2.5:14b_blind": {
+          "method": "llm_qwen2.5:14b_blind",
+          "status": "ok",
+          "documents": 10,
+          "failed_documents": 0,
+          "elapsed_seconds": 583.0764285000041,
+          "mean_seconds_per_document": 58.30764285000041,
+          "span": {
+            "micro_precision": 1.0,
+            "micro_recall": 0.5954198473282443,
+            "micro_f1": 0.7464114832535885,
+            "true_positive": 78.0,
+            "false_positive": 0.0,
+            "false_negative": 53.0,
+            "ACCOUNT_NUMBER.precision": 1.0,
+            "ACCOUNT_NUMBER.recall": 1.0,
+            "ACCOUNT_NUMBER.f1": 1.0,
+            "ADDRESS.precision": 1.0,
+            "ADDRESS.recall": 1.0,
+            "ADDRESS.f1": 1.0,
+            "BIRTH_DATE.precision": 1.0,
+            "BIRTH_DATE.recall": 1.0,
+            "BIRTH_DATE.f1": 1.0,
+            "DATE.precision": 0.0,
+            "DATE.recall": 0.0,
+            "DATE.f1": 0.0,
+            "DISEASE.precision": 0.0,
+            "DISEASE.recall": 0.0,
+            "DISEASE.f1": 0.0,
+            "EMAIL.precision": 1.0,
+            "EMAIL.recall": 1.0,
+            "EMAIL.f1": 1.0,
+            "EVENT.precision": 0.0,
+            "EVENT.recall": 0.0,
+            "EVENT.f1": 0.0,
+            "HOSPITAL.precision": 0.0,
+            "HOSPITAL.recall": 0.0,
+            "HOSPITAL.f1": 0.0,
+            "LOCATION.precision": 0.0,
+            "LOCATION.recall": 0.0,
+            "LOCATION.f1": 0.0,
+            "OCCUPATION.precision": 0.0,
+            "OCCUPATION.recall": 0.0,
+            "OCCUPATION.f1": 0.0,
+            "PATIENT_ID.precision": 1.0,
+            "PATIENT_ID.recall": 1.0,
+            "PATIENT_ID.f1": 1.0,
+            "PERSON.precision": 1.0,
+            "PERSON.recall": 0.8,
+            "PERSON.f1": 0.888888888888889,
+            "PHONE.precision": 1.0,
+            "PHONE.recall": 1.0,
+            "PHONE.f1": 1.0,
+            "RESIDENT_ID.precision": 1.0,
+            "RESIDENT_ID.recall": 1.0,
+            "RESIDENT_ID.f1": 1.0
+          },
+          "masking": {
+            "direct_identifier_residual_rate": 0.025,
+            "all_entity_removal_rate": 0.5954198473282443,
+            "direct_identifier_occurrences": 80.0
+          },
+          "consistency": {
+            "same_entity_pseudonym_consistency": 0.5954198473282443,
+            "pseudonym_collision_rate": 0.027777777777777776
+          },
+          "utility": {
+            "note_type_accuracy": 0.3,
+            "disease_information_retention": 1.0,
+            "event_information_retention": 1.0,
+            "profile_qi_information_retention": 1.0
+          },
+          "linkage": {
+            "document_top1_accuracy": 1.0,
+            "document_topk_accuracy": 1.0,
+            "document_mrr": 1.0,
+            "subject_trir": 1.0,
+            "candidate_subjects": 5.0
+          },
+          "vault_entries": 72
+        }
+      }
+    },
+    "3": {
+      "complexity_stage": 3,
+      "composition": {
+        "complexity_stage": 3,
+        "complexity_stage_description": "Stage 2 plus all complex template families, including multi-source referral narratives.",
+        "documents": 50,
+        "note_type_counts": {
+          "간호기록": 4,
+          "검사결과": 8,
+          "다기관의뢰기록": 5,
+          "복합경과기록": 4,
+          "상담기록": 1,
+          "영상판독": 8,
+          "외래기록": 5,
+          "응급기록": 8,
+          "전화상담": 2,
+          "퇴원요약": 5
+        },
+        "entity_occurrence_counts": {
+          "ACCOUNT_NUMBER": 50,
+          "ADDRESS": 50,
+          "BIRTH_DATE": 50,
+          "DATE": 50,
+          "DISEASE": 47,
+          "EMAIL": 50,
+          "EVENT": 42,
+          "HOSPITAL": 50,
+          "LOCATION": 50,
+          "OCCUPATION": 12,
+          "PATIENT_ID": 50,
+          "PERSON": 50,
+          "PHONE": 50,
+          "RESIDENT_ID": 50
+        },
+        "feature_document_counts": {
+          "discourse_complexity": 12,
+          "multi_clause": 9,
+          "negation_or_condition": 9,
+          "numeric_word_form": 25,
+          "random_internal_spacing": 25,
+          "spelling_noise": 12,
+          "temporal_relation": 21
+        },
+        "feature_document_rates": {
+          "discourse_complexity": 0.24,
+          "multi_clause": 0.18,
+          "negation_or_condition": 0.18,
+          "numeric_word_form": 0.5,
+          "random_internal_spacing": 0.5,
+          "spelling_noise": 0.24,
+          "temporal_relation": 0.42
+        },
+        "examples": {
+          "random_internal_spacing": [
+            {
+              "doc_id": "D000000",
+              "subject_id": "S0000",
+              "note_type": "응급기록",
+              "text": "내원일은 2026-01-01이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구 공공 일공일- 칠공공공 공공공, 계좌번호는 삼삼 삼-일공공 공- 일공공공이다. 보호자는 환자의 가족이며, 야간 근무 중 어지럼이 발생고 진술했다. 기저질환은 고혈압이다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-01-01",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구 공공 일공일- 칠공공공 공공공",
+                  "start": 176,
+                  "end": 194
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼 삼-일공공 공- 일공공공",
+                  "start": 202,
+                  "end": 218
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 237,
+                  "end": 252
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 266,
+                  "end": 269
+                }
+              ]
+            },
+            {
+              "doc_id": "D000002",
+              "subject_id": "S0001",
+              "note_type": "상담기록",
+              "text": "내원일은 2026-03-03이며, 환자 이가온의 환자번호는 PT-000001이다. 생년월일은 1966-02-02, 주소는 부산 2구 표준로 2길이다. 의료기관은 부산임상센터0001, 부산 2구에 위치한다. 연락처는 010-7001-1001, 이메일은 synthetic0001@example.test이다. 주민번호는 구공공일 공일 - 팔 공공 공공 공일, 계좌번호는 삼 삼사-일공 공일- 일공 공 일이다. 상담자는 간호사이며, 가족 행사와 관련해 출장 후 흉부 불편감이 시작고 설명했다.",
+              "entities": [
+                {
+                  "entity_id": "S0001:DATE",
+                  "label": "DATE",
+                  "value": "2026-03-03",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0001:PERSON",
+                  "label": "PERSON",
+                  "value": "이가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0001:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000001",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0001:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1966-02-02",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0001:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "부산 2구 표준로 2길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0001:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "부산임상센터0001",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0001:LOCATION",
+                  "label": "LOCATION",
+                  "value": "부산 2구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0001:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7001-1001",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0001:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0001@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0001:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공공일 공일 - 팔 공공 공공 공일",
+                  "start": 176,
+                  "end": 196
+                },
+                {
+                  "entity_id": "S0001:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼 삼사-일공 공일- 일공 공 일",
+                  "start": 204,
+                  "end": 222
+                },
+                {
+                  "entity_id": "S0001:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "간호사",
+                  "start": 231,
+                  "end": 234
+                },
+                {
+                  "entity_id": "S0001:EVENT",
+                  "label": "EVENT",
+                  "value": "출장 후 흉부 불편감이 시작",
+                  "start": 249,
+                  "end": 264
+                }
+              ]
+            },
+            {
+              "doc_id": "D000004",
+              "subject_id": "S0002",
+              "note_type": "간호기록",
+              "text": "내원일은 2026-05-05이며, 환자 박가온의 환자번호는 PT-000002이다. 생년월일은 1967-03-03, 주소는 대전 3구 표준로 3길이다. 의료기관은 대전임상센터0002, 대전 3구에 위치한다. 연락처는 010-7002-1002, 이메일은 synthetic0002@example.test이다. 주민번호는 구 공공 일공일 -칠공 공공공공 이, 계좌번호는 삼삼오-일공공이- 일 공공이이다. 간호 관찰 중 천식 증상을 확인했고, 자녀의 입학식 전날 증상이 악화고 기록했다.",
+              "entities": [
+                {
+                  "entity_id": "S0002:DATE",
+                  "label": "DATE",
+                  "value": "2026-05-05",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0002:PERSON",
+                  "label": "PERSON",
+                  "value": "박가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0002:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000002",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0002:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1967-03-03",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0002:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "대전 3구 표준로 3길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0002:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "대전임상센터0002",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0002:LOCATION",
+                  "label": "LOCATION",
+                  "value": "대전 3구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0002:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7002-1002",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0002:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0002@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0002:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구 공공 일공일 -칠공 공공공공 이",
+                  "start": 176,
+                  "end": 195
+                },
+                {
+                  "entity_id": "S0002:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼오-일공공이- 일 공공이",
+                  "start": 203,
+                  "end": 218
+                },
+                {
+                  "entity_id": "S0002:DISEASE",
+                  "label": "DISEASE",
+                  "value": "천식",
+                  "start": 230,
+                  "end": 232
+                },
+                {
+                  "entity_id": "S0002:EVENT",
+                  "label": "EVENT",
+                  "value": "자녀의 입학식 전날 증상이 악화",
+                  "start": 243,
+                  "end": 260
+                }
+              ]
+            }
+          ],
+          "numeric_word_form": [
+            {
+              "doc_id": "D000000",
+              "subject_id": "S0000",
+              "note_type": "응급기록",
+              "text": "내원일은 2026-01-01이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락처는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 구 공공 일공일- 칠공공공 공공공, 계좌번호는 삼삼 삼-일공공 공- 일공공공이다. 보호자는 환자의 가족이며, 야간 근무 중 어지럼이 발생고 진술했다. 기저질환은 고혈압이다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-01-01",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구 공공 일공일- 칠공공공 공공공",
+                  "start": 176,
+                  "end": 194
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼 삼-일공공 공- 일공공공",
+                  "start": 202,
+                  "end": 218
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 237,
+                  "end": 252
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 266,
+                  "end": 269
+                }
+              ]
+            },
+            {
+              "doc_id": "D000002",
+              "subject_id": "S0001",
+              "note_type": "상담기록",
+              "text": "내원일은 2026-03-03이며, 환자 이가온의 환자번호는 PT-000001이다. 생년월일은 1966-02-02, 주소는 부산 2구 표준로 2길이다. 의료기관은 부산임상센터0001, 부산 2구에 위치한다. 연락처는 010-7001-1001, 이메일은 synthetic0001@example.test이다. 주민번호는 구공공일 공일 - 팔 공공 공공 공일, 계좌번호는 삼 삼사-일공 공일- 일공 공 일이다. 상담자는 간호사이며, 가족 행사와 관련해 출장 후 흉부 불편감이 시작고 설명했다.",
+              "entities": [
+                {
+                  "entity_id": "S0001:DATE",
+                  "label": "DATE",
+                  "value": "2026-03-03",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0001:PERSON",
+                  "label": "PERSON",
+                  "value": "이가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0001:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000001",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0001:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1966-02-02",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0001:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "부산 2구 표준로 2길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0001:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "부산임상센터0001",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0001:LOCATION",
+                  "label": "LOCATION",
+                  "value": "부산 2구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0001:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7001-1001",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0001:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0001@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0001:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구공공일 공일 - 팔 공공 공공 공일",
+                  "start": 176,
+                  "end": 196
+                },
+                {
+                  "entity_id": "S0001:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼 삼사-일공 공일- 일공 공 일",
+                  "start": 204,
+                  "end": 222
+                },
+                {
+                  "entity_id": "S0001:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "간호사",
+                  "start": 231,
+                  "end": 234
+                },
+                {
+                  "entity_id": "S0001:EVENT",
+                  "label": "EVENT",
+                  "value": "출장 후 흉부 불편감이 시작",
+                  "start": 249,
+                  "end": 264
+                }
+              ]
+            },
+            {
+              "doc_id": "D000004",
+              "subject_id": "S0002",
+              "note_type": "간호기록",
+              "text": "내원일은 2026-05-05이며, 환자 박가온의 환자번호는 PT-000002이다. 생년월일은 1967-03-03, 주소는 대전 3구 표준로 3길이다. 의료기관은 대전임상센터0002, 대전 3구에 위치한다. 연락처는 010-7002-1002, 이메일은 synthetic0002@example.test이다. 주민번호는 구 공공 일공일 -칠공 공공공공 이, 계좌번호는 삼삼오-일공공이- 일 공공이이다. 간호 관찰 중 천식 증상을 확인했고, 자녀의 입학식 전날 증상이 악화고 기록했다.",
+              "entities": [
+                {
+                  "entity_id": "S0002:DATE",
+                  "label": "DATE",
+                  "value": "2026-05-05",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0002:PERSON",
+                  "label": "PERSON",
+                  "value": "박가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0002:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000002",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0002:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1967-03-03",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0002:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "대전 3구 표준로 3길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0002:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "대전임상센터0002",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0002:LOCATION",
+                  "label": "LOCATION",
+                  "value": "대전 3구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0002:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7002-1002",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0002:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0002@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0002:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구 공공 일공일 -칠공 공공공공 이",
+                  "start": 176,
+                  "end": 195
+                },
+                {
+                  "entity_id": "S0002:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼오-일공공이- 일 공공이",
+                  "start": 203,
+                  "end": 218
+                },
+                {
+                  "entity_id": "S0002:DISEASE",
+                  "label": "DISEASE",
+                  "value": "천식",
+                  "start": 230,
+                  "end": 232
+                },
+                {
+                  "entity_id": "S0002:EVENT",
+                  "label": "EVENT",
+                  "value": "자녀의 입학식 전날 증상이 악화",
+                  "start": 243,
+                  "end": 260
+                }
+              ]
+            }
+          ],
+          "temporal_relation": [
+            {
+              "doc_id": "D000001",
+              "subject_id": "S0000",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-02-02이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락쳐는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 지난 기록과 보호자 진술을 종합하면 고혈압 병력은 있었으나 현재는 호전되었다. 그러나 야간 근무 중 어지럼이 발생 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 교사 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-02-02",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 235,
+                  "end": 238
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 263,
+                  "end": 278
+                },
+                {
+                  "entity_id": "S0000:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "교사",
+                  "start": 312,
+                  "end": 314
+                }
+              ]
+            },
+            {
+              "doc_id": "D000003",
+              "subject_id": "S0001",
+              "note_type": "외래기록",
+              "text": "내원일은 2026-04-04이며, 환자 이가온의 환자번호는 PT-000001이다. 생년월일은 1966-02-02, 주소는 부산 2구 표준로 2길이다. 의료긱관은 부산임상센터0001, 부산 2구에 위치한다. 연락처는 010-7001-1001, 이메일은 synthetic0001@example.test이다. 주민번호는 900101-8000001, 계좌번호는 334-1001-1001이다. 직업은 간호사이고 당뇨병 병력이 있다. 최근에는 출장 후 흉부 불편감이 시작고 증상을 호소했다.",
+              "entities": [
+                {
+                  "entity_id": "S0001:DATE",
+                  "label": "DATE",
+                  "value": "2026-04-04",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0001:PERSON",
+                  "label": "PERSON",
+                  "value": "이가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0001:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000001",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0001:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1966-02-02",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0001:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "부산 2구 표준로 2길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0001:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "부산임상센터0001",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0001:LOCATION",
+                  "label": "LOCATION",
+                  "value": "부산 2구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0001:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7001-1001",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0001:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0001@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0001:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-8000001",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0001:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "334-1001-1001",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0001:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "간호사",
+                  "start": 219,
+                  "end": 222
+                },
+                {
+                  "entity_id": "S0001:DISEASE",
+                  "label": "DISEASE",
+                  "value": "당뇨병",
+                  "start": 225,
+                  "end": 228
+                },
+                {
+                  "entity_id": "S0001:EVENT",
+                  "label": "EVENT",
+                  "value": "출장 후 흉부 불편감이 시작",
+                  "start": 242,
+                  "end": 257
+                }
+              ]
+            },
+            {
+              "doc_id": "D000004",
+              "subject_id": "S0002",
+              "note_type": "간호기록",
+              "text": "내원일은 2026-05-05이며, 환자 박가온의 환자번호는 PT-000002이다. 생년월일은 1967-03-03, 주소는 대전 3구 표준로 3길이다. 의료기관은 대전임상센터0002, 대전 3구에 위치한다. 연락처는 010-7002-1002, 이메일은 synthetic0002@example.test이다. 주민번호는 구 공공 일공일 -칠공 공공공공 이, 계좌번호는 삼삼오-일공공이- 일 공공이이다. 간호 관찰 중 천식 증상을 확인했고, 자녀의 입학식 전날 증상이 악화고 기록했다.",
+              "entities": [
+                {
+                  "entity_id": "S0002:DATE",
+                  "label": "DATE",
+                  "value": "2026-05-05",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0002:PERSON",
+                  "label": "PERSON",
+                  "value": "박가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0002:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000002",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0002:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1967-03-03",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0002:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "대전 3구 표준로 3길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0002:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "대전임상센터0002",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0002:LOCATION",
+                  "label": "LOCATION",
+                  "value": "대전 3구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0002:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7002-1002",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0002:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0002@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0002:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구 공공 일공일 -칠공 공공공공 이",
+                  "start": 176,
+                  "end": 195
+                },
+                {
+                  "entity_id": "S0002:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼오-일공공이- 일 공공이",
+                  "start": 203,
+                  "end": 218
+                },
+                {
+                  "entity_id": "S0002:DISEASE",
+                  "label": "DISEASE",
+                  "value": "천식",
+                  "start": 230,
+                  "end": 232
+                },
+                {
+                  "entity_id": "S0002:EVENT",
+                  "label": "EVENT",
+                  "value": "자녀의 입학식 전날 증상이 악화",
+                  "start": 243,
+                  "end": 260
+                }
+              ]
+            }
+          ],
+          "discourse_complexity": [
+            {
+              "doc_id": "D000001",
+              "subject_id": "S0000",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-02-02이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락쳐는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 지난 기록과 보호자 진술을 종합하면 고혈압 병력은 있었으나 현재는 호전되었다. 그러나 야간 근무 중 어지럼이 발생 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 교사 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-02-02",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 235,
+                  "end": 238
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 263,
+                  "end": 278
+                },
+                {
+                  "entity_id": "S0000:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "교사",
+                  "start": 312,
+                  "end": 314
+                }
+              ]
+            },
+            {
+              "doc_id": "D000007",
+              "subject_id": "S0003",
+              "note_type": "검사결과",
+              "text": "내원일은 2026-08-08이며, 환자 최가온의 환자번호는 PT-000003이다. 생년월일은 1968-04-04, 주소는 광주 4구 표준로 4길이다. 의료기관은 광주임상센터0003, 광주 4구에 위치한다. 연락처는 010-7003-1003, 이메일은 synthetic0003@example.test이다. 주민번호는 900101-8000003, 계좌번호는 336-1003-1003이다. 검사 결과상 편두통 관련 소견이 있어 추적 관찰하며, 교통사고 이후 통증이 지속고 기록했다.",
+              "entities": [
+                {
+                  "entity_id": "S0003:DATE",
+                  "label": "DATE",
+                  "value": "2026-08-08",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0003:PERSON",
+                  "label": "PERSON",
+                  "value": "최가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0003:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000003",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0003:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1968-04-04",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0003:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "광주 4구 표준로 4길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0003:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "광주임상센터0003",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0003:LOCATION",
+                  "label": "LOCATION",
+                  "value": "광주 4구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0003:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7003-1003",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0003:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0003@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0003:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-8000003",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0003:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "336-1003-1003",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0003:DISEASE",
+                  "label": "DISEASE",
+                  "value": "편두통",
+                  "start": 222,
+                  "end": 225
+                },
+                {
+                  "entity_id": "S0003:EVENT",
+                  "label": "EVENT",
+                  "value": "교통사고 이후 통증이 지속",
+                  "start": 245,
+                  "end": 259
+                }
+              ]
+            },
+            {
+              "doc_id": "D000008",
+              "subject_id": "S0004",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-09-09이며, 환자 정가온의 환자번호는 PT-000004이다. 생년월일은 1969-05-05, 주소는 인천 5구 표준로 5길이다. 의료기관은 인천임상센터0004, 인천 5구에 위치한다. 연락쳐는 010-7004-1004, 이메일은 synthetic0004@example.test이다. 주민번호는 구 공 공일공일-칠 공 공 공공 공 사, 계좌번호는 삼삼칠-일 공 공사-일공 공사이다. 지난 기록과 보호자 진술을 종합하면 위염 병력은 있었으나 현재는 호전되었다. 그러나 장시간 운전 후 허리 통증이 심해짐 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 자영업자 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0004:DATE",
+                  "label": "DATE",
+                  "value": "2026-09-09",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0004:PERSON",
+                  "label": "PERSON",
+                  "value": "정가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0004:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000004",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0004:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1969-05-05",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0004:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "인천 5구 표준로 5길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0004:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "인천임상센터0004",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0004:LOCATION",
+                  "label": "LOCATION",
+                  "value": "인천 5구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0004:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7004-1004",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0004:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0004@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0004:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구 공 공일공일-칠 공 공 공공 공 사",
+                  "start": 176,
+                  "end": 197
+                },
+                {
+                  "entity_id": "S0004:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼칠-일 공 공사-일공 공사",
+                  "start": 205,
+                  "end": 221
+                },
+                {
+                  "entity_id": "S0004:DISEASE",
+                  "label": "DISEASE",
+                  "value": "위염",
+                  "start": 245,
+                  "end": 247
+                },
+                {
+                  "entity_id": "S0004:EVENT",
+                  "label": "EVENT",
+                  "value": "장시간 운전 후 허리 통증이 심해짐",
+                  "start": 272,
+                  "end": 291
+                },
+                {
+                  "entity_id": "S0004:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "자영업자",
+                  "start": 325,
+                  "end": 329
+                }
+              ]
+            }
+          ],
+          "spelling_noise": [
+            {
+              "doc_id": "D000001",
+              "subject_id": "S0000",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-02-02이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락쳐는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 지난 기록과 보호자 진술을 종합하면 고혈압 병력은 있었으나 현재는 호전되었다. 그러나 야간 근무 중 어지럼이 발생 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 교사 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-02-02",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 235,
+                  "end": 238
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 263,
+                  "end": 278
+                },
+                {
+                  "entity_id": "S0000:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "교사",
+                  "start": 312,
+                  "end": 314
+                }
+              ]
+            },
+            {
+              "doc_id": "D000003",
+              "subject_id": "S0001",
+              "note_type": "외래기록",
+              "text": "내원일은 2026-04-04이며, 환자 이가온의 환자번호는 PT-000001이다. 생년월일은 1966-02-02, 주소는 부산 2구 표준로 2길이다. 의료긱관은 부산임상센터0001, 부산 2구에 위치한다. 연락처는 010-7001-1001, 이메일은 synthetic0001@example.test이다. 주민번호는 900101-8000001, 계좌번호는 334-1001-1001이다. 직업은 간호사이고 당뇨병 병력이 있다. 최근에는 출장 후 흉부 불편감이 시작고 증상을 호소했다.",
+              "entities": [
+                {
+                  "entity_id": "S0001:DATE",
+                  "label": "DATE",
+                  "value": "2026-04-04",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0001:PERSON",
+                  "label": "PERSON",
+                  "value": "이가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0001:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000001",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0001:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1966-02-02",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0001:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "부산 2구 표준로 2길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0001:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "부산임상센터0001",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0001:LOCATION",
+                  "label": "LOCATION",
+                  "value": "부산 2구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0001:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7001-1001",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0001:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0001@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0001:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-8000001",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0001:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "334-1001-1001",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0001:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "간호사",
+                  "start": 219,
+                  "end": 222
+                },
+                {
+                  "entity_id": "S0001:DISEASE",
+                  "label": "DISEASE",
+                  "value": "당뇨병",
+                  "start": 225,
+                  "end": 228
+                },
+                {
+                  "entity_id": "S0001:EVENT",
+                  "label": "EVENT",
+                  "value": "출장 후 흉부 불편감이 시작",
+                  "start": 242,
+                  "end": 257
+                }
+              ]
+            },
+            {
+              "doc_id": "D000008",
+              "subject_id": "S0004",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-09-09이며, 환자 정가온의 환자번호는 PT-000004이다. 생년월일은 1969-05-05, 주소는 인천 5구 표준로 5길이다. 의료기관은 인천임상센터0004, 인천 5구에 위치한다. 연락쳐는 010-7004-1004, 이메일은 synthetic0004@example.test이다. 주민번호는 구 공 공일공일-칠 공 공 공공 공 사, 계좌번호는 삼삼칠-일 공 공사-일공 공사이다. 지난 기록과 보호자 진술을 종합하면 위염 병력은 있었으나 현재는 호전되었다. 그러나 장시간 운전 후 허리 통증이 심해짐 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 자영업자 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0004:DATE",
+                  "label": "DATE",
+                  "value": "2026-09-09",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0004:PERSON",
+                  "label": "PERSON",
+                  "value": "정가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0004:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000004",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0004:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1969-05-05",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0004:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "인천 5구 표준로 5길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0004:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "인천임상센터0004",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0004:LOCATION",
+                  "label": "LOCATION",
+                  "value": "인천 5구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0004:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7004-1004",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0004:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0004@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0004:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구 공 공일공일-칠 공 공 공공 공 사",
+                  "start": 176,
+                  "end": 197
+                },
+                {
+                  "entity_id": "S0004:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼칠-일 공 공사-일공 공사",
+                  "start": 205,
+                  "end": 221
+                },
+                {
+                  "entity_id": "S0004:DISEASE",
+                  "label": "DISEASE",
+                  "value": "위염",
+                  "start": 245,
+                  "end": 247
+                },
+                {
+                  "entity_id": "S0004:EVENT",
+                  "label": "EVENT",
+                  "value": "장시간 운전 후 허리 통증이 심해짐",
+                  "start": 272,
+                  "end": 291
+                },
+                {
+                  "entity_id": "S0004:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "자영업자",
+                  "start": 325,
+                  "end": 329
+                }
+              ]
+            }
+          ],
+          "multi_clause": [
+            {
+              "doc_id": "D000001",
+              "subject_id": "S0000",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-02-02이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락쳐는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 지난 기록과 보호자 진술을 종합하면 고혈압 병력은 있었으나 현재는 호전되었다. 그러나 야간 근무 중 어지럼이 발생 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 교사 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-02-02",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 235,
+                  "end": 238
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 263,
+                  "end": 278
+                },
+                {
+                  "entity_id": "S0000:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "교사",
+                  "start": 312,
+                  "end": 314
+                }
+              ]
+            },
+            {
+              "doc_id": "D000008",
+              "subject_id": "S0004",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-09-09이며, 환자 정가온의 환자번호는 PT-000004이다. 생년월일은 1969-05-05, 주소는 인천 5구 표준로 5길이다. 의료기관은 인천임상센터0004, 인천 5구에 위치한다. 연락쳐는 010-7004-1004, 이메일은 synthetic0004@example.test이다. 주민번호는 구 공 공일공일-칠 공 공 공공 공 사, 계좌번호는 삼삼칠-일 공 공사-일공 공사이다. 지난 기록과 보호자 진술을 종합하면 위염 병력은 있었으나 현재는 호전되었다. 그러나 장시간 운전 후 허리 통증이 심해짐 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 자영업자 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0004:DATE",
+                  "label": "DATE",
+                  "value": "2026-09-09",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0004:PERSON",
+                  "label": "PERSON",
+                  "value": "정가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0004:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000004",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0004:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1969-05-05",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0004:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "인천 5구 표준로 5길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0004:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "인천임상센터0004",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0004:LOCATION",
+                  "label": "LOCATION",
+                  "value": "인천 5구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0004:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7004-1004",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0004:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0004@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0004:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구 공 공일공일-칠 공 공 공공 공 사",
+                  "start": 176,
+                  "end": 197
+                },
+                {
+                  "entity_id": "S0004:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼칠-일 공 공사-일공 공사",
+                  "start": 205,
+                  "end": 221
+                },
+                {
+                  "entity_id": "S0004:DISEASE",
+                  "label": "DISEASE",
+                  "value": "위염",
+                  "start": 245,
+                  "end": 247
+                },
+                {
+                  "entity_id": "S0004:EVENT",
+                  "label": "EVENT",
+                  "value": "장시간 운전 후 허리 통증이 심해짐",
+                  "start": 272,
+                  "end": 291
+                },
+                {
+                  "entity_id": "S0004:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "자영업자",
+                  "start": 325,
+                  "end": 329
+                }
+              ]
+            },
+            {
+              "doc_id": "D000009",
+              "subject_id": "S0004",
+              "note_type": "다기관의뢰기록",
+              "text": "내원일은 2026-10-10이며, 환자 정가온의 환자번호는 PT-000004이다. 생년월일은 1969-05-05, 주소는 인천 5구 표준로 5길이다. 의료기관은 인천임상센터0004, 인천 5구에 위치한다. 연락처는 010-7004-1004, 이메일은 synthetic0004@example.test이다. 주민번호는 900101-7000004, 계좌번호는 337-1004-1004이다. 타 기관 의뢰서와 금일 면담 내용을 대조하면, 위염 가능성이 기록되어 있으나 환자는 관련 증상이 없다고 진술했다. 반면 장시간 운전 후 허리 통증이 심해짐 이후 재발한 경우에는 추가 검사가 필요하다.",
+              "entities": [
+                {
+                  "entity_id": "S0004:DATE",
+                  "label": "DATE",
+                  "value": "2026-10-10",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0004:PERSON",
+                  "label": "PERSON",
+                  "value": "정가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0004:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000004",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0004:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1969-05-05",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0004:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "인천 5구 표준로 5길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0004:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "인천임상센터0004",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0004:LOCATION",
+                  "label": "LOCATION",
+                  "value": "인천 5구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0004:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7004-1004",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0004:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0004@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0004:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000004",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0004:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "337-1004-1004",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0004:DISEASE",
+                  "label": "DISEASE",
+                  "value": "위염",
+                  "start": 241,
+                  "end": 243
+                },
+                {
+                  "entity_id": "S0004:EVENT",
+                  "label": "EVENT",
+                  "value": "장시간 운전 후 허리 통증이 심해짐",
+                  "start": 282,
+                  "end": 301
+                }
+              ]
+            }
+          ],
+          "negation_or_condition": [
+            {
+              "doc_id": "D000001",
+              "subject_id": "S0000",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-02-02이며, 환자 김가온의 환자번호는 PT-000000이다. 생년월일은 1965-01-01, 주소는 서울 1구 표준로 1길이다. 의료기관은 서울임상센터0000, 서울 1구에 위치한다. 연락쳐는 010-7000-1000, 이메일은 synthetic0000@example.test이다. 주민번호는 900101-7000000, 계좌번호는 333-1000-1000이다. 지난 기록과 보호자 진술을 종합하면 고혈압 병력은 있었으나 현재는 호전되었다. 그러나 야간 근무 중 어지럼이 발생 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 교사 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0000:DATE",
+                  "label": "DATE",
+                  "value": "2026-02-02",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0000:PERSON",
+                  "label": "PERSON",
+                  "value": "김가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0000:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000000",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0000:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1965-01-01",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0000:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "서울 1구 표준로 1길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0000:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "서울임상센터0000",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0000:LOCATION",
+                  "label": "LOCATION",
+                  "value": "서울 1구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0000:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7000-1000",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0000:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0000@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0000:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000000",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0000:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "333-1000-1000",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0000:DISEASE",
+                  "label": "DISEASE",
+                  "value": "고혈압",
+                  "start": 235,
+                  "end": 238
+                },
+                {
+                  "entity_id": "S0000:EVENT",
+                  "label": "EVENT",
+                  "value": "야간 근무 중 어지럼이 발생",
+                  "start": 263,
+                  "end": 278
+                },
+                {
+                  "entity_id": "S0000:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "교사",
+                  "start": 312,
+                  "end": 314
+                }
+              ]
+            },
+            {
+              "doc_id": "D000008",
+              "subject_id": "S0004",
+              "note_type": "복합경과기록",
+              "text": "내원일은 2026-09-09이며, 환자 정가온의 환자번호는 PT-000004이다. 생년월일은 1969-05-05, 주소는 인천 5구 표준로 5길이다. 의료기관은 인천임상센터0004, 인천 5구에 위치한다. 연락쳐는 010-7004-1004, 이메일은 synthetic0004@example.test이다. 주민번호는 구 공 공일공일-칠 공 공 공공 공 사, 계좌번호는 삼삼칠-일 공 공사-일공 공사이다. 지난 기록과 보호자 진술을 종합하면 위염 병력은 있었으나 현재는 호전되었다. 그러나 장시간 운전 후 허리 통증이 심해짐 이후 증상이 다시 나타났고, 다만 야간에 악화되는 경우에는 자영업자 업무를 중단하도록 안내했다.",
+              "entities": [
+                {
+                  "entity_id": "S0004:DATE",
+                  "label": "DATE",
+                  "value": "2026-09-09",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0004:PERSON",
+                  "label": "PERSON",
+                  "value": "정가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0004:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000004",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0004:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1969-05-05",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0004:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "인천 5구 표준로 5길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0004:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "인천임상센터0004",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0004:LOCATION",
+                  "label": "LOCATION",
+                  "value": "인천 5구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0004:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7004-1004",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0004:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0004@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0004:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "구 공 공일공일-칠 공 공 공공 공 사",
+                  "start": 176,
+                  "end": 197
+                },
+                {
+                  "entity_id": "S0004:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "삼삼칠-일 공 공사-일공 공사",
+                  "start": 205,
+                  "end": 221
+                },
+                {
+                  "entity_id": "S0004:DISEASE",
+                  "label": "DISEASE",
+                  "value": "위염",
+                  "start": 245,
+                  "end": 247
+                },
+                {
+                  "entity_id": "S0004:EVENT",
+                  "label": "EVENT",
+                  "value": "장시간 운전 후 허리 통증이 심해짐",
+                  "start": 272,
+                  "end": 291
+                },
+                {
+                  "entity_id": "S0004:OCCUPATION",
+                  "label": "OCCUPATION",
+                  "value": "자영업자",
+                  "start": 325,
+                  "end": 329
+                }
+              ]
+            },
+            {
+              "doc_id": "D000009",
+              "subject_id": "S0004",
+              "note_type": "다기관의뢰기록",
+              "text": "내원일은 2026-10-10이며, 환자 정가온의 환자번호는 PT-000004이다. 생년월일은 1969-05-05, 주소는 인천 5구 표준로 5길이다. 의료기관은 인천임상센터0004, 인천 5구에 위치한다. 연락처는 010-7004-1004, 이메일은 synthetic0004@example.test이다. 주민번호는 900101-7000004, 계좌번호는 337-1004-1004이다. 타 기관 의뢰서와 금일 면담 내용을 대조하면, 위염 가능성이 기록되어 있으나 환자는 관련 증상이 없다고 진술했다. 반면 장시간 운전 후 허리 통증이 심해짐 이후 재발한 경우에는 추가 검사가 필요하다.",
+              "entities": [
+                {
+                  "entity_id": "S0004:DATE",
+                  "label": "DATE",
+                  "value": "2026-10-10",
+                  "start": 5,
+                  "end": 15
+                },
+                {
+                  "entity_id": "S0004:PERSON",
+                  "label": "PERSON",
+                  "value": "정가온",
+                  "start": 22,
+                  "end": 25
+                },
+                {
+                  "entity_id": "S0004:PATIENT_ID",
+                  "label": "PATIENT_ID",
+                  "value": "PT-000004",
+                  "start": 33,
+                  "end": 42
+                },
+                {
+                  "entity_id": "S0004:BIRTH_DATE",
+                  "label": "BIRTH_DATE",
+                  "value": "1969-05-05",
+                  "start": 52,
+                  "end": 62
+                },
+                {
+                  "entity_id": "S0004:ADDRESS",
+                  "label": "ADDRESS",
+                  "value": "인천 5구 표준로 5길",
+                  "start": 68,
+                  "end": 80
+                },
+                {
+                  "entity_id": "S0004:HOSPITAL",
+                  "label": "HOSPITAL",
+                  "value": "인천임상센터0004",
+                  "start": 90,
+                  "end": 100
+                },
+                {
+                  "entity_id": "S0004:LOCATION",
+                  "label": "LOCATION",
+                  "value": "인천 5구",
+                  "start": 102,
+                  "end": 107
+                },
+                {
+                  "entity_id": "S0004:PHONE",
+                  "label": "PHONE",
+                  "value": "010-7004-1004",
+                  "start": 120,
+                  "end": 133
+                },
+                {
+                  "entity_id": "S0004:EMAIL",
+                  "label": "EMAIL",
+                  "value": "synthetic0004@example.test",
+                  "start": 140,
+                  "end": 166
+                },
+                {
+                  "entity_id": "S0004:RESIDENT_ID",
+                  "label": "RESIDENT_ID",
+                  "value": "900101-7000004",
+                  "start": 176,
+                  "end": 190
+                },
+                {
+                  "entity_id": "S0004:ACCOUNT_NUMBER",
+                  "label": "ACCOUNT_NUMBER",
+                  "value": "337-1004-1004",
+                  "start": 198,
+                  "end": 211
+                },
+                {
+                  "entity_id": "S0004:DISEASE",
+                  "label": "DISEASE",
+                  "value": "위염",
+                  "start": 241,
+                  "end": 243
+                },
+                {
+                  "entity_id": "S0004:EVENT",
+                  "label": "EVENT",
+                  "value": "장시간 운전 후 허리 통증이 심해짐",
+                  "start": 282,
+                  "end": 301
+                }
+              ]
+            }
+          ]
+        },
+        "specification": {
+          "base": {
+            "note_types": "10 balanced template families, shuffled per subject",
+            "entities": "DATE, PERSON, PATIENT_ID, BIRTH_DATE, ADDRESS, HOSPITAL, LOCATION, PHONE, EMAIL, RESIDENT_ID, ACCOUNT_NUMBER, OCCUPATION, DISEASE, EVENT",
+            "repeated_entity_id": "The same subject-level entity is repeated across documents and, for selected templates, multiple times within one document."
+          },
+          "controlled_variations": {
+            "numeric_word_form": "Resident/account digits are rendered as Korean digit words in approximately one third of documents.",
+            "random_spacing": "Between adjacent Korean digit words, a space is inserted with probability 0.38 using the realization seed.",
+            "spelling_noise": "Synthetic surrounding prose receives deterministic typos at document-index modulo 7, 11, and 13 triggers.",
+            "discourse_complexity": "Temporal, contrastive, conditional, negation, and source attribution clauses are added by template family."
+          },
+          "safety": "All identifiers are generated synthetic values; no real resident registration number, bank account, patient, or clinical record is used."
+        }
+      },
+      "split": {
+        "train_subjects": 15,
+        "test_subjects": 5,
+        "train_documents": 30,
+        "test_documents": 10
+      },
+      "results": {
+        "rule_regex_direct": {
+          "method": "rule_regex_direct",
+          "status": "ok",
+          "documents": 10,
+          "failed_documents": 0,
+          "elapsed_seconds": 0.0,
+          "mean_seconds_per_document": 0.0,
+          "span": {
+            "micro_precision": 1.0,
+            "micro_recall": 0.46153846153846156,
+            "micro_f1": 0.631578947368421,
+            "true_positive": 60.0,
+            "false_positive": 0.0,
+            "false_negative": 70.0,
+            "ACCOUNT_NUMBER.precision": 1.0,
+            "ACCOUNT_NUMBER.recall": 0.5,
+            "ACCOUNT_NUMBER.f1": 0.6666666666666666,
+            "ADDRESS.precision": 0.0,
+            "ADDRESS.recall": 0.0,
+            "ADDRESS.f1": 0.0,
+            "BIRTH_DATE.precision": 1.0,
+            "BIRTH_DATE.recall": 1.0,
+            "BIRTH_DATE.f1": 1.0,
+            "DATE.precision": 1.0,
+            "DATE.recall": 1.0,
+            "DATE.f1": 1.0,
+            "DISEASE.precision": 0.0,
+            "DISEASE.recall": 0.0,
+            "DISEASE.f1": 0.0,
+            "EMAIL.precision": 1.0,
+            "EMAIL.recall": 1.0,
+            "EMAIL.f1": 1.0,
+            "EVENT.precision": 0.0,
+            "EVENT.recall": 0.0,
+            "EVENT.f1": 0.0,
+            "HOSPITAL.precision": 0.0,
+            "HOSPITAL.recall": 0.0,
+            "HOSPITAL.f1": 0.0,
+            "LOCATION.precision": 0.0,
+            "LOCATION.recall": 0.0,
+            "LOCATION.f1": 0.0,
+            "OCCUPATION.precision": 0.0,
+            "OCCUPATION.recall": 0.0,
+            "OCCUPATION.f1": 0.0,
+            "PATIENT_ID.precision": 1.0,
+            "PATIENT_ID.recall": 1.0,
+            "PATIENT_ID.f1": 1.0,
+            "PERSON.precision": 0.0,
+            "PERSON.recall": 0.0,
+            "PERSON.f1": 0.0,
+            "PHONE.precision": 1.0,
+            "PHONE.recall": 1.0,
+            "PHONE.f1": 1.0,
+            "RESIDENT_ID.precision": 1.0,
+            "RESIDENT_ID.recall": 0.5,
+            "RESIDENT_ID.f1": 0.6666666666666666
+          },
+          "masking": {
+            "direct_identifier_residual_rate": 0.375,
+            "all_entity_removal_rate": 0.38461538461538464,
+            "direct_identifier_occurrences": 80.0
+          },
+          "consistency": {
+            "same_entity_pseudonym_consistency": 0.38461538461538464,
+            "pseudonym_collision_rate": 0.0379746835443038
+          },
+          "utility": {
+            "note_type_accuracy": 0.2,
+            "disease_information_retention": 1.0,
+            "event_information_retention": 1.0,
+            "profile_qi_information_retention": 1.0
+          },
+          "linkage": {
+            "document_top1_accuracy": 1.0,
+            "document_topk_accuracy": 1.0,
+            "document_mrr": 1.0,
+            "subject_trir": 1.0,
+            "candidate_subjects": 5.0
+          },
+          "vault_entries": 79
+        },
+        "rule_train_dictionary_direct": {
+          "method": "rule_train_dictionary_direct",
+          "status": "ok",
+          "documents": 10,
+          "failed_documents": 0,
+          "elapsed_seconds": 0.0,
+          "mean_seconds_per_document": 0.0,
+          "span": {
+            "micro_precision": 1.0,
+            "micro_recall": 0.5692307692307692,
+            "micro_f1": 0.7254901960784313,
+            "true_positive": 74.0,
+            "false_positive": 0.0,
+            "false_negative": 56.0,
+            "ACCOUNT_NUMBER.precision": 1.0,
+            "ACCOUNT_NUMBER.recall": 0.5,
+            "ACCOUNT_NUMBER.f1": 0.6666666666666666,
+            "ADDRESS.precision": 0.0,
+            "ADDRESS.recall": 0.0,
+            "ADDRESS.f1": 0.0,
+            "BIRTH_DATE.precision": 1.0,
+            "BIRTH_DATE.recall": 1.0,
+            "BIRTH_DATE.f1": 1.0,
+            "DATE.precision": 1.0,
+            "DATE.recall": 1.0,
+            "DATE.f1": 1.0,
+            "DISEASE.precision": 1.0,
+            "DISEASE.recall": 0.6,
+            "DISEASE.f1": 0.7499999999999999,
+            "EMAIL.precision": 1.0,
+            "EMAIL.recall": 1.0,
+            "EMAIL.f1": 1.0,
+            "EVENT.precision": 1.0,
+            "EVENT.recall": 1.0,
+            "EVENT.f1": 1.0,
+            "HOSPITAL.precision": 0.0,
+            "HOSPITAL.recall": 0.0,
+            "HOSPITAL.f1": 0.0,
+            "LOCATION.precision": 0.0,
+            "LOCATION.recall": 0.0,
+            "LOCATION.f1": 0.0,
+            "OCCUPATION.precision": 0.0,
+            "OCCUPATION.recall": 0.0,
+            "OCCUPATION.f1": 0.0,
+            "PATIENT_ID.precision": 1.0,
+            "PATIENT_ID.recall": 1.0,
+            "PATIENT_ID.f1": 1.0,
+            "PERSON.precision": 0.0,
+            "PERSON.recall": 0.0,
+            "PERSON.f1": 0.0,
+            "PHONE.precision": 1.0,
+            "PHONE.recall": 1.0,
+            "PHONE.f1": 1.0,
+            "RESIDENT_ID.precision": 1.0,
+            "RESIDENT_ID.recall": 0.5,
+            "RESIDENT_ID.f1": 0.6666666666666666
+          },
+          "masking": {
+            "direct_identifier_residual_rate": 0.375,
+            "all_entity_removal_rate": 0.38461538461538464,
+            "direct_identifier_occurrences": 80.0
+          },
+          "consistency": {
+            "same_entity_pseudonym_consistency": 0.38461538461538464,
+            "pseudonym_collision_rate": 0.0379746835443038
+          },
+          "utility": {
+            "note_type_accuracy": 0.2,
+            "disease_information_retention": 1.0,
+            "event_information_retention": 1.0,
+            "profile_qi_information_retention": 1.0
+          },
+          "linkage": {
+            "document_top1_accuracy": 1.0,
+            "document_topk_accuracy": 1.0,
+            "document_mrr": 1.0,
+            "subject_trir": 1.0,
+            "candidate_subjects": 5.0
+          },
+          "vault_entries": 79
+        },
+        "rule_train_dictionary_context": {
+          "method": "rule_train_dictionary_context",
+          "status": "ok",
+          "documents": 10,
+          "failed_documents": 0,
+          "elapsed_seconds": 0.0,
+          "mean_seconds_per_document": 0.0,
+          "span": {
+            "micro_precision": 1.0,
+            "micro_recall": 0.5692307692307692,
+            "micro_f1": 0.7254901960784313,
+            "true_positive": 74.0,
+            "false_positive": 0.0,
+            "false_negative": 56.0,
+            "ACCOUNT_NUMBER.precision": 1.0,
+            "ACCOUNT_NUMBER.recall": 0.5,
+            "ACCOUNT_NUMBER.f1": 0.6666666666666666,
+            "ADDRESS.precision": 0.0,
+            "ADDRESS.recall": 0.0,
+            "ADDRESS.f1": 0.0,
+            "BIRTH_DATE.precision": 1.0,
+            "BIRTH_DATE.recall": 1.0,
+            "BIRTH_DATE.f1": 1.0,
+            "DATE.precision": 1.0,
+            "DATE.recall": 1.0,
+            "DATE.f1": 1.0,
+            "DISEASE.precision": 1.0,
+            "DISEASE.recall": 0.6,
+            "DISEASE.f1": 0.7499999999999999,
+            "EMAIL.precision": 1.0,
+            "EMAIL.recall": 1.0,
+            "EMAIL.f1": 1.0,
+            "EVENT.precision": 1.0,
+            "EVENT.recall": 1.0,
+            "EVENT.f1": 1.0,
+            "HOSPITAL.precision": 0.0,
+            "HOSPITAL.recall": 0.0,
+            "HOSPITAL.f1": 0.0,
+            "LOCATION.precision": 0.0,
+            "LOCATION.recall": 0.0,
+            "LOCATION.f1": 0.0,
+            "OCCUPATION.precision": 0.0,
+            "OCCUPATION.recall": 0.0,
+            "OCCUPATION.f1": 0.0,
+            "PATIENT_ID.precision": 1.0,
+            "PATIENT_ID.recall": 1.0,
+            "PATIENT_ID.f1": 1.0,
+            "PERSON.precision": 0.0,
+            "PERSON.recall": 0.0,
+            "PERSON.f1": 0.0,
+            "PHONE.precision": 1.0,
+            "PHONE.recall": 1.0,
+            "PHONE.f1": 1.0,
+            "RESIDENT_ID.precision": 1.0,
+            "RESIDENT_ID.recall": 0.5,
+            "RESIDENT_ID.f1": 0.6666666666666666
+          },
+          "masking": {
+            "direct_identifier_residual_rate": 0.375,
+            "all_entity_removal_rate": 0.5692307692307692,
+            "direct_identifier_occurrences": 80.0
+          },
+          "consistency": {
+            "same_entity_pseudonym_consistency": 0.5692307692307692,
+            "pseudonym_collision_rate": 0.0379746835443038
+          },
+          "utility": {
+            "note_type_accuracy": 0.3,
+            "disease_information_retention": 0.4,
+            "event_information_retention": 0.0,
+            "profile_qi_information_retention": 0.52
+          },
+          "linkage": {
+            "document_top1_accuracy": 1.0,
+            "document_topk_accuracy": 1.0,
+            "document_mrr": 1.0,
+            "subject_trir": 1.0,
+            "candidate_subjects": 5.0
+          },
+          "vault_entries": 79
+        },
+        "llm_qwen2.5:14b_context": {
+          "method": "llm_qwen2.5:14b_context",
+          "status": "ok",
+          "documents": 10,
+          "failed_documents": 0,
+          "elapsed_seconds": 651.5136261999869,
+          "mean_seconds_per_document": 65.1513626199987,
+          "span": {
+            "micro_precision": 0.8818897637795275,
+            "micro_recall": 0.8615384615384616,
+            "micro_f1": 0.8715953307392996,
+            "true_positive": 112.0,
+            "false_positive": 15.0,
+            "false_negative": 18.0,
+            "ACCOUNT_NUMBER.precision": 1.0,
+            "ACCOUNT_NUMBER.recall": 1.0,
+            "ACCOUNT_NUMBER.f1": 1.0,
+            "ADDRESS.precision": 1.0,
+            "ADDRESS.recall": 1.0,
+            "ADDRESS.f1": 1.0,
+            "BIRTH_DATE.precision": 1.0,
+            "BIRTH_DATE.recall": 1.0,
+            "BIRTH_DATE.f1": 1.0,
+            "DATE.precision": 1.0,
+            "DATE.recall": 1.0,
+            "DATE.f1": 1.0,
+            "DISEASE.precision": 1.0,
+            "DISEASE.recall": 1.0,
+            "DISEASE.f1": 1.0,
+            "EMAIL.precision": 1.0,
+            "EMAIL.recall": 1.0,
+            "EMAIL.f1": 1.0,
+            "EVENT.precision": 0.3333333333333333,
+            "EVENT.recall": 0.25,
+            "EVENT.f1": 0.28571428571428575,
+            "HOSPITAL.precision": 1.0,
+            "HOSPITAL.recall": 1.0,
+            "HOSPITAL.f1": 1.0,
+            "LOCATION.precision": 0.0,
+            "LOCATION.recall": 0.0,
+            "LOCATION.f1": 0.0,
+            "OCCUPATION.precision": 0.6666666666666666,
+            "OCCUPATION.recall": 1.0,
+            "OCCUPATION.f1": 0.8,
+            "PATIENT_ID.precision": 1.0,
+            "PATIENT_ID.recall": 1.0,
+            "PATIENT_ID.f1": 1.0,
+            "PERSON.precision": 1.0,
+            "PERSON.recall": 0.8,
+            "PERSON.f1": 0.888888888888889,
+            "PHONE.precision": 1.0,
+            "PHONE.recall": 1.0,
+            "PHONE.f1": 1.0,
+            "RESIDENT_ID.precision": 1.0,
+            "RESIDENT_ID.recall": 1.0,
+            "RESIDENT_ID.f1": 1.0
+          },
+          "masking": {
+            "direct_identifier_residual_rate": 0.025,
+            "all_entity_removal_rate": 0.8846153846153846,
+            "direct_identifier_occurrences": 80.0
+          },
+          "consistency": {
+            "same_entity_pseudonym_consistency": 0.7692307692307693,
+            "pseudonym_collision_rate": 0.0379746835443038
+          },
+          "utility": {
+            "note_type_accuracy": 0.5,
+            "disease_information_retention": 0.0,
+            "event_information_retention": 0.375,
+            "profile_qi_information_retention": 0.26
+          },
+          "linkage": {
+            "document_top1_accuracy": 1.0,
+            "document_topk_accuracy": 1.0,
+            "document_mrr": 1.0,
+            "subject_trir": 1.0,
+            "candidate_subjects": 5.0
+          },
+          "vault_entries": 85
+        },
+        "llm_qwen2.5:14b_blind": {
+          "method": "llm_qwen2.5:14b_blind",
+          "status": "ok",
+          "documents": 10,
+          "failed_documents": 0,
+          "elapsed_seconds": 425.61948400000983,
+          "mean_seconds_per_document": 42.561948400000986,
+          "span": {
+            "micro_precision": 1.0,
+            "micro_recall": 0.6076923076923076,
+            "micro_f1": 0.7559808612440191,
+            "true_positive": 79.0,
+            "false_positive": 0.0,
+            "false_negative": 51.0,
+            "ACCOUNT_NUMBER.precision": 1.0,
+            "ACCOUNT_NUMBER.recall": 1.0,
+            "ACCOUNT_NUMBER.f1": 1.0,
+            "ADDRESS.precision": 1.0,
+            "ADDRESS.recall": 1.0,
+            "ADDRESS.f1": 1.0,
+            "BIRTH_DATE.precision": 1.0,
+            "BIRTH_DATE.recall": 1.0,
+            "BIRTH_DATE.f1": 1.0,
+            "DATE.precision": 0.0,
+            "DATE.recall": 0.0,
+            "DATE.f1": 0.0,
+            "DISEASE.precision": 0.0,
+            "DISEASE.recall": 0.0,
+            "DISEASE.f1": 0.0,
+            "EMAIL.precision": 1.0,
+            "EMAIL.recall": 1.0,
+            "EMAIL.f1": 1.0,
+            "EVENT.precision": 0.0,
+            "EVENT.recall": 0.0,
+            "EVENT.f1": 0.0,
+            "HOSPITAL.precision": 0.0,
+            "HOSPITAL.recall": 0.0,
+            "HOSPITAL.f1": 0.0,
+            "LOCATION.precision": 0.0,
+            "LOCATION.recall": 0.0,
+            "LOCATION.f1": 0.0,
+            "OCCUPATION.precision": 0.0,
+            "OCCUPATION.recall": 0.0,
+            "OCCUPATION.f1": 0.0,
+            "PATIENT_ID.precision": 1.0,
+            "PATIENT_ID.recall": 1.0,
+            "PATIENT_ID.f1": 1.0,
+            "PERSON.precision": 1.0,
+            "PERSON.recall": 0.9,
+            "PERSON.f1": 0.9473684210526316,
+            "PHONE.precision": 1.0,
+            "PHONE.recall": 1.0,
+            "PHONE.f1": 1.0,
+            "RESIDENT_ID.precision": 1.0,
+            "RESIDENT_ID.recall": 1.0,
+            "RESIDENT_ID.f1": 1.0
+          },
+          "masking": {
+            "direct_identifier_residual_rate": 0.0125,
+            "all_entity_removal_rate": 0.6076923076923076,
+            "direct_identifier_occurrences": 80.0
+          },
+          "consistency": {
+            "same_entity_pseudonym_consistency": 0.5923076923076923,
+            "pseudonym_collision_rate": 0.0379746835443038
+          },
+          "utility": {
+            "note_type_accuracy": 0.4,
+            "disease_information_retention": 1.0,
+            "event_information_retention": 1.0,
+            "profile_qi_information_retention": 1.0
+          },
+          "linkage": {
+            "document_top1_accuracy": 1.0,
+            "document_topk_accuracy": 1.0,
+            "document_mrr": 1.0,
+            "subject_trir": 1.0,
+            "candidate_subjects": 5.0
+          },
+          "vault_entries": 81
+        }
+      }
+    }
+  },
+  "interpretation": "Small subject-held-out comparison. Results support error-profile analysis, not a claim of general LLM superiority."
+}

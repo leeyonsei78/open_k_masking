@@ -1,0 +1,500 @@
+{
+  "source_manifest": {
+    "name": "rule-vs-llm-context-blind-comparison",
+    "version": "0.1.0",
+    "timeout_seconds": 600.0,
+    "same_test_documents": true,
+    "dictionary_fit": "train-only",
+    "agent_claim": "Not an agentic tool-use evaluation; context/blind refers to prompt and label policy."
+  },
+  "dataset": {
+    "subjects": 10,
+    "docs_per_subject": 2,
+    "seed": 20261205,
+    "stages": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "stages": {
+    "0": {
+      "points": [
+        {
+          "method": "rule_regex_direct",
+          "span_f1": 0.6913580246913581,
+          "direct_residual": 0.25,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 1.0,
+          "latency_seconds_per_document": 0.0,
+          "failed_documents": 0
+        },
+        {
+          "method": "rule_train_dictionary_direct",
+          "span_f1": 0.7228915662650602,
+          "direct_residual": 0.25,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 1.0,
+          "latency_seconds_per_document": 0.0,
+          "failed_documents": 0
+        },
+        {
+          "method": "rule_train_dictionary_context",
+          "span_f1": 0.7228915662650602,
+          "direct_residual": 0.25,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 0.5,
+          "latency_seconds_per_document": 0.0,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_llama3.1:8b_context",
+          "span_f1": 0.8282828282828283,
+          "direct_residual": 0.0625,
+          "linkage_top1": 1.0,
+          "disease_retention": 0.25,
+          "event_retention": 0.75,
+          "latency_seconds_per_document": 14.668712675000279,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_llama3.1:8b_blind",
+          "span_f1": 0.6913580246913581,
+          "direct_residual": 0.125,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 1.0,
+          "latency_seconds_per_document": 8.193636174997664,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_llama3-groq-tool-use:8b_context",
+          "span_f1": 0.811881188118812,
+          "direct_residual": 0.15625,
+          "linkage_top1": 1.0,
+          "disease_retention": 0.0,
+          "event_retention": 0.25,
+          "latency_seconds_per_document": 12.36822582500099,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_llama3-groq-tool-use:8b_blind",
+          "span_f1": 0.6913580246913581,
+          "direct_residual": 0.125,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 1.0,
+          "latency_seconds_per_document": 6.697930225000164,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_qwen2.5:14b_context",
+          "span_f1": 0.8846153846153846,
+          "direct_residual": 0.0,
+          "linkage_top1": 1.0,
+          "disease_retention": 0.0,
+          "event_retention": 0.5,
+          "latency_seconds_per_document": 66.62863064999692,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_qwen2.5:14b_blind",
+          "span_f1": 0.7529411764705882,
+          "direct_residual": 0.0,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 1.0,
+          "latency_seconds_per_document": 41.39196997500039,
+          "failed_documents": 0
+        }
+      ],
+      "pareto_frontier_methods": [
+        "llm_llama3.1:8b_context",
+        "llm_qwen2.5:14b_blind",
+        "llm_qwen2.5:14b_context"
+      ],
+      "context_effects": {
+        "llm_llama3.1:8b_context": {
+          "span_f1_difference_context_minus_blind": 0.1369248035914702,
+          "direct_residual_difference_context_minus_blind": -0.0625,
+          "disease_retention_difference_context_minus_blind": -0.75,
+          "event_retention_difference_context_minus_blind": -0.25
+        },
+        "llm_llama3-groq-tool-use:8b_context": {
+          "span_f1_difference_context_minus_blind": 0.12052316342745395,
+          "direct_residual_difference_context_minus_blind": 0.03125,
+          "disease_retention_difference_context_minus_blind": -1.0,
+          "event_retention_difference_context_minus_blind": -0.75
+        },
+        "llm_qwen2.5:14b_context": {
+          "span_f1_difference_context_minus_blind": 0.13167420814479636,
+          "direct_residual_difference_context_minus_blind": 0.0,
+          "disease_retention_difference_context_minus_blind": -1.0,
+          "event_retention_difference_context_minus_blind": -0.5
+        }
+      }
+    },
+    "1": {
+      "points": [
+        {
+          "method": "rule_regex_direct",
+          "span_f1": 0.6399999999999999,
+          "direct_residual": 0.375,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 1.0,
+          "latency_seconds_per_document": 0.0,
+          "failed_documents": 0
+        },
+        {
+          "method": "rule_train_dictionary_direct",
+          "span_f1": 0.6578947368421052,
+          "direct_residual": 0.375,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 1.0,
+          "latency_seconds_per_document": 0.0,
+          "failed_documents": 0
+        },
+        {
+          "method": "rule_train_dictionary_context",
+          "span_f1": 0.6578947368421052,
+          "direct_residual": 0.375,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 0.6666666666666666,
+          "latency_seconds_per_document": 0.0,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_llama3.1:8b_context",
+          "span_f1": 0.8421052631578948,
+          "direct_residual": 0.0625,
+          "linkage_top1": 1.0,
+          "disease_retention": 0.3333333333333333,
+          "event_retention": 1.0,
+          "latency_seconds_per_document": 15.717372375002014,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_llama3.1:8b_blind",
+          "span_f1": 0.725,
+          "direct_residual": 0.09375,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 1.0,
+          "latency_seconds_per_document": 8.550611474998732,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_llama3-groq-tool-use:8b_context",
+          "span_f1": 0.7916666666666666,
+          "direct_residual": 0.1875,
+          "linkage_top1": 1.0,
+          "disease_retention": 0.0,
+          "event_retention": 0.3333333333333333,
+          "latency_seconds_per_document": 11.902532475000044,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_llama3-groq-tool-use:8b_blind",
+          "span_f1": 0.7088607594936709,
+          "direct_residual": 0.125,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 1.0,
+          "latency_seconds_per_document": 6.876801275000616,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_qwen2.5:14b_context",
+          "span_f1": 0.8799999999999999,
+          "direct_residual": 0.0,
+          "linkage_top1": 1.0,
+          "disease_retention": 0.0,
+          "event_retention": 1.0,
+          "latency_seconds_per_document": 63.56606717500108,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_qwen2.5:14b_blind",
+          "span_f1": 0.7710843373493976,
+          "direct_residual": 0.0,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 1.0,
+          "latency_seconds_per_document": 42.0331512499979,
+          "failed_documents": 0
+        }
+      ],
+      "pareto_frontier_methods": [
+        "llm_llama3.1:8b_context",
+        "llm_qwen2.5:14b_blind",
+        "llm_qwen2.5:14b_context"
+      ],
+      "context_effects": {
+        "llm_llama3.1:8b_context": {
+          "span_f1_difference_context_minus_blind": 0.11710526315789482,
+          "direct_residual_difference_context_minus_blind": -0.03125,
+          "disease_retention_difference_context_minus_blind": -0.6666666666666667,
+          "event_retention_difference_context_minus_blind": 0.0
+        },
+        "llm_llama3-groq-tool-use:8b_context": {
+          "span_f1_difference_context_minus_blind": 0.08280590717299574,
+          "direct_residual_difference_context_minus_blind": 0.0625,
+          "disease_retention_difference_context_minus_blind": -1.0,
+          "event_retention_difference_context_minus_blind": -0.6666666666666667
+        },
+        "llm_qwen2.5:14b_context": {
+          "span_f1_difference_context_minus_blind": 0.10891566265060226,
+          "direct_residual_difference_context_minus_blind": 0.0,
+          "disease_retention_difference_context_minus_blind": -1.0,
+          "event_retention_difference_context_minus_blind": 0.0
+        }
+      }
+    },
+    "2": {
+      "points": [
+        {
+          "method": "rule_regex_direct",
+          "span_f1": 0.6399999999999999,
+          "direct_residual": 0.375,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 1.0,
+          "latency_seconds_per_document": 0.0,
+          "failed_documents": 0
+        },
+        {
+          "method": "rule_train_dictionary_direct",
+          "span_f1": 0.6578947368421052,
+          "direct_residual": 0.375,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 1.0,
+          "latency_seconds_per_document": 0.0,
+          "failed_documents": 0
+        },
+        {
+          "method": "rule_train_dictionary_context",
+          "span_f1": 0.6578947368421052,
+          "direct_residual": 0.375,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 0.6666666666666666,
+          "latency_seconds_per_document": 0.0,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_llama3.1:8b_context",
+          "span_f1": 0.8484848484848485,
+          "direct_residual": 0.03125,
+          "linkage_top1": 1.0,
+          "disease_retention": 0.3333333333333333,
+          "event_retention": 0.6666666666666666,
+          "latency_seconds_per_document": 16.668130775000463,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_llama3.1:8b_blind",
+          "span_f1": 0.725,
+          "direct_residual": 0.09375,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 1.0,
+          "latency_seconds_per_document": 8.842674974999682,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_llama3-groq-tool-use:8b_context",
+          "span_f1": 0.8080808080808081,
+          "direct_residual": 0.125,
+          "linkage_top1": 1.0,
+          "disease_retention": 0.0,
+          "event_retention": 0.6666666666666666,
+          "latency_seconds_per_document": 13.218585675000213,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_llama3-groq-tool-use:8b_blind",
+          "span_f1": 0.7088607594936709,
+          "direct_residual": 0.125,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 1.0,
+          "latency_seconds_per_document": 7.050312924999162,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_qwen2.5:14b_context",
+          "span_f1": 0.8910891089108911,
+          "direct_residual": 0.0,
+          "linkage_top1": 1.0,
+          "disease_retention": 0.0,
+          "event_retention": 0.3333333333333333,
+          "latency_seconds_per_document": 66.77370940000037,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_qwen2.5:14b_blind",
+          "span_f1": 0.7710843373493976,
+          "direct_residual": 0.0,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 1.0,
+          "latency_seconds_per_document": 43.127492224997695,
+          "failed_documents": 0
+        }
+      ],
+      "pareto_frontier_methods": [
+        "llm_llama3.1:8b_context",
+        "llm_qwen2.5:14b_blind",
+        "llm_qwen2.5:14b_context"
+      ],
+      "context_effects": {
+        "llm_llama3.1:8b_context": {
+          "span_f1_difference_context_minus_blind": 0.12348484848484853,
+          "direct_residual_difference_context_minus_blind": -0.0625,
+          "disease_retention_difference_context_minus_blind": -0.6666666666666667,
+          "event_retention_difference_context_minus_blind": -0.33333333333333337
+        },
+        "llm_llama3-groq-tool-use:8b_context": {
+          "span_f1_difference_context_minus_blind": 0.09922004858713718,
+          "direct_residual_difference_context_minus_blind": 0.0,
+          "disease_retention_difference_context_minus_blind": -1.0,
+          "event_retention_difference_context_minus_blind": -0.33333333333333337
+        },
+        "llm_qwen2.5:14b_context": {
+          "span_f1_difference_context_minus_blind": 0.12000477156149347,
+          "direct_residual_difference_context_minus_blind": 0.0,
+          "disease_retention_difference_context_minus_blind": -1.0,
+          "event_retention_difference_context_minus_blind": -0.6666666666666667
+        }
+      }
+    },
+    "3": {
+      "points": [
+        {
+          "method": "rule_regex_direct",
+          "span_f1": 0.6075949367088608,
+          "direct_residual": 0.375,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 1.0,
+          "latency_seconds_per_document": 0.0,
+          "failed_documents": 0
+        },
+        {
+          "method": "rule_train_dictionary_direct",
+          "span_f1": 0.6419753086419753,
+          "direct_residual": 0.375,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 1.0,
+          "latency_seconds_per_document": 0.0,
+          "failed_documents": 0
+        },
+        {
+          "method": "rule_train_dictionary_context",
+          "span_f1": 0.6419753086419753,
+          "direct_residual": 0.375,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 0.5,
+          "latency_seconds_per_document": 0.0,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_llama3.1:8b_context",
+          "span_f1": 0.8269230769230769,
+          "direct_residual": 0.09375,
+          "linkage_top1": 1.0,
+          "disease_retention": 0.25,
+          "event_retention": 0.25,
+          "latency_seconds_per_document": 16.499517050000577,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_llama3.1:8b_blind",
+          "span_f1": 0.7058823529411764,
+          "direct_residual": 0.0625,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 1.0,
+          "latency_seconds_per_document": 8.969767675000185,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_llama3-groq-tool-use:8b_context",
+          "span_f1": 0.8041237113402062,
+          "direct_residual": 0.21875,
+          "linkage_top1": 1.0,
+          "disease_retention": 0.0,
+          "event_retention": 0.75,
+          "latency_seconds_per_document": 11.991137699998944,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_llama3-groq-tool-use:8b_blind",
+          "span_f1": 0.6746987951807228,
+          "direct_residual": 0.125,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 1.0,
+          "latency_seconds_per_document": 7.015983324999979,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_qwen2.5:14b_context",
+          "span_f1": 0.897196261682243,
+          "direct_residual": 0.0,
+          "linkage_top1": 1.0,
+          "disease_retention": 0.0,
+          "event_retention": 0.75,
+          "latency_seconds_per_document": 69.1194284000012,
+          "failed_documents": 0
+        },
+        {
+          "method": "llm_qwen2.5:14b_blind",
+          "span_f1": 0.735632183908046,
+          "direct_residual": 0.0,
+          "linkage_top1": 1.0,
+          "disease_retention": 1.0,
+          "event_retention": 1.0,
+          "latency_seconds_per_document": 43.3281374750004,
+          "failed_documents": 0
+        }
+      ],
+      "pareto_frontier_methods": [
+        "llm_llama3.1:8b_context",
+        "llm_qwen2.5:14b_blind",
+        "llm_qwen2.5:14b_context"
+      ],
+      "context_effects": {
+        "llm_llama3.1:8b_context": {
+          "span_f1_difference_context_minus_blind": 0.12104072398190047,
+          "direct_residual_difference_context_minus_blind": 0.03125,
+          "disease_retention_difference_context_minus_blind": -0.75,
+          "event_retention_difference_context_minus_blind": -0.75
+        },
+        "llm_llama3-groq-tool-use:8b_context": {
+          "span_f1_difference_context_minus_blind": 0.12942491615948337,
+          "direct_residual_difference_context_minus_blind": 0.09375,
+          "disease_retention_difference_context_minus_blind": -1.0,
+          "event_retention_difference_context_minus_blind": -0.25
+        },
+        "llm_qwen2.5:14b_context": {
+          "span_f1_difference_context_minus_blind": 0.161564077774197,
+          "direct_residual_difference_context_minus_blind": 0.0,
+          "disease_retention_difference_context_minus_blind": -1.0,
+          "event_retention_difference_context_minus_blind": -0.25
+        }
+      }
+    }
+  },
+  "interpretation": "Descriptive Pareto and paired-policy analysis. No superiority or clinical utility claim is made from the small LLM comparison."
+}

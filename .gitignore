@@ -3,3 +3,9 @@ __pycache__/
 .pytest_cache/
 .venv/
 artifacts/*.tmp
+artifacts/**/*.log
+artifacts/*smoke*.json
+artifacts/*smoke*.log
+# Keep the blind-review answer key private until annotation is complete.
+artifacts/expert_review/answer_key.jsonl
+reports/*smoke*.md

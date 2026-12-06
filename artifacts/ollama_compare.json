@@ -1,0 +1,159 @@
+{
+  "models": [
+    "llama3.1:8b",
+    "llama3-groq-tool-use:8b",
+    "qwen2.5:14b"
+  ],
+  "dataset": {
+    "documents": 10,
+    "subjects": 5,
+    "seed": 20261205
+  },
+  "results": {
+    "llama3.1:8b": {
+      "status": "ok",
+      "span": {
+        "micro_precision": 0.8194444444444444,
+        "micro_recall": 0.7564102564102564,
+        "micro_f1": 0.7866666666666666,
+        "true_positive": 59.0,
+        "false_positive": 13.0,
+        "false_negative": 19.0,
+        "ADDRESS.precision": 0.0,
+        "ADDRESS.recall": 0.0,
+        "ADDRESS.f1": 0.0,
+        "DATE.precision": 1.0,
+        "DATE.recall": 1.0,
+        "DATE.f1": 1.0,
+        "DISEASE.precision": 1.0,
+        "DISEASE.recall": 0.875,
+        "DISEASE.f1": 0.9333333333333333,
+        "EMAIL.precision": 1.0,
+        "EMAIL.recall": 1.0,
+        "EMAIL.f1": 1.0,
+        "EVENT.precision": 0.0,
+        "EVENT.recall": 0.0,
+        "EVENT.f1": 0.0,
+        "HOSPITAL.precision": 1.0,
+        "HOSPITAL.recall": 0.2,
+        "HOSPITAL.f1": 0.33333333333333337,
+        "LOCATION.precision": 0.4375,
+        "LOCATION.recall": 0.7,
+        "LOCATION.f1": 0.5384615384615384,
+        "OCCUPATION.precision": 0.6,
+        "OCCUPATION.recall": 1.0,
+        "OCCUPATION.f1": 0.7499999999999999,
+        "PERSON.precision": 1.0,
+        "PERSON.recall": 1.0,
+        "PERSON.f1": 1.0,
+        "PHONE.precision": 1.0,
+        "PHONE.recall": 1.0,
+        "PHONE.f1": 1.0
+      },
+      "masking": {
+        "direct_identifier_residual_rate": 0.0,
+        "all_entity_removal_rate": 0.8974358974358975,
+        "direct_identifier_occurrences": 30.0
+      },
+      "consistency": {
+        "same_entity_pseudonym_consistency": 0.7051282051282052,
+        "pseudonym_collision_rate": 0.06666666666666667
+      }
+    },
+    "llama3-groq-tool-use:8b": {
+      "status": "ok",
+      "span": {
+        "micro_precision": 0.8688524590163934,
+        "micro_recall": 0.6794871794871795,
+        "micro_f1": 0.762589928057554,
+        "true_positive": 53.0,
+        "false_positive": 8.0,
+        "false_negative": 25.0,
+        "DATE.precision": 1.0,
+        "DATE.recall": 1.0,
+        "DATE.f1": 1.0,
+        "DISEASE.precision": 0.8888888888888888,
+        "DISEASE.recall": 1.0,
+        "DISEASE.f1": 0.9411764705882353,
+        "EMAIL.precision": 1.0,
+        "EMAIL.recall": 1.0,
+        "EMAIL.f1": 1.0,
+        "EVENT.precision": 0.0,
+        "EVENT.recall": 0.0,
+        "EVENT.f1": 0.0,
+        "HOSPITAL.precision": 1.0,
+        "HOSPITAL.recall": 0.5,
+        "HOSPITAL.f1": 0.6666666666666666,
+        "LOCATION.precision": 0.6,
+        "LOCATION.recall": 0.6,
+        "LOCATION.f1": 0.6,
+        "OCCUPATION.precision": 1.0,
+        "OCCUPATION.recall": 1.0,
+        "OCCUPATION.f1": 1.0,
+        "PERSON.precision": 1.0,
+        "PERSON.recall": 0.1,
+        "PERSON.f1": 0.18181818181818182,
+        "PHONE.precision": 1.0,
+        "PHONE.recall": 1.0,
+        "PHONE.f1": 1.0
+      },
+      "masking": {
+        "direct_identifier_residual_rate": 0.3,
+        "all_entity_removal_rate": 0.8076923076923077,
+        "direct_identifier_occurrences": 30.0
+      },
+      "consistency": {
+        "same_entity_pseudonym_consistency": 0.6666666666666666,
+        "pseudonym_collision_rate": 0.06666666666666667
+      }
+    },
+    "qwen2.5:14b": {
+      "status": "ok",
+      "span": {
+        "micro_precision": 0.8987341772151899,
+        "micro_recall": 0.9102564102564102,
+        "micro_f1": 0.9044585987261147,
+        "true_positive": 71.0,
+        "false_positive": 8.0,
+        "false_negative": 7.0,
+        "DATE.precision": 1.0,
+        "DATE.recall": 1.0,
+        "DATE.f1": 1.0,
+        "DISEASE.precision": 1.0,
+        "DISEASE.recall": 1.0,
+        "DISEASE.f1": 1.0,
+        "EMAIL.precision": 1.0,
+        "EMAIL.recall": 1.0,
+        "EMAIL.f1": 1.0,
+        "EVENT.precision": 0.0,
+        "EVENT.recall": 0.0,
+        "EVENT.f1": 0.0,
+        "HOSPITAL.precision": 1.0,
+        "HOSPITAL.recall": 1.0,
+        "HOSPITAL.f1": 1.0,
+        "LOCATION.precision": 1.0,
+        "LOCATION.recall": 1.0,
+        "LOCATION.f1": 1.0,
+        "OCCUPATION.precision": 1.0,
+        "OCCUPATION.recall": 1.0,
+        "OCCUPATION.f1": 1.0,
+        "PERSON.precision": 1.0,
+        "PERSON.recall": 1.0,
+        "PERSON.f1": 1.0,
+        "PHONE.precision": 1.0,
+        "PHONE.recall": 1.0,
+        "PHONE.f1": 1.0
+      },
+      "masking": {
+        "direct_identifier_residual_rate": 0.0,
+        "all_entity_removal_rate": 0.9871794871794872,
+        "direct_identifier_occurrences": 30.0
+      },
+      "consistency": {
+        "same_entity_pseudonym_consistency": 0.9102564102564102,
+        "pseudonym_collision_rate": 0.06666666666666667
+      }
+    }
+  },
+  "note": "Ollama localhost comparison. LLM output is used for detection only; pseudonym generation remains deterministic."
+}
