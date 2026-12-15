@@ -1,0 +1,595 @@
+"""Run the insurance-TM STT selective-masking experiment.
+
+Deterministic track (always runs, no external model):
+
+* detectors: ``regex_baseline``, ``korean_num_norm_regex`` (plus the
+  ``_raw`` homophone-disabled ablation) and ``purpose_policy_oracle`` (gold
+  spans = upper bound)
+* policies: two uniform baselines and the five field purposes P1-P5
+
+Optional local-LLM track (``--use-ollama``) runs the two-stage cascade
+(rules -> Ollama) per purpose.  When no Ollama server is reachable the run is
+recorded as ``unavailable`` with the error message; no result is invented.
+
+Optional public-transcript track (``--transcripts``) pushes an AI Hub /
+모두의 말뭉치 style transcript file through the same detectors and policies
+(no gold annotation, so only detection counts and masked samples are reported).
+
+Usage::
+
+    python scripts/run_tm_stt_experiment.py --customers 45
+    python scripts/run_tm_stt_experiment.py --customers 10 --use-ollama \
+        --ollama-models qwen2.5:14b,llama3.1:8b --ollama-limit 10
+    python scripts/run_tm_stt_experiment.py --transcripts data/aihub_sample.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import platform
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from pseudonym_lab.pseudonymizer import PseudonymVault, apply_policy  # noqa: E402
+from pseudonym_lab.schema import Document  # noqa: E402
+from pseudonym_lab.tm_detectors import (  # noqa: E402
+    OllamaUnavailable,
+    TmBaselineDetector,
+    TmCascadeDetector,
+    TmNumeralDetector,
+    gold_spans,
+)
+from pseudonym_lab.tm_evaluation import (  # noqa: E402
+    corpus_inventory,
+    evaluate_masking,
+    evaluate_p3_linkage,
+)
+from pseudonym_lab.tm_stt import (  # noqa: E402
+    POLICIES,
+    PURPOSES,
+    TmCall,
+    calls_to_documents,
+    generate_tm_corpus,
+    load_aihub_like_dialogue,
+)
+
+DETERMINISTIC_METHODS = (
+    "regex_baseline",
+    "korean_num_norm_regex",
+    "korean_num_norm_regex_raw",
+    "purpose_policy_oracle",
+)
+
+
+def _document(call: TmCall) -> Document:
+    return Document(
+        doc_id=call.call_id,
+        subject_id=call.customer_id,
+        note_type=call.purpose,
+        text=call.text,
+        entities=tuple(),
+    )
+
+
+def _detect_all(detector, calls: tuple[TmCall, ...]) -> dict[str, tuple]:
+    return {call.call_id: detector.detect(_document(call)) for call in calls}
+
+
+def _ollama_tags(base_url: str, timeout: float = 5.0) -> tuple[bool, list[str], str]:
+    from urllib.request import urlopen
+
+    try:
+        with urlopen(f"{base_url.rstrip('/')}/api/tags", timeout=timeout) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        models = [item.get("name", "") for item in payload.get("models", [])]
+        return True, sorted(name for name in models if name), ""
+    except Exception as error:  # noqa: BLE001 - availability probe
+        return False, [], f"{type(error).__name__}: {error}"
+
+
+def run_deterministic(calls: tuple[TmCall, ...], *, methods=DETERMINISTIC_METHODS) -> dict:
+    predictions: dict[str, dict[str, tuple]] = {}
+    if "regex_baseline" in methods:
+        predictions["regex_baseline"] = _detect_all(TmBaselineDetector(), calls)
+    if "korean_num_norm_regex" in methods:
+        predictions["korean_num_norm_regex"] = _detect_all(TmNumeralDetector(), calls)
+    if "korean_num_norm_regex_raw" in methods:
+        predictions["korean_num_norm_regex_raw"] = _detect_all(
+            TmNumeralDetector(min_digit_run=1, name="korean_num_norm_regex_raw"), calls
+        )
+    if "purpose_policy_oracle" in methods:
+        predictions["purpose_policy_oracle"] = {
+            call.call_id: gold_spans(call) for call in calls
+        }
+
+    results: dict[str, dict] = {}
+    for method in methods:
+        spans_by_call = predictions[method]
+        policy_results: dict[str, dict] = {}
+        for policy_name, policy in POLICIES.items():
+            started = time.perf_counter()
+            metrics = evaluate_masking(calls, spans_by_call, policy)
+            linkage = evaluate_p3_linkage(calls, spans_by_call, policy)
+            metrics["linkage_p3_top1"] = linkage["document_top1_accuracy"]
+            metrics["linkage_p3_top5"] = linkage["document_topk_accuracy"]
+            metrics["p3_candidates"] = linkage["candidates"]
+            metrics["elapsed_seconds"] = round(time.perf_counter() - started, 3)
+            policy_results[policy_name] = metrics
+        results[method] = policy_results
+    return results
+
+
+def run_ollama(
+    calls: tuple[TmCall, ...],
+    models: tuple[str, ...],
+    *,
+    base_url: str,
+    timeout: float,
+    limit: int,
+    min_digit_run: int = 3,
+) -> dict:
+    available, installed, error = _ollama_tags(base_url)
+    if not available:
+        return {
+            "status": "unavailable",
+            "base_url": base_url,
+            "error": error,
+            "note": (
+                "Ollama 서버가 없어 LLM 단계는 실행하지 않았습니다. 집 PC에서 "
+                "`ollama serve` 후 같은 명령에 --use-ollama 를 붙이면 됩니다."
+            ),
+        }
+    output: dict = {
+        "status": "ok",
+        "base_url": base_url,
+        "installed_models": installed,
+        "requested_models": list(models),
+        "limit_per_purpose": limit,
+        "runs": {},
+    }
+    for model in models:
+        for code, purpose in PURPOSES.items():
+            subset = [call for call in calls if call.purpose == code][:limit]
+            if not subset:
+                continue
+            detector = TmCascadeDetector(
+                model,
+                purpose,
+                base_url=base_url,
+                timeout=timeout,
+                min_digit_run=min_digit_run,
+            )
+            spans_by_call: dict[str, tuple] = {}
+            failures = fallbacks = 0
+            started = time.perf_counter()
+            for call in subset:
+                try:
+                    spans_by_call[call.call_id] = detector.detect(_document(call))
+                    fallbacks += int(detector.last_stage1_fallback)
+                except OllamaUnavailable as error:
+                    return {
+                        "status": "unavailable",
+                        "base_url": base_url,
+                        "error": str(error),
+                        "partial_runs": output["runs"],
+                    }
+                except Exception as error:  # noqa: BLE001 - recorded per document
+                    failures += 1
+                    spans_by_call[call.call_id] = ()
+                    print(f"[{model}/{call.call_id}] ERROR {error}", file=sys.stderr)
+            elapsed = time.perf_counter() - started
+            metrics = evaluate_masking(subset, spans_by_call, purpose.policy)
+            metrics["linkage_p3_top1"] = None
+            metrics["failed_documents"] = failures
+            metrics["stage1_fallbacks"] = fallbacks
+            metrics["elapsed_seconds"] = round(elapsed, 3)
+            metrics["mean_seconds_per_call"] = round(elapsed / len(subset), 3)
+            output["runs"][f"{model}|{code}"] = metrics
+    return output
+
+
+def run_public_transcripts(path: Path, purpose_code: str, limit: int = 20) -> dict:
+    """Push public (unlabelled) transcripts through detection and masking."""
+
+    calls = load_aihub_like_dialogue(path)[:limit]
+    purpose = PURPOSES[purpose_code]
+    detector = TmNumeralDetector()
+    baseline = TmBaselineDetector()
+    spans_by_call = {call.call_id: detector.detect(_document(call)) for call in calls}
+    baseline_by_call = {call.call_id: baseline.detect(_document(call)) for call in calls}
+    vault = PseudonymVault()
+    samples = []
+    for call in calls[:3]:
+        documents = calls_to_documents([call])
+        masked = apply_policy(
+            documents[0], spans_by_call[call.call_id], vault, set(purpose.policy.mask_labels)
+        )
+        samples.append(
+            {
+                "call_id": call.call_id,
+                "turns": len(call.turns),
+                "numeral_spans": len(spans_by_call[call.call_id]),
+                "baseline_spans": len(baseline_by_call[call.call_id]),
+                "masked_preview": masked.text[:400],
+            }
+        )
+    return {
+        "source": str(path),
+        "calls": len(calls),
+        "purpose": purpose_code,
+        "gold_annotation": False,
+        "note": "공개 전사본은 gold 주석이 없어 탐지 건수와 마스킹 예시만 기록한다.",
+        "detected_spans": sum(len(value) for value in spans_by_call.values()),
+        "baseline_spans": sum(len(value) for value in baseline_by_call.values()),
+        "samples": samples,
+    }
+
+
+def _pct(value: float | None) -> str:
+    return "—" if value is None else f"{value * 100:.1f}%"
+
+
+def render_report(result: dict) -> str:
+    inventory = result["corpus"]
+    design = inventory["design"]
+    stats = inventory["realised_asr_statistics"]
+    lines = [
+        "# 보험 TM STT 선택적 마스킹 실험 요약",
+        "",
+        "> 100% 합성 데이터입니다. 실제 고객 녹취·기관 평가 원자료는 사용하지 않았습니다.",
+        "",
+        "## 0. 합성 코퍼스의 설계 근거 (ecological validity)",
+        "",
+        design["basis"],
+        "",
+        "| 전사 특성 | 이 생성기에서의 구현 |",
+        "|---|---|",
+    ]
+    for property_name, description in design["referenced_properties"].items():
+        lines.append(f"| `{property_name}` | {description} |")
+    lines.extend(
+        [
+            "",
+            "생성 파라미터(고정):",
+            "",
+            "| 파라미터 | 값 |",
+            "|---|---|",
+        ]
+    )
+    for key, value in design["parameters"].items():
+        lines.append(f"| `{key}` | {value} |")
+    lines.extend(
+        [
+            "",
+            "실현된 분포(이번 실행):",
+            "",
+            f"- 통화 {inventory['calls']}건 / 발화 {inventory['turns']}개 (통화당 평균 "
+            f"{inventory['turns_per_call']['mean']}턴, {inventory['turns_per_call']['min']}~"
+            f"{inventory['turns_per_call']['max']}턴)",
+            f"- 단어 {stats['words']}개 중 {stats['split_words']}개가 STT 띄어쓰기 분절 "
+            f"({_pct(stats['word_split_rate'])})",
+            f"- 간투사·추임새 {stats['filler_mentions']}회 (발화당 {stats['filler_per_turn']:.2f})",
+            f"- 한글 숫자 발화 개체 비율 {_pct(inventory['korean_numeral_entity_rate'])} "
+            f"({inventory['numeral_style_counts']})",
+            "",
+            design["safety"],
+            "",
+            "## 1. 목적별 정책",
+            "",
+            "| 목적 | 의미 | 지워야 함 | 남겨야 함 |",
+            "|---|---|---|---|",
+        ]
+    )
+    for code, purpose in PURPOSES.items():
+        lines.append(
+            f"| {code} | {purpose.title} | "
+            f"{', '.join(sorted(purpose.policy.mask_labels))} | "
+            f"{', '.join(sorted(purpose.policy.essential_labels))} |"
+        )
+    lines.extend(
+        [
+            "",
+            "## 2. 탐지기 × 정책 (전체 통화)",
+            "",
+            "| 탐지기 | 정책 | 직접식별자 잔존 | 한글숫자 식별자 잔존 | 업무숫자 삭제 | 정책상 지워야 하나 남은 비율 | 정책위반 과마스킹 | 필수정보 보존 | 필수 업무숫자 보존 | 셀 정확도 | Span F1 | 위치 F1 | P3 linkage top-1 |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for method, policy_results in result["deterministic"].items():
+        for policy_name, metrics in policy_results.items():
+            lines.append(
+                f"| `{method}` | {policy_name} | "
+                f"{_pct(metrics['direct_identifier_residual_rate'])} | "
+                f"{_pct(metrics['korean_numeral_residual_rate'])} | "
+                f"{_pct(metrics['business_masked_rate'])} | "
+                f"{_pct(metrics['required_unmasked_rate'])} | "
+                f"{_pct(metrics['business_overmask_rate'])} | "
+                f"{_pct(metrics['essential_retention_rate'])} | "
+                f"{_pct(metrics['numeric_essential_retention_rate'])} | "
+                f"{_pct(metrics['cell_accuracy'])} | "
+                f"{metrics['span_f1']:.3f} | "
+                f"{metrics['locate_f1']:.3f} | "
+                f"{_pct(metrics.get('linkage_p3_top1'))} |"
+            )
+
+    lines.extend(["", "## 3. 목적별 비교", ""])
+    for code, purpose in PURPOSES.items():
+        lines.extend(
+            [
+                f"### {code}. {purpose.title}",
+                "",
+                f"- 목적: {purpose.reviewer_brief}",
+                f"- 위험 메모: {purpose.risk_hint}",
+                "",
+                "| 탐지기 | 정책 | 직접식별자 잔존 | 업무숫자 삭제 | 지워야 하나 남은 비율 | 필수정보 보존 | 셀 정확도 |",
+                "|---|---|---:|---:|---:|---:|---:|",
+            ]
+        )
+        pairs = [
+            (method, code)
+            for method in (
+                "regex_baseline",
+                "korean_num_norm_regex",
+                "korean_num_norm_regex_raw",
+                "purpose_policy_oracle",
+            )
+        ]
+        pairs += [
+            (method, uniform)
+            for method in ("regex_baseline", "korean_num_norm_regex")
+            for uniform in ("uniform_direct", "uniform_numeric_all")
+        ]
+        for method, policy_name in pairs:
+            metrics = result["deterministic"][method][policy_name]
+            lines.append(
+                f"| `{method}` | {policy_name} | "
+                f"{_pct(metrics['direct_identifier_residual_rate'])} | "
+                f"{_pct(metrics['business_masked_rate'])} | "
+                f"{_pct(metrics['required_unmasked_rate'])} | "
+                f"{_pct(metrics['essential_retention_rate'])} | "
+                f"{_pct(metrics['cell_accuracy'])} |"
+            )
+        lines.append("")
+
+    headline = result["headline"]
+    lines.extend(
+        [
+            "## 4. 핵심 수치",
+            "",
+            "| 항목 | 값 |",
+            "|---|---:|",
+            f"| 규칙 baseline, 직접식별자 잔존 (`uniform_direct`) | {_pct(headline['baseline_residual_uniform_direct'])} |",
+            f"| 한글숫자 정규화 탐지기, 직접식별자 잔존 (`uniform_direct`) | {_pct(headline['numeral_residual_uniform_direct'])} |",
+            f"| 잔존 감소폭 | {headline['residual_drop_pct_points']:.1f}%p |",
+            f"| 한글숫자 식별자만 볼 때 잔존(규칙 baseline → 정규화) | {_pct(headline['numeral_only_residual_baseline'])} → {_pct(headline['numeral_only_residual_norm'])} |",
+            f"| `uniform_numeric_all`에서 삭제된 업무숫자 | {_pct(headline['business_masked_uniform_numeric_all'])} |",
+            f"| 목적 정책 P1~P5 평균 삭제된 업무숫자 | {_pct(headline['business_masked_mean_purpose'])} |",
+            f"| 목적 정책 P1~P5 평균 필수 업무숫자 보존 | {_pct(headline['numeric_essential_retention_mean_purpose'])} |",
+            f"| 오라클 평균 셀 정확도(상한) | {_pct(headline['oracle_cell_accuracy'])} |",
+            f"| 위치 F1 (규칙 baseline → 정규화) | {headline['locate_f1_baseline']:.3f} → {headline['locate_f1_norm']:.3f} |",
+            f"| 위치 F1 (동음어 가드 해제 ablation) | {headline['locate_f1_raw_ablation']:.3f} |",
+            "",
+            "해석:",
+            "",
+            "1. 숫자만 보는 정규식은 한글 숫자로 발음된 식별자를 사실상 하나도 잡지 못합니다.",
+            f"   (한글숫자 식별자 잔존 {_pct(headline['numeral_only_residual_baseline'])})",
+            "2. 한글 숫자를 정규화하면 그 잔존이 0에 가깝게 떨어집니다. 대신 이름·주소·질병처럼",
+            "   숫자가 아닌 개체는 규칙으로 잡히지 않으므로 2단계 LLM 캐스케이드가 필요합니다.",
+            "3. 목적을 구분하지 않고 숫자를 모두 지우면(`uniform_numeric_all`) 업무숫자가 함께 사라져",
+            "   P3·P5 같은 목적의 유용성이 무너집니다. 목적 정책은 필수 업무숫자를 거의 그대로 지킵니다.",
+            "4. 동음어 가드를 끄면(ablation) 일부를 더 찾지만 오탐이 늘어 F1이 낮아집니다.",
+            "",
+            "## 5. P3 다회 상담 linkage",
+            "",
+            "| 탐지기 | 정책 | top-1 | top-5 | 후보 수 |",
+            "|---|---|---:|---:|---:|",
+        ]
+    )
+    for method, policy_results in result["deterministic"].items():
+        for policy_name in ("uniform_direct", "P2", "P3"):
+            metrics = policy_results[policy_name]
+            lines.append(
+                f"| `{method}` | {policy_name} | "
+                f"{_pct(metrics.get('linkage_p3_top1'))} | "
+                f"{_pct(metrics.get('linkage_p3_top5'))} | "
+                f"{int(metrics.get('p3_candidates') or 0)} |"
+            )
+
+    ollama = result.get("ollama")
+    lines.extend(["", "## 6. 로컬 LLM 2단계 캐스케이드", ""])
+    if not ollama:
+        lines.append("- 실행하지 않았습니다(`--use-ollama` 미지정).")
+    elif ollama.get("status") == "unavailable":
+        lines.extend(
+            [
+                f"- 상태: **실행 불가** (`{ollama.get('error')}`)",
+                "- 이 환경에서는 LLM 수치를 생성하지 않았습니다.",
+                "- 집 PC 조치: `ollama serve` 실행 후",
+                "",
+                "```powershell",
+                "python scripts/run_tm_stt_experiment.py --customers 45 --use-ollama `",
+                "  --ollama-models qwen2.5:14b,llama3.1:8b --ollama-limit 8",
+                "```",
+            ]
+        )
+    else:
+        lines.extend(
+            [
+                f"- 설치된 모델: {', '.join(ollama.get('installed_models', [])) or '(없음)'}",
+                "",
+                "| 모델 | 목적 | 직접식별자 잔존 | 업무숫자 삭제 | 필수정보 보존 | Span F1 | 위치 F1 | 평균 초/통화 | 실패 | 규칙 폴백 |",
+                "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+            ]
+        )
+        for key, metrics in ollama.get("runs", {}).items():
+            model, code = key.split("|")
+            lines.append(
+                f"| {model} | {code} | "
+                f"{_pct(metrics['direct_identifier_residual_rate'])} | "
+                f"{_pct(metrics['business_masked_rate'])} | "
+                f"{_pct(metrics['essential_retention_rate'])} | "
+                f"{metrics['span_f1']:.3f} | {metrics['locate_f1']:.3f} | "
+                f"{metrics['mean_seconds_per_call']:.2f} | "
+                f"{metrics['failed_documents']} | {metrics['stage1_fallbacks']} |"
+            )
+
+    public = result.get("public_transcripts")
+    if public:
+        lines.extend(
+            [
+                "",
+                "## 7. 공개 전사본 연동 확인",
+                "",
+                f"- 파일: `{public['source']}` · 통화 {public['calls']}건 · 목적 {public['purpose']}",
+                f"- 탐지된 숫자 개체: 규칙 baseline {public['baseline_spans']}건 → "
+                f"한글숫자 정규화 {public['detected_spans']}건",
+                f"- gold 주석이 없어 잔존·과마스킹 지표는 계산하지 않습니다({public['note']})",
+            ]
+        )
+
+    lines.extend(
+        [
+            "",
+            "## 8. 한계",
+            "",
+            "- 합성 데이터이며 실제 보험 TM 성과·심사 결과와 무관합니다.",
+            "- 합성 생성기의 파라미터는 공개 상담·구어 전사에서 관찰되는 특성을 참조했지만,",
+            "  특정 말뭉치의 실측 분포를 복제한 것은 아닙니다. 실제 AI Hub/모두의 말뭉치 전사본으로",
+            "  `--transcripts` 경로를 통해 같은 파이프라인을 재검증해야 합니다.",
+            "- 규칙 탐지기는 이름·주소·직업·질병 같은 텍스트 개체를 원리적으로 찾지 못합니다(2단계 LLM의 몫).",
+            "- 규칙 라벨 판정은 상품명 안의 '보장'과 금액 문맥을 구분하지 못해 일부 금액이",
+            "  PREMIUM/COVERAGE로 혼동됩니다(span F1에 반영, 위치 F1에는 영향 없음).",
+            "- linkage는 프로필 값의 부분 문자열 일치 프록시로, 실제 재식별 가능성을 뜻하지 않습니다.",
+            "- LLM 단계 수치는 로컬 모델·프롬프트·샘플 수에 따라 달라지며, 실행 환경을 함께 기록합니다.",
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--customers", type=int, default=45)
+    parser.add_argument("--calls-per-customer", type=int, default=3)
+    parser.add_argument("--seed", type=int, default=20261216)
+    parser.add_argument("--min-digit-run", type=int, default=3)
+    parser.add_argument("--use-ollama", action="store_true")
+    parser.add_argument("--ollama-models", default="qwen2.5:14b,llama3.1:8b")
+    parser.add_argument("--ollama-url", default="http://127.0.0.1:11434")
+    parser.add_argument("--ollama-timeout", type=float, default=180.0)
+    parser.add_argument("--ollama-limit", type=int, default=8, help="목적당 통화 수")
+    parser.add_argument("--transcripts", type=Path, default=None, help="공개 전사본(JSON/JSONL/TXT)")
+    parser.add_argument("--transcript-purpose", default="P1")
+    parser.add_argument("--output", type=Path, default=Path("artifacts/tm_stt/tm_stt_baseline_results.json"))
+    parser.add_argument("--report", type=Path, default=Path("reports/tm_stt_experiment_summary.md"))
+    args = parser.parse_args()
+
+    calls = generate_tm_corpus(
+        args.customers,
+        seed=args.seed,
+        calls_per_customer=args.calls_per_customer,
+    )
+    deterministic = run_deterministic(calls)
+
+    baseline = deterministic["regex_baseline"]["uniform_direct"]
+    numeral = deterministic["korean_num_norm_regex"]["uniform_direct"]
+    numeric_all = deterministic["korean_num_norm_regex"]["uniform_numeric_all"]
+    purpose_codes = list(PURPOSES)
+    business_masked_mean = sum(
+        deterministic["korean_num_norm_regex"][code]["business_masked_rate"]
+        for code in purpose_codes
+    ) / len(purpose_codes)
+    numeric_essential_values = [
+        deterministic["korean_num_norm_regex"][code]["numeric_essential_retention_rate"]
+        for code in purpose_codes
+        if deterministic["korean_num_norm_regex"][code]["numeric_essential_retention_rate"]
+        is not None
+    ]
+    numeric_essential_mean = (
+        sum(numeric_essential_values) / len(numeric_essential_values)
+        if numeric_essential_values
+        else None
+    )
+    oracle_cell = sum(
+        deterministic["purpose_policy_oracle"][code]["cell_accuracy"]
+        for code in purpose_codes
+    ) / len(purpose_codes)
+
+    headline = {
+        "baseline_residual_uniform_direct": baseline["direct_identifier_residual_rate"],
+        "numeral_residual_uniform_direct": numeral["direct_identifier_residual_rate"],
+        "residual_drop_pct_points": (
+            baseline["direct_identifier_residual_rate"]
+            - numeral["direct_identifier_residual_rate"]
+        )
+        * 100,
+        "numeral_only_residual_baseline": baseline["korean_numeral_residual_rate"],
+        "numeral_only_residual_norm": numeral["korean_numeral_residual_rate"],
+        "business_masked_uniform_numeric_all": numeric_all["business_masked_rate"],
+        "business_masked_mean_purpose": business_masked_mean,
+        "numeric_essential_retention_mean_purpose": numeric_essential_mean,
+        "oracle_cell_accuracy": oracle_cell,
+        "locate_f1_baseline": baseline["locate_f1"],
+        "locate_f1_norm": numeral["locate_f1"],
+        "locate_f1_raw_ablation": deterministic["korean_num_norm_regex_raw"]["uniform_direct"]["locate_f1"],
+        "span_f1_baseline": baseline["span_f1"],
+        "span_f1_norm": numeral["span_f1"],
+        "false_positive_baseline": baseline["span_false_positive"],
+        "false_positive_norm": numeral["span_false_positive"],
+        "false_positive_raw_ablation": deterministic["korean_num_norm_regex_raw"]["uniform_direct"]["span_false_positive"],
+        "false_negative_baseline": baseline["span_false_negative"],
+        "false_negative_norm": numeral["span_false_negative"],
+    }
+
+    ollama_result = None
+    if args.use_ollama:
+        models = tuple(item.strip() for item in args.ollama_models.split(",") if item.strip())
+        ollama_result = run_ollama(
+            calls,
+            models,
+            base_url=args.ollama_url,
+            timeout=args.ollama_timeout,
+            limit=args.ollama_limit,
+            min_digit_run=args.min_digit_run,
+        )
+
+    public_result = None
+    if args.transcripts:
+        public_result = run_public_transcripts(args.transcripts, args.transcript_purpose)
+
+    result = {
+        "manifest": {
+            "name": "insurance-tm-stt-selective-masking",
+            "version": "0.2.0",
+            "synthetic_only": True,
+            "python": platform.python_version(),
+            "platform": platform.platform(),
+            "seed": args.seed,
+            "min_digit_run": args.min_digit_run,
+            "methods": list(deterministic),
+            "policies": list(POLICIES),
+            "note": (
+                "실제 고객 녹취·기관 평가 원자료를 포함하지 않는다. 모든 값은 합성 생성기 산출물이다."
+            ),
+        },
+        "corpus": corpus_inventory(calls, args.customers),
+        "headline": headline,
+        "deterministic": deterministic,
+        "ollama": ollama_result,
+        "public_transcripts": public_result,
+    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.report.write_text(render_report(result), encoding="utf-8")
+    print(json.dumps(headline, ensure_ascii=False, indent=2))
+    print(f"wrote {args.output} and {args.report}")
+
+
+if __name__ == "__main__":
+    main()

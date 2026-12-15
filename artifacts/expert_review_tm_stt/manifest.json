@@ -1,0 +1,23 @@
+{
+  "items": 30,
+  "per_purpose": 6,
+  "seed": 20261218,
+  "customers": 25,
+  "condition_counts": {
+    "oracle": 8,
+    "rule_numeral_plus_ner": 7,
+    "rule_baseline": 8,
+    "oracle_numeric_redaction": 7
+  },
+  "rater_files": {
+    "A": "artifacts/expert_review_tm_stt/tm_stt_blind_checklist_rater_A.xlsx",
+    "B": "artifacts/expert_review_tm_stt/tm_stt_blind_checklist_rater_B.xlsx"
+  },
+  "downloaded": [
+    "/workspace/downloads/tm_stt_blind_checklist_rater_A.xlsx",
+    "/workspace/downloads/tm_stt_blind_checklist_rater_B.xlsx",
+    "/workspace/downloads/README_EVALUATION.md"
+  ],
+  "answer_key": "artifacts/expert_review_tm_stt/tm_stt_blind_answer_key.json",
+  "synthetic_only": true
+}

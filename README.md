@@ -77,6 +77,45 @@ python scripts/export_synthetic_data.py `
 
 전체 프로토콜은 `docs/experiment_protocol.md`를 참고하세요.
 
+## 보험 TM STT 트랙 (한글 숫자 발화 + 목적별 선택적 마스킹)
+
+보험 TM 상담 통화를 STT로 전사하면 전화·주민·계좌번호가 `공일공 삼이구삼`,
+`하나하나공`처럼 **한글 숫자**로 적히고, 보험료·만기·보장금액도 `삼만 오천 원`,
+`이십 년`처럼 같은 표기 체계로 적힙니다. 숫자만 보는 정규식은 식별자를 놓치고,
+숫자를 모두 지우면 업무 정보가 사라집니다. 이 트랙은 그 trade-off를 **5대 현장
+목적(P1~P5)별 정책**으로 분해해 측정합니다.
+
+- P1 상담 노하우(성사/실패 화법·거절 사유) · P2 질병 관심도·상품 매칭 ·
+  P3 신용평가 역선택 UW(다회 상담) · P4 질병–보험금 지급 연구 · P5 TM 스크립트 AutoQA
+- 탐지기: `regex_baseline` / `korean_num_norm_regex`(+동음어 가드 해제 ablation) /
+  `purpose_policy_oracle` / 규칙→Ollama 2단계 `cascade_llm`
+- 지표: 직접식별자·한글숫자 잔존율, 업무숫자 삭제율(과마스킹), 필수정보 보존율,
+  span/위치 F1, P3 다회 상담 linkage top-1
+
+```powershell
+python scripts/run_tm_stt_experiment.py --customers 45
+python scripts/export_tm_blind_review.py
+python scripts/score_tm_stt_reviews.py --rater-a artifacts/expert_review_tm_stt/tm_stt_blind_checklist_rater_A.xlsx `
+  --rater-b artifacts/expert_review_tm_stt/tm_stt_blind_checklist_rater_B.xlsx `
+  --answer-key artifacts/expert_review_tm_stt/tm_stt_blind_answer_key.json
+```
+
+- 결과: `artifacts/tm_stt/tm_stt_baseline_results.json`, `reports/tm_stt_experiment_summary.md`
+- 2인 블라인드 체크리스트: `artifacts/expert_review_tm_stt/`(평가자 A·B 워크북, 정답 키,
+  `README_EVALUATION.md`), `downloads/`에도 사본
+- 프로토콜·설계 근거(ecological validity): `docs/tm_stt_protocol.md`
+
+합성 생성기는 AI Hub 상담/콜센터 계열, 모두의 말뭉치 구어 전사, 국립국어원 전사 관행에서
+관찰되는 **특성**(상담원–고객 턴 구조, 간투사, 띄어쓰기 붕괴, 한글 숫자 음차, ASR 표기
+변이)을 파라미터로 옮겼고, 실행 시 실현 분포를 함께 기록합니다(`CORPUS_DESIGN`).
+특정 말뭉치의 실측 분포를 복제한 것은 아니며 원문 전사본은 포함하지 않습니다.
+공개 전사본을 내려받았다면 같은 파이프라인에 그대로 태울 수 있습니다.
+
+```python
+from pseudonym_lab.tm_stt import load_aihub_like_dialogue
+calls = load_aihub_like_dialogue("aihub_tm_sample.json")   # JSON/JSONL/TXT, [화자] 평문 지원
+```
+
 ## 다음 단계
 
 - 동일한 `Detector` 인터페이스에 로컬 LLM JSON span detector 연결
