@@ -318,7 +318,21 @@ def _write_sheet(workbook: Workbook, rows: list[dict], rater: str, seed_note: st
         guide.cell(row=row_index, column=1).font = Font(bold=True)
 
 
-def build_export(*, customers: int, per_purpose: int, seed: int, output_dir: Path) -> dict:
+def build_export(
+    *,
+    customers: int,
+    per_purpose: int,
+    seed: int,
+    output_dir: Path,
+    download_dir: Path | None | object = ...,
+) -> dict:
+    """Build the review set.
+
+    ``download_dir`` defaults to the workspace ``downloads/`` folder (where the
+    user picks files up); pass ``None`` in tests so a small fixture run never
+    overwrites the real rater workbooks.
+    """
+
     calls = generate_tm_corpus(customers, seed=seed)
     rng = random.Random(seed + 991)
 
@@ -349,8 +363,9 @@ def build_export(*, customers: int, per_purpose: int, seed: int, output_dir: Pat
         entry["item_id"] = f"TM-{index:0{width}d}"
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    download_dir = ROOT.parent / "downloads"
-    download_dir.mkdir(parents=True, exist_ok=True)
+    resolved_downloads = ROOT.parent / "downloads" if download_dir is ... else download_dir
+    if resolved_downloads is not None:
+        Path(resolved_downloads).mkdir(parents=True, exist_ok=True)
 
     rows = [
         {
@@ -371,7 +386,8 @@ def build_export(*, customers: int, per_purpose: int, seed: int, output_dir: Pat
         path = output_dir / f"tm_stt_blind_checklist_rater_{rater}.xlsx"
         workbook.save(path)
         paths[rater] = path
-        (download_dir / path.name).write_bytes(path.read_bytes())
+        if resolved_downloads is not None:
+            (Path(resolved_downloads) / path.name).write_bytes(path.read_bytes())
 
     key_items = []
     for entry in entries:
@@ -411,7 +427,8 @@ def build_export(*, customers: int, per_purpose: int, seed: int, output_dir: Pat
     readme = _render_readme(key)
     readme_path = output_dir / "README_EVALUATION.md"
     readme_path.write_text(readme, encoding="utf-8")
-    (download_dir / readme_path.name).write_text(readme, encoding="utf-8")
+    if resolved_downloads is not None:
+        (Path(resolved_downloads) / readme_path.name).write_text(readme, encoding="utf-8")
 
     manifest = {
         "items": len(key_items),
@@ -420,11 +437,15 @@ def build_export(*, customers: int, per_purpose: int, seed: int, output_dir: Pat
         "customers": customers,
         "condition_counts": key["meta"]["condition_counts"],
         "rater_files": {rater: str(path) for rater, path in paths.items()},
-        "downloaded": [
-            str(download_dir / f"tm_stt_blind_checklist_rater_A.xlsx"),
-            str(download_dir / f"tm_stt_blind_checklist_rater_B.xlsx"),
-            str(download_dir / "README_EVALUATION.md"),
-        ],
+        "downloaded": (
+            []
+            if resolved_downloads is None
+            else [
+                str(Path(resolved_downloads) / "tm_stt_blind_checklist_rater_A.xlsx"),
+                str(Path(resolved_downloads) / "tm_stt_blind_checklist_rater_B.xlsx"),
+                str(Path(resolved_downloads) / "README_EVALUATION.md"),
+            ]
+        ),
         "answer_key": str(key_path),
         "synthetic_only": True,
     }

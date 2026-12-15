@@ -45,6 +45,7 @@ def exported(tmp_path_factory):
         per_purpose=2,
         seed=20261218,
         output_dir=output,
+        download_dir=None,
     )
     return output, manifest
 
