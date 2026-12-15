@@ -207,7 +207,14 @@
 
 ## 6. 로컬 LLM 2단계 캐스케이드
 
-- 실행하지 않았습니다(`--use-ollama` 미지정).
+- 상태: **실행 불가** (`URLError: <urlopen error [Errno 111] Connection refused>`)
+- 이 환경에서는 LLM 수치를 생성하지 않았습니다.
+- 집 PC 조치: `ollama serve` 실행 후
+
+```powershell
+python scripts/run_tm_stt_experiment.py --customers 45 --use-ollama `
+  --ollama-models qwen2.5:14b,llama3.1:8b --ollama-limit 8
+```
 
 ## 7. 공개 전사본 연동 확인
 

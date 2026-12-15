@@ -196,7 +196,7 @@
         "linkage_p3_top1": 0.6666666666666666,
         "linkage_p3_top5": 0.6666666666666666,
         "p3_candidates": 45.0,
-        "elapsed_seconds": 0.037
+        "elapsed_seconds": 0.035
       },
       "uniform_numeric_all": {
         "calls": 135,
@@ -260,7 +260,7 @@
         "linkage_p3_top1": 0.6666666666666666,
         "linkage_p3_top5": 0.6666666666666666,
         "p3_candidates": 45.0,
-        "elapsed_seconds": 0.035
+        "elapsed_seconds": 0.033
       },
       "P2": {
         "calls": 135,
@@ -292,7 +292,7 @@
         "linkage_p3_top1": 0.6666666666666666,
         "linkage_p3_top5": 0.6666666666666666,
         "p3_candidates": 45.0,
-        "elapsed_seconds": 0.033
+        "elapsed_seconds": 0.034
       },
       "P3": {
         "calls": 135,
@@ -324,7 +324,7 @@
         "linkage_p3_top1": 0.6666666666666666,
         "linkage_p3_top5": 0.6666666666666666,
         "p3_candidates": 45.0,
-        "elapsed_seconds": 0.034
+        "elapsed_seconds": 0.035
       },
       "P4": {
         "calls": 135,
@@ -356,7 +356,7 @@
         "linkage_p3_top1": 0.6666666666666666,
         "linkage_p3_top5": 0.6666666666666666,
         "p3_candidates": 45.0,
-        "elapsed_seconds": 0.033
+        "elapsed_seconds": 0.037
       },
       "P5": {
         "calls": 135,
@@ -422,7 +422,7 @@
         "linkage_p3_top1": 0.6666666666666666,
         "linkage_p3_top5": 0.6666666666666666,
         "p3_candidates": 45.0,
-        "elapsed_seconds": 0.032
+        "elapsed_seconds": 0.033
       },
       "uniform_numeric_all": {
         "calls": 135,
@@ -454,7 +454,7 @@
         "linkage_p3_top1": 0.1111111111111111,
         "linkage_p3_top5": 0.6666666666666666,
         "p3_candidates": 45.0,
-        "elapsed_seconds": 0.03
+        "elapsed_seconds": 0.031
       },
       "P1": {
         "calls": 135,
@@ -486,7 +486,7 @@
         "linkage_p3_top1": 0.1111111111111111,
         "linkage_p3_top5": 0.6666666666666666,
         "p3_candidates": 45.0,
-        "elapsed_seconds": 0.034
+        "elapsed_seconds": 0.033
       },
       "P2": {
         "calls": 135,
@@ -582,7 +582,7 @@
         "linkage_p3_top1": 0.1111111111111111,
         "linkage_p3_top5": 0.6666666666666666,
         "p3_candidates": 45.0,
-        "elapsed_seconds": 0.032
+        "elapsed_seconds": 0.034
       },
       "P5": {
         "calls": 135,
@@ -648,7 +648,7 @@
         "linkage_p3_top1": 0.6666666666666666,
         "linkage_p3_top5": 0.6666666666666666,
         "p3_candidates": 45.0,
-        "elapsed_seconds": 0.034
+        "elapsed_seconds": 0.033
       },
       "uniform_numeric_all": {
         "calls": 135,
@@ -680,7 +680,7 @@
         "linkage_p3_top1": 0.1111111111111111,
         "linkage_p3_top5": 0.6666666666666666,
         "p3_candidates": 45.0,
-        "elapsed_seconds": 0.03
+        "elapsed_seconds": 0.031
       },
       "P1": {
         "calls": 135,
@@ -712,7 +712,7 @@
         "linkage_p3_top1": 0.1111111111111111,
         "linkage_p3_top5": 0.6666666666666666,
         "p3_candidates": 45.0,
-        "elapsed_seconds": 0.032
+        "elapsed_seconds": 0.033
       },
       "P2": {
         "calls": 135,
@@ -776,7 +776,7 @@
         "linkage_p3_top1": 0.1111111111111111,
         "linkage_p3_top5": 0.6666666666666666,
         "p3_candidates": 45.0,
-        "elapsed_seconds": 0.032
+        "elapsed_seconds": 0.033
       },
       "P4": {
         "calls": 135,
@@ -840,7 +840,7 @@
         "linkage_p3_top1": 0.6666666666666666,
         "linkage_p3_top5": 0.6666666666666666,
         "p3_candidates": 45.0,
-        "elapsed_seconds": 0.034
+        "elapsed_seconds": 0.033
       }
     },
     "purpose_policy_oracle": {
@@ -874,7 +874,7 @@
         "linkage_p3_top1": 0.6666666666666666,
         "linkage_p3_top5": 0.6666666666666666,
         "p3_candidates": 45.0,
-        "elapsed_seconds": 0.044
+        "elapsed_seconds": 0.04
       },
       "uniform_numeric_all": {
         "calls": 135,
@@ -938,7 +938,7 @@
         "linkage_p3_top1": 0.037037037037037035,
         "linkage_p3_top5": 0.1111111111111111,
         "p3_candidates": 45.0,
-        "elapsed_seconds": 0.035
+        "elapsed_seconds": 0.036
       },
       "P2": {
         "calls": 135,
@@ -1070,7 +1070,12 @@
       }
     }
   },
-  "ollama": null,
+  "ollama": {
+    "status": "unavailable",
+    "base_url": "http://127.0.0.1:11434",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "note": "Ollama 서버가 없어 LLM 단계는 실행하지 않았습니다. 집 PC에서 `ollama serve` 후 같은 명령에 --use-ollama 를 붙이면 됩니다."
+  },
   "public_transcripts": {
     "source": "artifacts/tm_stt/public_transcript_sample.json",
     "calls": 2,
