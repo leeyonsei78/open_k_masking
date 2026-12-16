@@ -165,31 +165,53 @@ def run_ollama(
                 min_digit_run=min_digit_run,
             )
             spans_by_call: dict[str, tuple] = {}
-            failures = fallbacks = 0
+            failed_doc_ids: list[str] = []
+            fallbacks = 0
             started = time.perf_counter()
             for call in subset:
-                try:
-                    spans_by_call[call.call_id] = detector.detect(_document(call))
-                    fallbacks += int(detector.last_stage1_fallback)
-                except OllamaUnavailable as error:
+                last_error: Exception | None = None
+                for _attempt in range(2):
+                    try:
+                        spans_by_call[call.call_id] = detector.detect(_document(call))
+                        fallbacks += int(detector.last_stage1_fallback)
+                        last_error = None
+                        break
+                    except OllamaUnavailable as error:
+                        last_error = error
+                    except Exception as error:  # noqa: BLE001 - retry once per document
+                        last_error = error
+                if isinstance(last_error, OllamaUnavailable):
                     return {
                         "status": "unavailable",
                         "base_url": base_url,
-                        "error": str(error),
+                        "error": str(last_error),
                         "partial_runs": output["runs"],
                     }
-                except Exception as error:  # noqa: BLE001 - recorded per document
-                    failures += 1
-                    spans_by_call[call.call_id] = ()
-                    print(f"[{model}/{call.call_id}] ERROR {error}", file=sys.stderr)
+                if last_error is not None:
+                    failed_doc_ids.append(call.call_id)
+                    print(
+                        f"[{model}/{call.call_id}] ERROR {last_error} after 2 attempts",
+                        file=sys.stderr,
+                    )
+            evaluated_subset = [
+                call for call in subset if call.call_id in spans_by_call
+            ]
             elapsed = time.perf_counter() - started
-            metrics = evaluate_masking(subset, spans_by_call, purpose.policy)
+            metrics = evaluate_masking(evaluated_subset, spans_by_call, purpose.policy)
             metrics["linkage_p3_top1"] = None
-            metrics["failed_documents"] = failures
+            metrics["status"] = "partial_error" if failed_doc_ids else "ok"
+            metrics["evaluated_documents"] = len(evaluated_subset)
+            metrics["failed_documents"] = len(failed_doc_ids)
+            metrics["failure_rate"] = (
+                len(failed_doc_ids) / len(subset) if subset else 0.0
+            )
+            metrics["failed_doc_ids"] = sorted(failed_doc_ids)
             metrics["stage1_fallbacks"] = fallbacks
             metrics["elapsed_seconds"] = round(elapsed, 3)
             metrics["mean_seconds_per_call"] = round(elapsed / len(subset), 3)
             output["runs"][f"{model}|{code}"] = metrics
+            if failed_doc_ids:
+                output["status"] = "partial_error"
     return output
 
 

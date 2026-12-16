@@ -86,8 +86,19 @@ def _score(
     auxiliary_documents: tuple[Document, ...],
     *,
     elapsed_seconds: float,
-    failed_documents: int = 0,
+    failed_doc_ids: tuple[str, ...] = (),
 ) -> dict:
+    failed_ids = set(failed_doc_ids)
+    failed_ids.update(
+        document.doc_id
+        for document in test_documents
+        if document.doc_id not in predictions
+    )
+    evaluated_documents = tuple(
+        document
+        for document in test_documents
+        if document.doc_id not in failed_ids
+    )
     vault = PseudonymVault()
     masked = [
         apply_policy(
@@ -96,32 +107,46 @@ def _score(
             vault,
             mask_labels,
         )
-        for document in test_documents
+        for document in evaluated_documents
     ]
+    evaluated_subjects = {document.subject_id for document in evaluated_documents}
+    evaluated_auxiliary_documents = tuple(
+        document
+        for document in auxiliary_documents
+        if document.subject_id in evaluated_subjects
+    )
     linkage, _ = evaluate_linkage(
-        test_documents,
+        evaluated_documents,
         masked,
-        profile_documents=auxiliary_documents,
+        profile_documents=evaluated_auxiliary_documents,
         labels=DEFAULT_PROFILE_LABELS,
     )
+    total_documents = len(test_documents)
+    evaluated_count = len(evaluated_documents)
+    failed_doc_ids_sorted = sorted(failed_ids)
     return {
         "method": method,
-        "status": "partial_error" if failed_documents else "ok",
-        "documents": len(test_documents),
-        "failed_documents": failed_documents,
+        "status": "partial_error" if failed_doc_ids_sorted else "ok",
+        "documents": total_documents,
+        "evaluated_documents": evaluated_count,
+        "failed_documents": len(failed_doc_ids_sorted),
+        "failure_rate": (
+            len(failed_doc_ids_sorted) / total_documents if total_documents else 0.0
+        ),
+        "failed_doc_ids": failed_doc_ids_sorted,
         "elapsed_seconds": elapsed_seconds,
         "mean_seconds_per_document": (
-            elapsed_seconds / len(test_documents) if test_documents else 0.0
+            elapsed_seconds / total_documents if total_documents else 0.0
         ),
-        "span": span_metrics(test_documents, predictions),
-        "masking": masking_metrics(test_documents, masked, DIRECT_LABELS),
+        "span": span_metrics(evaluated_documents, predictions),
+        "masking": masking_metrics(evaluated_documents, masked, DIRECT_LABELS),
         "consistency": consistency_metrics(
-            test_documents,
+            evaluated_documents,
             masked,
             vault,
             set(SUPPORTED_LABELS),
         ),
-        "utility": utility_metrics(train_documents, test_documents, masked),
+        "utility": utility_metrics(train_documents, evaluated_documents, masked),
         "linkage": linkage,
         "vault_entries": vault.size,
     }
@@ -149,15 +174,20 @@ def _run_llm(
     )
     started = time.perf_counter()
     predictions: dict[str, tuple[DetectedSpan, ...]] = {}
-    failures = 0
+    failed_doc_ids: list[str] = []
     for document in test_documents:
-        try:
-            predictions[document.doc_id] = detector.detect(document)
-        except Exception as error:
-            failures += 1
-            predictions[document.doc_id] = tuple()
+        last_error: Exception | None = None
+        for _attempt in range(2):
+            try:
+                predictions[document.doc_id] = detector.detect(document)
+                last_error = None
+                break
+            except Exception as error:  # noqa: BLE001 - retry once per document
+                last_error = error
+        if last_error is not None:
+            failed_doc_ids.append(document.doc_id)
             print(
-                f"[{method}] ERROR {document.doc_id}: {error}",
+                f"[{method}] ERROR {document.doc_id} after 2 attempts: {last_error}",
                 file=sys.stderr,
             )
     return _score(
@@ -168,7 +198,7 @@ def _run_llm(
         mask_labels,
         auxiliary_documents,
         elapsed_seconds=time.perf_counter() - started,
-        failed_documents=failures,
+        failed_doc_ids=tuple(failed_doc_ids),
     )
 
 
@@ -186,8 +216,8 @@ def render_report(result: dict) -> str:
         "direct identifiers; this is a context-blind policy, not a tool-using agent.",
         "- `rule_*`: regex and/or train-only dictionary baseline.",
         "",
-        "| Stage | Method | Span F1 | Direct residual | Linkage top-1 | Disease retention | Event retention | Mean sec/doc | Failed |",
-        "|---:|---|---:|---:|---:|---:|---:|---:|---:|",
+        "| Stage | Method | Span F1 | Direct residual | Linkage top-1 | Disease retention | Event retention | Mean sec/doc | Evaluated | Failed |",
+        "|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for stage, stage_result in result["stages"].items():
         for method, metrics in stage_result["results"].items():
@@ -198,6 +228,7 @@ def render_report(result: dict) -> str:
                 f"{metrics['utility']['disease_information_retention']:.3f} | "
                 f"{metrics['utility']['event_information_retention']:.3f} | "
                 f"{metrics['mean_seconds_per_document']:.2f} | "
+                f"{metrics['evaluated_documents']} | "
                 f"{metrics['failed_documents']} |"
             )
     lines.extend(
