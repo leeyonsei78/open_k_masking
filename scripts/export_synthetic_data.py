@@ -106,7 +106,7 @@ def main() -> None:
 
     data_card = {
         "name": "Korean synthetic unstructured-text pseudonymization corpus",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "license_note": "Research artifact; confirm repository license before publication.",
         "data_type": "fully synthetic",
         "real_persons_or_records": False,
@@ -115,8 +115,15 @@ def main() -> None:
             "docs_per_subject": args.docs_per_subject,
             "seed": args.seed,
             "split_seed": args.split_seed,
+            "attribute_seed": args.seed,
             "stages": stages,
             "generator": "src/pseudonym_lab/synthetic.py::generate_scie_corpus",
+            "profile_attribute_assignment": (
+                "HOSPITAL (6 shared facilities), LOCATION (8 shared region-district "
+                "pairs), OCCUPATION (12), DISEASE (12), and EVENT (8) are drawn from "
+                "balanced shared pools and shuffled per subject with attribute_seed; "
+                "no profile-label value occurs in a single subject."
+            ),
         },
         "annotation": {
             "format": "character offsets over UTF-8 decoded Python strings",

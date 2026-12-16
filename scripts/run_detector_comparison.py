@@ -63,6 +63,9 @@ def _independent_profiles(
         max(2, min(docs_per_subject, 4)),
         seed + 9000,
         complexity_stage=stage,
+        # Same subject attributes as the target corpus; only the document
+        # realization seed differs.
+        attribute_seed=seed,
     )
     return tuple(
         replace(

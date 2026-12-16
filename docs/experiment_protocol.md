@@ -66,6 +66,18 @@ profile, evaluator와 bootstrap 설정을 유지한 채 테스트 문구의 복�
 문서 수·비율, gold span과 synthetic 문장 예시를 기록한다. 따라서 난이도 증가는
 사후 설명이 아니라 seed로 재생성 가능한 데이터 구성요소로 감사할 수 있다.
 
+### Profile-attribute pools (linkage-fix v1)
+
+`generate_scie_corpus`의 준식별자 속성(HOSPITAL 6곳, LOCATION 8곳,
+OCCUPATION 12종, DISEASE 12종, EVENT 8종)은 대상자마다 유일한 값이 아니라
+다수 대상자가 공유하는 pool에서 균등 배정 후 seed 기반 RNG로 섞는다.
+속성 배정은 문서 realization seed와 분리된 `attribute_seed`(기본값: corpus
+seed)로 결정되며, 보조 공격 프로필은 문서 seed만 `seed + 9000`으로 달리하고
+`attribute_seed=seed`를 그대로 사용해 같은 대상자에 같은 속성을 부여한다.
+분포 감사는 `scripts/audit_scie_attributes.py`로 수행하고
+`artifacts/scie_attribute_audit.json`, `reports/scie_attribute_audit.md`에
+남긴다.
+
 ```powershell
 python scripts/run_scie_experiment.py `
   --subjects 200 --docs-per-subject 10 `
