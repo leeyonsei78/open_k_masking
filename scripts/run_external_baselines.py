@@ -5,7 +5,7 @@ Examples
 Smoke (20 test documents):
 
     $env:CUDA_VISIBLE_DEVICES="-1"
-    python scripts/run_external_baselines.py --subjects 10 --docs-per-subject 2 --stages 0
+    python scripts/run_external_baselines.py --subjects 10 --docs-per-subject 10 --stages 0
 
 Full run (400 held-out documents per stage):
 
@@ -239,6 +239,20 @@ def _load_existing_rule_reference(path: Path) -> dict:
                     "all_entity_removal_rate"
                 ),
                 "documents": metrics.get("documents"),
+            }
+        for method, metrics in methods.items():
+            if not method.startswith("llm_"):
+                continue
+            stages[stage][method] = {
+                "span_f1": metrics.get("span", {}).get("micro_f1"),
+                "direct_residual": metrics.get("masking", {}).get(
+                    "direct_identifier_residual_rate"
+                ),
+                "linkage_top1": metrics.get("linkage", {}).get(
+                    "document_top1_accuracy"
+                ),
+                "documents": metrics.get("documents"),
+                "failed_documents": metrics.get("failed_documents"),
             }
     return {
         "available": True,
@@ -551,6 +565,31 @@ def render_report(result: dict) -> str:
             "- If those settings differ from this run, the same-test row above is "
             "the comparable control; the legacy value is retained only as an "
             "audit reference.",
+            "",
+            "## Existing LLM condition reference",
+            "",
+            "The existing artifact also contains the prior local-LLM conditions. "
+            "They are retained here for provenance only: its 10-subject × 2-document "
+            "dataset is not the 200-subject × 10-document full split above, so these "
+            "values are not same-document comparisons with the external results.",
+            "",
+            "| Stage | LLM method | Existing documents | Span F1 | Direct residual | Linkage top-1 | Failed |",
+            "|---:|---|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for stage in result["stages"]:
+        for method, metrics in legacy.get("stages", {}).get(stage, {}).items():
+            if not method.startswith("llm_"):
+                continue
+            lines.append(
+                f"| {stage} | `{method}` | {metrics.get('documents', '—')} | "
+                f"{metrics.get('span_f1', '—')} | "
+                f"{metrics.get('direct_residual', '—')} | "
+                f"{metrics.get('linkage_top1', '—')} | "
+                f"{metrics.get('failed_documents', '—')} |"
+            )
+    lines.extend(
+        [
             "",
             "## spaCy installed NER labels",
             "",

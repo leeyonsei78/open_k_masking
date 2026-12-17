@@ -142,6 +142,13 @@ runner의 scoring convention을 그대로 사용한다. 새 metric 정의는 추
 동일 문서 규칙 control을 비교값으로 쓰고 기존 JSON 수치는 audit reference로만
 표시한다.
 
+기존 JSON의 `llm_*` 조건도 같은 이유로 audit reference로 보존한다. 기존 LLM
+artifact는 `subjects=10`, `docs_per_subject=2`이고 이번 외부 full 실행은
+`subjects=200`, `docs_per_subject=10`이므로, LLM 수치는 외부 full 결과와
+동일 문서 비교값으로 해석하지 않는다. 생성된 `reports/external_baselines.md`
+의 **Existing LLM condition reference** 표에 stage별 기존 LLM span F1,
+direct residual, linkage top-1, 오류 수를 기록한다.
+
 ## 5. CPU·재현·산출물
 
 ```powershell
