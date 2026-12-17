@@ -313,6 +313,37 @@ def build_cascade_prompt(
 """
 
 
+def build_llm_only_prompt(
+    text: str,
+    purpose: PurposeProfile,
+    allowed_labels: Iterable[str],
+) -> str:
+    """Build the LLM-only prompt without exposing rule-detector results."""
+
+    mask_ko = ", ".join(f"{LABEL_KO.get(label, label)}({label})" for label in sorted(purpose.policy.mask_labels))
+    keep_ko = ", ".join(f"{LABEL_KO.get(label, label)}({label})" for label in sorted(purpose.policy.essential_labels))
+    labels = ", ".join(sorted(allowed_labels))
+    return f"""다음은 보험 TM 상담 통화의 STT 전사문이다. 평가 목적은 '{purpose.title}'이다.
+
+이 목적에서 반드시 지워야 하는 항목: {mask_ko}
+이 목적에서 반드시 남겨야 하는 항목: {keep_ko}
+
+주의 규칙:
+1. 전화번호·주민등록번호·계좌/카드번호·생년월일이 "공일공 삼이구삼", "하나하나공", "육팔년 공삼월"처럼
+   한글 숫자로 발음된 경우도 반드시 식별자로 찾는다.
+2. 보험료·만기·보장금액·나이·청구 간격 같은 업무 숫자는 위 '남겨야 하는 항목'에 해당하면 지우지 않는다.
+4. 원문에 실제로 등장하는 정확한 문자열만 반환한다. 띄어쓰기가 어긋난 STT 표기를 그대로 옮긴다.
+
+허용 label: {labels}
+
+반환 형식(JSON 객체 하나만):
+{{"entities": [{{"label": "PHONE", "text": "원문에 있는 문자열"}}]}}
+
+전사문:
+{text}
+"""
+
+
 class OllamaUnavailable(RuntimeError):
     pass
 
@@ -332,7 +363,11 @@ class TmCascadeDetector(Detector):
         temperature: float = 0.0,
         seed: int = 20261216,
         min_digit_run: int = 3,
+        mode: str = "cascade",
+        num_ctx: int | None = None,
     ) -> None:
+        if mode not in {"cascade", "llm_only"}:
+            raise ValueError("mode must be 'cascade' or 'llm_only'")
         self.model = model
         self.purpose = purpose
         self.base_url = base_url.rstrip("/")
@@ -340,9 +375,13 @@ class TmCascadeDetector(Detector):
         self.temperature = temperature
         self.seed = seed
         self.rules = TmNumeralDetector(min_digit_run=min_digit_run)
+        self.mode = mode
+        self.num_ctx = num_ctx
         self.last_raw_output = ""
         self.last_stage1_fallback = False
-        self.name = f"cascade_llm:{model}:{purpose.code}"
+        self.empty_outputs = 0
+        detector_prefix = "cascade_llm" if mode == "cascade" else "llm_only"
+        self.name = f"{detector_prefix}:{model}:{purpose.code}"
 
     # -- transport ---------------------------------------------------------
     def _request(self, payload: dict[str, Any]) -> dict[str, Any]:
@@ -367,31 +406,47 @@ class TmCascadeDetector(Detector):
 
     # -- detection ---------------------------------------------------------
     def detect(self, document: Document) -> tuple[DetectedSpan, ...]:
-        stage1 = self.rules.detect(document)
+        stage1 = self.rules.detect(document) if self.mode == "cascade" else ()
         allowed = set(self.purpose.policy.mask_labels) | set(self.purpose.policy.essential_labels)
         allowed |= set(ALL_LABELS)
+        if self.mode == "cascade":
+            prompt = build_cascade_prompt(
+                document.text,
+                self.purpose,
+                stage1,
+                sorted(allowed),
+            )
+        else:
+            prompt = build_llm_only_prompt(
+                document.text,
+                self.purpose,
+                sorted(allowed),
+            )
+        options = {"temperature": self.temperature, "seed": self.seed}
+        if self.num_ctx is not None:
+            options["num_ctx"] = self.num_ctx
         payload = {
             "model": self.model,
             "messages": [
                 {"role": "system", "content": CASCADE_SYSTEM},
                 {
                     "role": "user",
-                    "content": build_cascade_prompt(
-                        document.text,
-                        self.purpose,
-                        stage1,
-                        sorted(allowed),
-                    ),
+                    "content": prompt,
                 },
             ],
             "stream": False,
             "format": "json",
-            "options": {"temperature": self.temperature, "seed": self.seed},
+            "options": options,
         }
         response = self._request(payload)
         self.last_raw_output = response["message"]["content"]
         records = parse_entity_records(self.last_raw_output, allowed)
         spans = align_entity_records(document.text, records, self.name)
+        if not spans:
+            self.empty_outputs += 1
+        if self.mode == "llm_only":
+            self.last_stage1_fallback = False
+            return spans
         if not spans:
             # Stage 2 produced nothing usable: keep the rule result so the
             # document is never left unprotected, and flag the fallback.
