@@ -140,6 +140,10 @@ def _dec(value) -> str:
     return "—" if value is None or value == "—" else f"{float(value):.3f}"
 
 
+def _read_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
 def render(rows: list[dict], *, baseline_source: str, external_source: str) -> str:
     lines = [
         "# TM STT LLM-only / cascade 비교 요약",
@@ -237,13 +241,13 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    baseline = json.loads(args.baseline_json.read_text(encoding="utf-8"))
-    external = json.loads(args.external_json.read_text(encoding="utf-8"))
+    baseline = _read_json(args.baseline_json)
+    external = _read_json(args.external_json)
     rows = [_baseline_row(baseline)]
     for path in sorted(args.artifact_dir.glob("*.json")):
         if path.name.startswith("smoke_"):
             continue
-        result = json.loads(path.read_text(encoding="utf-8"))
+        result = _read_json(path)
         if result.get("ollama", {}).get("status") != "ok":
             continue
         result["_source"] = str(path)
