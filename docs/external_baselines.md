@@ -16,6 +16,13 @@ HF 모델 카드 API 조회 시 `vmaca123/korean-pii-ner-v3` 다운로드 수는
 spaCy는 릴리스 모델 패키지 버전으로 고정했으며, 모델별 다운로드 수가 안정적으로
 제공되는 HF API 수치와 같은 방식으로 확인되지 않아 임의의 수치를 쓰지 않는다.
 
+설치 후 실제 출력:
+
+```python
+>>> nlp.get_pipe("ner").labels
+('DT', 'LC', 'OG', 'PS', 'QT', 'TI')
+```
+
 ### 1.1 모델 카드 원문 인용
 
 `vmaca123/korean-pii-ner-v3` README의 라이선스·학습 데이터 부분을 그대로

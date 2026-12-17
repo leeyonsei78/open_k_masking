@@ -117,8 +117,17 @@ def _enforce_quiet_hour() -> None:
 
     import datetime
     from zoneinfo import ZoneInfo
+    from zoneinfo import ZoneInfoNotFoundError
 
-    hour = datetime.datetime.now(ZoneInfo("Asia/Seoul")).hour
+    now_utc = datetime.datetime.now(datetime.timezone.utc)
+    try:
+        hour = now_utc.astimezone(ZoneInfo("Asia/Seoul")).hour
+    except ZoneInfoNotFoundError:
+        # Windows installations do not always ship the IANA tzdata package.
+        # KST is UTC+09:00 and has no daylight-saving transition.
+        hour = now_utc.astimezone(
+            datetime.timezone(datetime.timedelta(hours=9))
+        ).hour
     if 18 <= hour < 19:
         raise RuntimeError("Heavy external-baseline execution is disabled from 18:00 to 19:00 KST")
 
