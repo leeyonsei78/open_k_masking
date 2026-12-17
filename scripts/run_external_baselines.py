@@ -42,6 +42,7 @@ from pseudonym_lab.external_detectors import (  # noqa: E402
     EXTERNAL_LABEL_MAPS,
     GOLD_LABELS,
     HuggingFaceKoreanPiiDetector,
+    PRESIDIO_REGEX_LABELS,
     PresidioKoreanDetector,
     SpacyKoreanNerDetector,
 )
@@ -307,14 +308,17 @@ def _score(
         elapsed_seconds=elapsed_seconds,
         failed_doc_ids=failed_doc_ids,
     )
-    span_scores = _span_criteria(test_documents, predictions, supported_labels)
+    evaluated_documents = tuple(
+        document for document in test_documents if document.doc_id in predictions
+    )
+    span_scores = _span_criteria(evaluated_documents, predictions, supported_labels)
     result["span"] = span_scores["label_mapping_all_gold"]
     result["span_criteria"] = span_scores
     result["supported_labels"] = sorted(set(supported_labels))
     result["label_recall"] = _label_recall_table(
         span_scores,
         supported_labels,
-        tuple(document for document in test_documents if document.doc_id in predictions),
+        evaluated_documents,
     )
     result["errors"] = list(errors)
     result["unmapped_counts"] = dict(sorted((unmapped_counts or {}).items()))
