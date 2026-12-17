@@ -35,6 +35,23 @@ from pseudonym_lab.tm_stt import (  # noqa: E402
 )
 
 
+def _enforce_quiet_hour() -> None:
+    import datetime
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+    now_utc = datetime.datetime.now(datetime.timezone.utc)
+    try:
+        hour = now_utc.astimezone(ZoneInfo("Asia/Seoul")).hour
+    except ZoneInfoNotFoundError:
+        hour = now_utc.astimezone(
+            datetime.timezone(datetime.timedelta(hours=9))
+        ).hour
+    if 18 <= hour < 19:
+        raise RuntimeError(
+            "Heavy external-baseline execution is disabled from 18:00 to 19:00 KST"
+        )
+
+
 def _configure_cpu() -> dict[str, object]:
     os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
     import torch
@@ -118,6 +135,7 @@ def main() -> None:
         default=Path("artifacts/external_baselines/tm_external.json"),
     )
     args = parser.parse_args()
+    _enforce_quiet_hour()
     cpu = _configure_cpu()
 
     calls = generate_tm_corpus(
