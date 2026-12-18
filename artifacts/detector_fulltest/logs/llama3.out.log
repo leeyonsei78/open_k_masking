@@ -1,0 +1,14 @@
+[stage 0] 400 test documents (40 test subjects); models: llama3.1:8b
+[stage 0 | llama3.1:8b | context] resume: 42/400 documents already in checkpoint (42 ok, 0 failed), 358 to run
+[stage 0 | llama3.1:8b | context] 52/400 (13.0%) elapsed 1920s eta 66828s
+[stage 0 | llama3.1:8b | context] 62/400 (15.5%) elapsed 2044s eta 34551s
+[stage 0 | llama3.1:8b | context] 72/400 (18.0%) elapsed 2180s eta 23836s
+[stage 0 | llama3.1:8b | context] 82/400 (20.5%) elapsed 4693s eta 37312s
+[stage 0 | llama3.1:8b | context] 92/400 (23.0%) elapsed 4825s eta 29720s
+[stage 0 | llama3.1:8b | context] 102/400 (25.5%) elapsed 4950s eta 24585s
+[stage 0 | llama3.1:8b | context] 112/400 (28.0%) elapsed 5086s eta 20925s
+[stage 0 | llama3.1:8b | context] 122/400 (30.5%) elapsed 5214s eta 18120s
+[stage 0 | llama3.1:8b | context] 132/400 (33.0%) elapsed 5340s eta 15901s
+[stage 0 | llama3.1:8b | context] 142/400 (35.5%) elapsed 5467s eta 14104s
+[stage 0 | llama3.1:8b | context] 152/400 (38.0%) elapsed 5594s eta 12613s
+[stage 0 | llama3.1:8b | context] 162/400 (40.5%) elapsed 5720s eta 11344s

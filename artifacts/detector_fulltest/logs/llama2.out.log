@@ -1,0 +1,2 @@
+[stage 0] 400 test documents (40 test subjects); models: llama3.1:8b
+[stage 0 | llama3.1:8b | context] resume: 36/400 documents already in checkpoint (36 ok, 0 failed), 364 to run
