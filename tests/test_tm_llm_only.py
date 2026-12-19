@@ -82,6 +82,42 @@ def test_num_ctx_is_added_to_ollama_options():
     assert detector.payload["options"]["temperature"] == 0.0
 
 
+def test_default_think_omits_think_from_ollama_payload():
+    detector = _StubDetector(
+        '{"entities": []}',
+        mode="llm_only",
+        think="default",
+    )
+
+    detector.detect(_document())
+
+    assert "think" not in detector.payload
+
+
+def test_off_think_adds_false_to_ollama_payload():
+    detector = _StubDetector(
+        '{"entities": []}',
+        mode="llm_only",
+        think="off",
+    )
+
+    detector.detect(_document())
+
+    assert detector.payload["think"] is False
+
+
+def test_num_predict_is_added_to_ollama_options():
+    detector = _StubDetector(
+        '{"entities": []}',
+        mode="llm_only",
+        num_predict=4096,
+    )
+
+    detector.detect(_document())
+
+    assert detector.payload["options"]["num_predict"] == 4096
+
+
 def test_cascade_prompt_matches_locked_previous_string():
     purpose = PURPOSES["P5"]
     stage1 = (DetectedSpan("PHONE", 0, 3, "연락처", "rules"),)
@@ -115,4 +151,3 @@ def test_cascade_prompt_matches_locked_previous_string():
         stage1,
         ["PERSON", "PHONE"],
     ) == expected
-

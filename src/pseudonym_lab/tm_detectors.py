@@ -365,9 +365,13 @@ class TmCascadeDetector(Detector):
         min_digit_run: int = 3,
         mode: str = "cascade",
         num_ctx: int | None = None,
+        think: str = "default",
+        num_predict: int | None = None,
     ) -> None:
         if mode not in {"cascade", "llm_only"}:
             raise ValueError("mode must be 'cascade' or 'llm_only'")
+        if think not in {"default", "on", "off"}:
+            raise ValueError("think must be 'default', 'on', or 'off'")
         self.model = model
         self.purpose = purpose
         self.base_url = base_url.rstrip("/")
@@ -377,8 +381,16 @@ class TmCascadeDetector(Detector):
         self.rules = TmNumeralDetector(min_digit_run=min_digit_run)
         self.mode = mode
         self.num_ctx = num_ctx
+        self.think = think
+        self.num_predict = num_predict
         self.last_raw_output = ""
         self.last_stage1_fallback = False
+        self.last_response_metadata: dict[str, Any] = {
+            "done_reason": None,
+            "eval_count": None,
+            "prompt_eval_count": None,
+            "thinking_length": 0,
+        }
         self.empty_outputs = 0
         detector_prefix = "cascade_llm" if mode == "cascade" else "llm_only"
         self.name = f"{detector_prefix}:{model}:{purpose.code}"
@@ -425,6 +437,8 @@ class TmCascadeDetector(Detector):
         options = {"temperature": self.temperature, "seed": self.seed}
         if self.num_ctx is not None:
             options["num_ctx"] = self.num_ctx
+        if self.num_predict is not None:
+            options["num_predict"] = self.num_predict
         payload = {
             "model": self.model,
             "messages": [
@@ -438,8 +452,27 @@ class TmCascadeDetector(Detector):
             "format": "json",
             "options": options,
         }
+        if self.think == "on":
+            payload["think"] = True
+        elif self.think == "off":
+            payload["think"] = False
+        self.last_raw_output = ""
+        self.last_response_metadata = {
+            "done_reason": None,
+            "eval_count": None,
+            "prompt_eval_count": None,
+            "thinking_length": 0,
+        }
         response = self._request(payload)
-        self.last_raw_output = response["message"]["content"]
+        message = response["message"]
+        self.last_raw_output = message["content"]
+        thinking = message.get("thinking") or ""
+        self.last_response_metadata = {
+            "done_reason": response.get("done_reason"),
+            "eval_count": response.get("eval_count"),
+            "prompt_eval_count": response.get("prompt_eval_count"),
+            "thinking_length": len(thinking),
+        }
         records = parse_entity_records(self.last_raw_output, allowed)
         spans = align_entity_records(document.text, records, self.name)
         if not spans:
