@@ -18,15 +18,38 @@
     "external_llm_api": false
   },
   "file_sha256": {
-    "src/pseudonym_lab/synthetic.py": "1c75034be6c98eea0c65f192a721bf6e08a4a42a2053f5d361545e5975d8d139",
+    "src/pseudonym_lab/synthetic.py": "e412c52b44cdfdd817239474dcaf46f3f25ae62bf79e044ab4a7e59fc0581ecb",
     "src/pseudonym_lab/detectors.py": "a2bace15369cacc90e571ad3b9c4094cc4d7e3655e0ced52cd877699d9ebe4b7",
     "src/pseudonym_lab/llm_detector.py": "3b7a34a31b8099195bce8611be44b1a52b2bbd97a238921e19aa70a5dea4084f",
     "src/pseudonym_lab/ollama_detector.py": "820ad9a5605e113a46ef7a6d863e38c0fce008196f2a0fa193a49a9f9566988f",
-    "src/pseudonym_lab/pseudonymizer.py": "443963543ff32bf35bfa2455eb148e3cb416f8dc814adc149d3cca700a8db050",
+    "src/pseudonym_lab/pseudonymizer.py": "5885f89d631889d4f0aaee9358a87b1faa55ab7f3cb188219b6a8b1fe17b7213",
     "src/pseudonym_lab/metrics.py": "933ff79b12229458ae0f7790cea3957c3c044756f2608ff3fb56abc445d2d067",
     "src/pseudonym_lab/utility.py": "35673c9b740d52e16dba440538f0440f0bd3a1a8f09f0d4643f92999172f6feb",
     "scripts/run_scie_experiment.py": "5f2aba78b5fb4c4e3bcf75e104950a8c55d0320968babfb87f15c0e8088b44fc",
-    "scripts/run_detector_comparison.py": "4da350a18525d93e69cee675161a48e5e36b1d2df8fd9050b64d3dbe9cfdc822",
-    "docs/experiment_protocol.md": "770c541b4d65328cfbb72663f067c2c7c86e8ccf698f05c63ff077d90c90a69a"
-  }
+    "scripts/run_detector_comparison.py": "fc6e74a986e10f4fe2e1557a00b9ce60f49abaf1abbf4f7d359e7c382c84b03c",
+    "docs/experiment_protocol.md": "c260c49dcc5332680c388856f6c9f45266577a359c98d67f2c75d1d3f1971ffb"
+  },
+  "file_sha256_update_log": [
+    {
+      "reason": "Hash-only refresh on branch claude/project-thread-lrj09p (2026-12-19). docs/experiment_protocol.md gained the --resume/--retry-failed usage paragraph in 2ea3387 after the manifest was written in 1c9a2f1; no protocol substance changed. scripts/run_detector_comparison.py changed in 2ea3387 (checkpoint/resume), src/pseudonym_lab/pseudonymizer.py in 7842990 (TM trailing-digit fix), src/pseudonym_lab/synthetic.py on this branch (optional held-out pools; default output unchanged). Environment fields still describe the original Windows run.",
+      "changed": {
+        "src/pseudonym_lab/synthetic.py": {
+          "old": "1c75034be6c98eea0c65f192a721bf6e08a4a42a2053f5d361545e5975d8d139",
+          "new": "e412c52b44cdfdd817239474dcaf46f3f25ae62bf79e044ab4a7e59fc0581ecb"
+        },
+        "src/pseudonym_lab/pseudonymizer.py": {
+          "old": "443963543ff32bf35bfa2455eb148e3cb416f8dc814adc149d3cca700a8db050",
+          "new": "5885f89d631889d4f0aaee9358a87b1faa55ab7f3cb188219b6a8b1fe17b7213"
+        },
+        "scripts/run_detector_comparison.py": {
+          "old": "4da350a18525d93e69cee675161a48e5e36b1d2df8fd9050b64d3dbe9cfdc822",
+          "new": "fc6e74a986e10f4fe2e1557a00b9ce60f49abaf1abbf4f7d359e7c382c84b03c"
+        },
+        "docs/experiment_protocol.md": {
+          "old": "770c541b4d65328cfbb72663f067c2c7c86e8ccf698f05c63ff077d90c90a69a",
+          "new": "c260c49dcc5332680c388856f6c9f45266577a359c98d67f2c75d1d3f1971ffb"
+        }
+      }
+    }
+  ]
 }

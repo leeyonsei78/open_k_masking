@@ -34,19 +34,56 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+TRACKED_FILES = [
+    "src/pseudonym_lab/synthetic.py",
+    "src/pseudonym_lab/detectors.py",
+    "src/pseudonym_lab/llm_detector.py",
+    "src/pseudonym_lab/ollama_detector.py",
+    "src/pseudonym_lab/pseudonymizer.py",
+    "src/pseudonym_lab/metrics.py",
+    "src/pseudonym_lab/utility.py",
+    "scripts/run_scie_experiment.py",
+    "scripts/run_detector_comparison.py",
+    "docs/experiment_protocol.md",
+]
+MANIFEST = ROOT / "artifacts" / "reproducibility_manifest.json"
+
+
+def update_hashes(reason: str) -> None:
+    """Refresh only ``file_sha256`` and keep the recorded run environment.
+
+    Regenerating the whole manifest on another machine would overwrite the
+    environment of the machine that produced the results, so hash-only updates
+    are logged in ``file_sha256_update_log`` instead.
+    """
+
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    old = manifest.get("file_sha256", {})
+    new = {path: _sha256(ROOT / path) for path in TRACKED_FILES if (ROOT / path).exists()}
+    changed = {
+        path: {"old": old.get(path), "new": digest}
+        for path, digest in new.items()
+        if old.get(path) != digest
+    }
+    if not changed:
+        print("file_sha256 already current")
+        return
+    manifest["file_sha256"] = new
+    manifest.setdefault("file_sha256_update_log", []).append(
+        {"reason": reason, "changed": changed}
+    )
+    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"updated {len(changed)} hash(es) in {MANIFEST}")
+
+
 def main() -> None:
-    tracked_files = [
-        "src/pseudonym_lab/synthetic.py",
-        "src/pseudonym_lab/detectors.py",
-        "src/pseudonym_lab/llm_detector.py",
-        "src/pseudonym_lab/ollama_detector.py",
-        "src/pseudonym_lab/pseudonymizer.py",
-        "src/pseudonym_lab/metrics.py",
-        "src/pseudonym_lab/utility.py",
-        "scripts/run_scie_experiment.py",
-        "scripts/run_detector_comparison.py",
-        "docs/experiment_protocol.md",
-    ]
+    if len(sys.argv) >= 2 and sys.argv[1] == "--update-hashes":
+        reason = " ".join(sys.argv[2:]).strip()
+        if not reason:
+            raise SystemExit("usage: collect_reproducibility.py --update-hashes <reason>")
+        update_hashes(reason)
+        return
+    tracked_files = TRACKED_FILES
     package_versions = {}
     for package in ("torch", "transformers", "accelerate", "pytest"):
         try:
@@ -84,7 +121,7 @@ def main() -> None:
             if (ROOT / path).exists()
         },
     }
-    output = ROOT / "artifacts" / "reproducibility_manifest.json"
+    output = MANIFEST
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2),
