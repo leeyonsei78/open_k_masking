@@ -263,6 +263,16 @@ _PARTICLE_TAILS = frozenset(
 )
 
 
+def _next_word(text: str, position: int) -> str:
+    """The Hangul word after the whitespace gap at ``position`` ("" if none)."""
+
+    gap_match = _GAP_RE.match(text, position)
+    if not gap_match:
+        return ""
+    word_match = _HANGUL_WORD_RE.match(text, gap_match.end())
+    return word_match.group() if word_match else ""
+
+
 def _followed_by_particle(text: str, position: int) -> bool:
     """Is the next whitespace-separated word a particle (고요, 에요, 입니다)?"""
 
@@ -284,41 +294,120 @@ def _starts_particle(tail: str) -> bool:
     return False
 
 
-def _word_numeral_prefix(text: str, position: int) -> tuple[int, bool]:
+#: Verb endings that turn a digit homophone into a verb stem (사세요 = "live",
+#: 오세요 = "come", 이세요 = honorific copula).  These stop a run whatever the
+#: syllable before them is.
+_VERB_TAILS = ("세요", "시고요")
+
+
+def _has_final_consonant(syllable: str) -> bool:
+    """Does a Hangul syllable end in a final consonant (받침)?"""
+
+    if not syllable or not ("가" <= syllable <= "힣"):
+        return False
+    return (ord(syllable) - 0xAC00) % 28 != 0
+
+
+def _token_opens_particle(token: str, previous: str | None, tail: str) -> bool:
+    """Is ``token`` the first syllable of a particle rather than the last digit?
+
+    The copula after a number is ``이에요/이고요/이라고`` when the number ends in
+    a consonant (칠이에요, 팔이고요) and is dropped when it ends in a vowel
+    (구예요, 사고요, 구라고요).  So only ``이`` can open a copula, and only
+    after a consonant-final syllable or at the start of its own word
+    (``... 이고요`` split off by the ASR).  Any other digit word in front of a
+    particle is the number's last digit and must stay in the span; treating it
+    as a particle left that digit readable after masking (``이칠이구예요`` ->
+    ``ACCOUNT_NUMBER_0001구예요``).  ``previous`` is the syllable before
+    ``token`` inside the same word, or ``None`` when ``token`` starts the word.
+
+    ``칠이고요`` remains ambiguous (7 + copula, or 7, 2 + 고요); it is read as
+    the copula because a final 2 is the rarer reading.
+    """
+
+    if tail.startswith(_VERB_TAILS):
+        return True
+    if token != "이" or not _starts_particle(tail):
+        return False
+    if previous is None:
+        return True
+    if tail.startswith("예요"):
+        # 팔이예요: 예요 is the copula form after a vowel, so 이 is the digit 2
+        # (the copula after 팔 would be 이에요).
+        return False
+    return _has_final_consonant(previous)
+
+
+def _copula_is_ambiguous(token: str, previous: str | None, tail: str) -> bool:
+    """``칠이고요``: 7 + copula, or 7, 2 + a dropped copula?
+
+    After a consonant-final digit, ``이에요`` is always the copula, but the
+    copula-dropped endings (고요, 라고요, 면 ...) read the same whether ``이`` is
+    the copula or a final 2.  The caller settles it from the number's shape.
+    """
+
+    return (
+        token == "이"
+        and previous is not None
+        and _has_final_consonant(previous)
+        and _starts_particle(tail)
+        and not tail.startswith(("에요", "예요"))
+        and not tail.startswith(_VERB_TAILS)
+    )
+
+
+def _fits_identifier_shape(digits: str) -> bool:
+    """Lengths that only a phone, resident or card number has."""
+
+    if digits.startswith("010"):
+        return len(digits) == 11
+    return (
+        (len(digits) in {10, 11} and digits.startswith("01"))
+        or len(digits) in {13, 16}
+    )
+
+
+def _word_numeral_prefix(text: str, position: int) -> tuple[int, bool, int | None]:
     """End of the numeral prefix of the Hangul word at ``position``.
 
     A word is usable only when it is entirely a numeral phrase, or when its
     leading numeral prefix is at least two syllables long (``일공공칠이에요``).
     A short prefix such as ``이고요`` is a particle, not a digit.  The returned
     end bounds the run, so a particle glued to the number by the ASR never
-    leaks a stray digit into the value.
+    leaks a stray digit into the value.  The third value is the end of an
+    ambiguous final ``이`` (``칠이고요``) that may still be the digit 2.
     """
 
     word_match = _HANGUL_WORD_RE.match(text, position)
     if not word_match:
-        return position, False
+        return position, False, None
     word_end = word_match.end()
     cursor = position
     syllables = 0
+    optional_end: int | None = None
     while cursor < word_end:
         token_match = _TOKEN_RE.match(text, cursor)
         if token_match:
-            if (
-                token_match.end() < word_end
-                and _starts_particle(text[token_match.end() : word_end])
+            previous = text[cursor - 1] if cursor > position else None
+            tail = text[token_match.end() : word_end]
+            if token_match.end() < word_end and _token_opens_particle(
+                token_match.group(), previous, tail
             ):
                 # 일공공칠이에요: the final 이 introduces 이에요.
+                # 이칠이구예요: 구 is a digit and 예요 the particle.
+                if _copula_is_ambiguous(token_match.group(), previous, tail):
+                    optional_end = token_match.end()
                 break
             cursor = token_match.end()
             syllables += 1
             continue
         counter_match = _COUNTER_RE.match(text, cursor)
         if counter_match and counter_match.end() == word_end:
-            return counter_match.end(), bool(syllables)
+            return counter_match.end(), bool(syllables), None
         break
     if cursor >= word_end:
-        return word_end, True
-    return cursor, syllables >= 2
+        return word_end, True, None
+    return cursor, syllables >= 2, optional_end
 
 
 def _scan_run(
@@ -326,10 +415,12 @@ def _scan_run(
     index: int,
     *,
     allow_newline: bool,
-) -> tuple[list[tuple[str, int]], bool, str, int, int]:
+) -> tuple[list[tuple[str, int]], bool, str, int, int, int | None]:
     """Scan one spoken numeral phrase starting at ``index``.
 
-    Returns ``(tokens, native_used, counter, end, syllable_count)``.
+    Returns ``(tokens, native_used, counter, end, syllable_count,
+    optional_two_end)``; the last value is set when the run stopped before an
+    ambiguous ``이`` that may be a final digit 2 (see ``_copula_is_ambiguous``).
     """
 
     tokens: list[tuple[str, int]] = []
@@ -339,6 +430,7 @@ def _scan_run(
     position = index
     syllables = 0
     limit: int | None = None
+    optional_end: int | None = None
     while True:
         if limit is not None and position >= limit:
             limit = None
@@ -374,26 +466,37 @@ def _scan_run(
         if gap.count(" ") > 1:
             break
         next_position = gap_match.end()
+        next_token = _TOKEN_RE.match(text, next_position)
         if (
             syllables >= 4
             and len(tokens) >= 2
-            and _TOKEN_RE.match(text, next_position)
-            and _TOKEN_RE.match(text, next_position).group() in SINO_DIGITS
-            and _followed_by_particle(text, _TOKEN_RE.match(text, next_position).end())
+            and next_token
+            and next_token.group() in SINO_DIGITS
+            and _followed_by_particle(text, next_token.end())
+            and _token_opens_particle(
+                next_token.group(),
+                None,
+                _next_word(text, next_token.end()),
+            )
         ):
             # STT split a particle off the number: "일일사팔 이 고요".
+            # A split final digit stays: "오육칠 구 예요".
             break
         next_counter = _COUNTER_RE.match(text, next_position)
         if next_counter and tokens and _counter_allowed(text, next_counter.end()):
             counter = next_counter.group()
             end = next_counter.end()
             break
-        prefix_end, prefix_ok = _word_numeral_prefix(text, next_position)
+        prefix_end, prefix_ok, prefix_optional = _word_numeral_prefix(text, next_position)
         if not prefix_ok:
             break
         limit = prefix_end
+        optional_end = prefix_optional
         position = next_position
-    return tokens, native_used, counter, end, syllables
+    if counter or optional_end is None or end != optional_end - len("이"):
+        # Only an ambiguous 이 right where the run stopped can be its last digit.
+        optional_end = None
+    return tokens, native_used, counter, end, syllables, optional_end
 
 
 def iter_numeral_spans(
@@ -422,7 +525,7 @@ def iter_numeral_spans(
             index += 1
             continue
 
-        tokens, native_used, counter, end, syllable_count = _scan_run(
+        tokens, native_used, counter, end, syllable_count, optional_two_end = _scan_run(
             text, index, allow_newline=allow_newline
         )
         following = text[end] if end < length else ""
@@ -443,6 +546,17 @@ def iter_numeral_spans(
                 valid = False
             elif had_unit and not digit_form:
                 valid = False
+            elif (
+                optional_two_end is not None
+                and not had_unit
+                and _fits_identifier_shape(digit_form + "2")
+                and not _fits_identifier_shape(digit_form)
+            ):
+                # 공일공 일이삼사 오육칠이고요: only 0101234567 + 2 is a full
+                # mobile number, so the ambiguous 이 is its last digit.
+                end = optional_two_end
+                digit_form += "2"
+                value = int(digit_form)
         if valid:
             spans.append(
                 NumeralSpan(

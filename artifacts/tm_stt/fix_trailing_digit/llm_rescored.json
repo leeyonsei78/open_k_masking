@@ -1,0 +1,734 @@
+{
+  "note": "저장된 Ollama 원출력을 현재 코드로 다시 채점한 값이다. 새 LLM 호출은 없고 입력 JSON은 바꾸지 않았다. 합성 데이터만 사용한다.",
+  "files": {
+    "artifacts/tm_stt/llm_only/full_12b_cascade_thinkoff.json": {
+      "mode": "cascade",
+      "runs": {
+        "gemma4:12b|P1": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.896414342629482,
+            "span_recall": 0.9336099585062241,
+            "span_f1": 0.9146341463414634,
+            "masked_spans_applied": 81
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.896414342629482,
+            "span_recall": 0.9336099585062241,
+            "span_f1": 0.9146341463414634,
+            "masked_spans_applied": 81
+          },
+          "changed": []
+        },
+        "gemma4:12b|P2": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.037037037037037035,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.037037037037037035,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 0.9938271604938271,
+            "span_precision": 0.8917910447761194,
+            "span_recall": 0.7376543209876543,
+            "span_f1": 0.8074324324324325,
+            "masked_spans_applied": 76
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.037037037037037035,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.037037037037037035,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 0.9938271604938271,
+            "span_precision": 0.8917910447761194,
+            "span_recall": 0.7376543209876543,
+            "span_f1": 0.8074324324324325,
+            "masked_spans_applied": 76
+          },
+          "changed": []
+        },
+        "gemma4:12b|P3": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 1.0,
+            "span_recall": 0.75,
+            "span_f1": 0.8571428571428571,
+            "masked_spans_applied": 162
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 1.0,
+            "span_recall": 0.75,
+            "span_f1": 0.8571428571428571,
+            "masked_spans_applied": 162
+          },
+          "changed": []
+        },
+        "gemma4:12b|P4": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.9695431472081218,
+            "span_recall": 0.7074074074074074,
+            "span_f1": 0.8179871520342612,
+            "masked_spans_applied": 27
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.9695431472081218,
+            "span_recall": 0.7074074074074074,
+            "span_f1": 0.8179871520342612,
+            "masked_spans_applied": 27
+          },
+          "changed": []
+        },
+        "gemma4:12b|P5": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.4,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 0.8333333333333334,
+            "span_precision": 0.9919678714859438,
+            "span_recall": 0.7623456790123457,
+            "span_f1": 0.862129144851658,
+            "masked_spans_applied": 108
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.4,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 0.8333333333333334,
+            "span_precision": 0.9919678714859438,
+            "span_recall": 0.7623456790123457,
+            "span_f1": 0.862129144851658,
+            "masked_spans_applied": 108
+          },
+          "changed": []
+        }
+      }
+    },
+    "artifacts/tm_stt/llm_only/full_12b_llm_only_thinkoff.json": {
+      "mode": "llm_only",
+      "runs": {
+        "gemma4:12b|P1": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.8648648648648649,
+            "span_recall": 0.9294605809128631,
+            "span_f1": 0.896,
+            "masked_spans_applied": 81
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.8648648648648649,
+            "span_recall": 0.9294605809128631,
+            "span_f1": 0.896,
+            "masked_spans_applied": 81
+          },
+          "changed": []
+        },
+        "gemma4:12b|P2": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.018518518518518517,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.018518518518518517,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 0.9969135802469136,
+            "span_precision": 0.8736462093862816,
+            "span_recall": 0.7469135802469136,
+            "span_f1": 0.805324459234609,
+            "masked_spans_applied": 77
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.018518518518518517,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.018518518518518517,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 0.9969135802469136,
+            "span_precision": 0.8736462093862816,
+            "span_recall": 0.7469135802469136,
+            "span_f1": 0.805324459234609,
+            "masked_spans_applied": 77
+          },
+          "changed": []
+        },
+        "gemma4:12b|P3": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.9960474308300395,
+            "span_recall": 0.7777777777777778,
+            "span_f1": 0.8734835355285964,
+            "masked_spans_applied": 162
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.9960474308300395,
+            "span_recall": 0.7777777777777778,
+            "span_f1": 0.8734835355285964,
+            "masked_spans_applied": 162
+          },
+          "changed": []
+        },
+        "gemma4:12b|P4": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.9698492462311558,
+            "span_recall": 0.7148148148148148,
+            "span_f1": 0.8230277185501065,
+            "masked_spans_applied": 27
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.9698492462311558,
+            "span_recall": 0.7148148148148148,
+            "span_f1": 0.8230277185501065,
+            "masked_spans_applied": 27
+          },
+          "changed": []
+        },
+        "gemma4:12b|P5": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.34074074074074073,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 0.8580246913580247,
+            "span_precision": 0.9798994974874372,
+            "span_recall": 0.6018518518518519,
+            "span_f1": 0.7456978967495219,
+            "masked_spans_applied": 112
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.34074074074074073,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 0.8580246913580247,
+            "span_precision": 0.9798994974874372,
+            "span_recall": 0.6018518518518519,
+            "span_f1": 0.7456978967495219,
+            "masked_spans_applied": 112
+          },
+          "changed": []
+        }
+      }
+    },
+    "artifacts/tm_stt/llm_only/full_26b_cascade_thinkoff.json": {
+      "mode": "cascade",
+      "runs": {
+        "gemma4:26b|P1": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.875,
+            "span_recall": 0.5518672199170125,
+            "span_f1": 0.6768447837150128,
+            "masked_spans_applied": 80
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.875,
+            "span_recall": 0.5518672199170125,
+            "span_f1": 0.6768447837150128,
+            "masked_spans_applied": 80
+          },
+          "changed": []
+        },
+        "gemma4:26b|P2": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.8193548387096774,
+            "span_recall": 0.39197530864197533,
+            "span_f1": 0.5302713987473905,
+            "masked_spans_applied": 75
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.8193548387096774,
+            "span_recall": 0.39197530864197533,
+            "span_f1": 0.5302713987473905,
+            "masked_spans_applied": 75
+          },
+          "changed": []
+        },
+        "gemma4:26b|P3": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 1.0,
+            "span_recall": 0.7407407407407407,
+            "span_f1": 0.851063829787234,
+            "masked_spans_applied": 162
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 1.0,
+            "span_recall": 0.7407407407407407,
+            "span_f1": 0.851063829787234,
+            "masked_spans_applied": 162
+          },
+          "changed": []
+        },
+        "gemma4:26b|P4": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.9702970297029703,
+            "span_recall": 0.725925925925926,
+            "span_f1": 0.8305084745762712,
+            "masked_spans_applied": 27
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.9702970297029703,
+            "span_recall": 0.725925925925926,
+            "span_f1": 0.8305084745762712,
+            "masked_spans_applied": 27
+          },
+          "changed": []
+        },
+        "gemma4:26b|P5": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.4,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 0.8333333333333334,
+            "span_precision": 1.0,
+            "span_recall": 0.7685185185185185,
+            "span_f1": 0.869109947643979,
+            "masked_spans_applied": 108
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.4,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 0.8333333333333334,
+            "span_precision": 1.0,
+            "span_recall": 0.7685185185185185,
+            "span_f1": 0.869109947643979,
+            "masked_spans_applied": 108
+          },
+          "changed": []
+        }
+      }
+    },
+    "artifacts/tm_stt/llm_only/full_26b_llm_only_thinkoff.json": {
+      "mode": "llm_only",
+      "runs": {
+        "gemma4:26b|P1": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.875,
+            "span_recall": 0.6680497925311203,
+            "span_f1": 0.7576470588235293,
+            "masked_spans_applied": 80
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.875,
+            "span_recall": 0.6680497925311203,
+            "span_f1": 0.7576470588235293,
+            "masked_spans_applied": 80
+          },
+          "changed": []
+        },
+        "gemma4:26b|P2": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.8695652173913043,
+            "span_recall": 0.6172839506172839,
+            "span_f1": 0.7220216606498194,
+            "masked_spans_applied": 63
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.8695652173913043,
+            "span_recall": 0.6172839506172839,
+            "span_f1": 0.7220216606498194,
+            "masked_spans_applied": 63
+          },
+          "changed": []
+        },
+        "gemma4:26b|P3": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.9878048780487805,
+            "span_recall": 0.75,
+            "span_f1": 0.8526315789473684,
+            "masked_spans_applied": 162
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.9878048780487805,
+            "span_recall": 0.75,
+            "span_f1": 0.8526315789473684,
+            "masked_spans_applied": 162
+          },
+          "changed": []
+        },
+        "gemma4:26b|P4": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.875,
+            "span_recall": 0.7,
+            "span_f1": 0.7777777777777777,
+            "masked_spans_applied": 27
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.0,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 1.0,
+            "span_precision": 0.875,
+            "span_recall": 0.7,
+            "span_f1": 0.7777777777777777,
+            "masked_spans_applied": 27
+          },
+          "changed": []
+        },
+        "gemma4:26b|P5": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.32592592592592595,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 0.8641975308641975,
+            "span_precision": 0.975,
+            "span_recall": 0.6018518518518519,
+            "span_f1": 0.7442748091603054,
+            "masked_spans_applied": 113
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.0,
+            "korean_numeral_residual_rate": 0.0,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.32592592592592595,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 0.8641975308641975,
+            "span_precision": 0.975,
+            "span_recall": 0.6018518518518519,
+            "span_f1": 0.7442748091603054,
+            "masked_spans_applied": 113
+          },
+          "changed": []
+        }
+      }
+    },
+    "artifacts/tm_stt/llm_only/full_llama8b_llm_only_np2048.json": {
+      "mode": "llm_only",
+      "runs": {
+        "llama3.1:8b|P1": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.7625,
+            "korean_numeral_residual_rate": 0.575,
+            "business_masked_rate": 0.049689440993788817,
+            "required_unmasked_rate": 0.7625,
+            "essential_retention_rate": 0.8048780487804879,
+            "cell_accuracy": 0.7136929460580913,
+            "span_precision": 0.3380281690140845,
+            "span_recall": 0.1991701244813278,
+            "span_f1": 0.2506527415143603,
+            "masked_spans_applied": 86
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.7625,
+            "korean_numeral_residual_rate": 0.575,
+            "business_masked_rate": 0.049689440993788817,
+            "required_unmasked_rate": 0.7625,
+            "essential_retention_rate": 0.8048780487804879,
+            "cell_accuracy": 0.7136929460580913,
+            "span_precision": 0.3380281690140845,
+            "span_recall": 0.1991701244813278,
+            "span_f1": 0.2506527415143603,
+            "masked_spans_applied": 86
+          },
+          "changed": []
+        },
+        "llama3.1:8b|P2": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.5185185185185185,
+            "korean_numeral_residual_rate": 0.05555555555555555,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.5185185185185185,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 0.9135802469135802,
+            "span_precision": 1.0,
+            "span_recall": 0.08024691358024691,
+            "span_f1": 0.14857142857142858,
+            "masked_spans_applied": 26
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.5185185185185185,
+            "korean_numeral_residual_rate": 0.05555555555555555,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.5185185185185185,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 0.9135802469135802,
+            "span_precision": 1.0,
+            "span_recall": 0.08024691358024691,
+            "span_f1": 0.14857142857142858,
+            "masked_spans_applied": 26
+          },
+          "changed": []
+        },
+        "llama3.1:8b|P3": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.09876543209876543,
+            "korean_numeral_residual_rate": 0.11627906976744186,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.4021164021164021,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 0.7654320987654321,
+            "span_precision": 0.7288135593220338,
+            "span_recall": 0.39814814814814814,
+            "span_f1": 0.5149700598802395,
+            "masked_spans_applied": 103
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.09876543209876543,
+            "korean_numeral_residual_rate": 0.11627906976744186,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.4021164021164021,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 0.7654320987654321,
+            "span_precision": 0.7288135593220338,
+            "span_recall": 0.39814814814814814,
+            "span_f1": 0.5149700598802395,
+            "masked_spans_applied": 103
+          },
+          "changed": []
+        },
+        "llama3.1:8b|P4": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.4074074074074074,
+            "korean_numeral_residual_rate": 0.4782608695652174,
+            "business_masked_rate": 0.023148148148148147,
+            "required_unmasked_rate": 0.4074074074074074,
+            "essential_retention_rate": 0.9841269841269841,
+            "cell_accuracy": 0.9407407407407408,
+            "span_precision": 0.5333333333333333,
+            "span_recall": 0.17777777777777778,
+            "span_f1": 0.26666666666666666,
+            "masked_spans_applied": 27
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.4074074074074074,
+            "korean_numeral_residual_rate": 0.4782608695652174,
+            "business_masked_rate": 0.027777777777777776,
+            "required_unmasked_rate": 0.4074074074074074,
+            "essential_retention_rate": 0.9788359788359788,
+            "cell_accuracy": 0.937037037037037,
+            "span_precision": 0.5333333333333333,
+            "span_recall": 0.17777777777777778,
+            "span_f1": 0.26666666666666666,
+            "masked_spans_applied": 27
+          },
+          "changed": [
+            "business_masked_rate",
+            "cell_accuracy",
+            "essential_retention_rate"
+          ]
+        },
+        "llama3.1:8b|P5": {
+          "evaluated_documents": 27,
+          "stored": {
+            "direct_identifier_residual_rate": 0.6790123456790124,
+            "korean_numeral_residual_rate": 0.46511627906976744,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.8074074074074075,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 0.6635802469135802,
+            "span_precision": 0.8617886178861789,
+            "span_recall": 0.3271604938271605,
+            "span_f1": 0.4742729306487695,
+            "masked_spans_applied": 26
+          },
+          "rescored": {
+            "direct_identifier_residual_rate": 0.6790123456790124,
+            "korean_numeral_residual_rate": 0.46511627906976744,
+            "business_masked_rate": 0.0,
+            "required_unmasked_rate": 0.8074074074074075,
+            "essential_retention_rate": 1.0,
+            "cell_accuracy": 0.6635802469135802,
+            "span_precision": 0.8617886178861789,
+            "span_recall": 0.3271604938271605,
+            "span_f1": 0.4742729306487695,
+            "masked_spans_applied": 26
+          },
+          "changed": []
+        }
+      }
+    }
+  }
+}
