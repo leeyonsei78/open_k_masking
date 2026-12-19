@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import platform
 import sys
 import time
@@ -38,10 +39,14 @@ sys.path.insert(0, str(ROOT / "src"))
 from pseudonym_lab.pseudonymizer import PseudonymVault, apply_policy  # noqa: E402
 from pseudonym_lab.schema import Document  # noqa: E402
 from pseudonym_lab.tm_detectors import (  # noqa: E402
+    ALL_LABELS,
+    CASCADE_SYSTEM,
     OllamaUnavailable,
     TmBaselineDetector,
     TmCascadeDetector,
     TmNumeralDetector,
+    build_cascade_prompt,
+    build_llm_only_prompt,
     gold_spans,
 )
 from pseudonym_lab.tm_evaluation import (  # noqa: E402
@@ -80,16 +85,87 @@ def _detect_all(detector, calls: tuple[TmCall, ...]) -> dict[str, tuple]:
     return {call.call_id: detector.detect(_document(call)) for call in calls}
 
 
-def _ollama_tags(base_url: str, timeout: float = 5.0) -> tuple[bool, list[str], str]:
+def _ollama_tags(
+    base_url: str,
+    timeout: float = 5.0,
+) -> tuple[bool, list[str], dict[str, str], str]:
     from urllib.request import urlopen
 
     try:
         with urlopen(f"{base_url.rstrip('/')}/api/tags", timeout=timeout) as response:
             payload = json.loads(response.read().decode("utf-8"))
-        models = [item.get("name", "") for item in payload.get("models", [])]
-        return True, sorted(name for name in models if name), ""
+        models = [item for item in payload.get("models", []) if item.get("name")]
+        names = sorted(item["name"] for item in models)
+        digests = {
+            item["name"]: item["digest"]
+            for item in models
+            if item.get("digest")
+        }
+        return True, names, digests, ""
     except Exception as error:  # noqa: BLE001 - availability probe
-        return False, [], f"{type(error).__name__}: {error}"
+        return False, [], {}, f"{type(error).__name__}: {error}"
+
+
+def _approx_token_count(text: str) -> int:
+    """Estimate Ollama tokens without calling a model-specific tokenizer."""
+
+    return max(1, math.ceil(len(text.encode("utf-8")) / 3))
+
+
+def _prompt_inventory(
+    calls: tuple[TmCall, ...],
+    *,
+    mode: str,
+    num_ctx: int | None,
+) -> dict:
+    """Record the longest actual prompt and a documented rough token estimate."""
+
+    rule_detector = TmNumeralDetector() if mode == "cascade" else None
+    candidates = []
+    for call in calls:
+        purpose = PURPOSES[call.purpose]
+        allowed = set(purpose.policy.mask_labels) | set(purpose.policy.essential_labels)
+        allowed |= set(ALL_LABELS)
+        if rule_detector is not None:
+            stage1 = rule_detector.detect(_document(call))
+            user_prompt = build_cascade_prompt(
+                call.text,
+                purpose,
+                stage1,
+                sorted(allowed),
+            )
+        else:
+            user_prompt = build_llm_only_prompt(call.text, purpose, sorted(allowed))
+        full_prompt = f"{CASCADE_SYSTEM}\n{user_prompt}"
+        candidates.append(
+            {
+                "call_id": call.call_id,
+                "purpose": call.purpose,
+                "text_characters": len(call.text),
+                "prompt_characters": len(full_prompt),
+                "approx_prompt_tokens": _approx_token_count(full_prompt),
+            }
+        )
+    longest = max(
+        candidates,
+        key=lambda item: (item["prompt_characters"], item["text_characters"]),
+        default={
+            "call_id": None,
+            "purpose": None,
+            "text_characters": 0,
+            "prompt_characters": 0,
+            "approx_prompt_tokens": 0,
+        },
+    )
+    return {
+        "mode": mode,
+        "num_ctx": num_ctx,
+        "longest_call": longest,
+        "token_estimator": "ceil(UTF-8 prompt bytes / 3), model tokenizer not queried",
+        "exceeds_num_ctx": (
+            bool(num_ctx is not None and longest["approx_prompt_tokens"] > num_ctx)
+        ),
+    }
 
 
 def run_deterministic(calls: tuple[TmCall, ...], *, methods=DETERMINISTIC_METHODS) -> dict:
@@ -132,13 +208,22 @@ def run_ollama(
     timeout: float,
     limit: int,
     min_digit_run: int = 3,
+    mode: str = "cascade",
+    num_ctx: int | None = None,
+    think: str = "default",
+    num_predict: int | None = None,
 ) -> dict:
-    available, installed, error = _ollama_tags(base_url)
+    available, installed, model_digests, error = _ollama_tags(base_url)
     if not available:
         return {
             "status": "unavailable",
             "base_url": base_url,
             "error": error,
+            "mode": mode,
+            "num_ctx": num_ctx,
+            "think": think,
+            "num_predict": num_predict,
+            "model_digests": model_digests,
             "note": (
                 "Ollama 서버가 없어 LLM 단계는 실행하지 않았습니다. 집 PC에서 "
                 "`ollama serve` 후 같은 명령에 --use-ollama 를 붙이면 됩니다."
@@ -148,8 +233,13 @@ def run_ollama(
         "status": "ok",
         "base_url": base_url,
         "installed_models": installed,
+        "model_digests": model_digests,
         "requested_models": list(models),
         "limit_per_purpose": limit,
+        "mode": mode,
+        "num_ctx": num_ctx,
+        "think": think,
+        "num_predict": num_predict,
         "runs": {},
     }
     for model in models:
@@ -163,16 +253,43 @@ def run_ollama(
                 base_url=base_url,
                 timeout=timeout,
                 min_digit_run=min_digit_run,
+                mode=mode,
+                num_ctx=num_ctx,
+                think=think,
+                num_predict=num_predict,
             )
             spans_by_call: dict[str, tuple] = {}
+            raw_outputs: dict[str, dict] = {}
+            call_results: dict[str, dict] = {}
             failed_doc_ids: list[str] = []
             fallbacks = 0
+            truncated_count = 0
             started = time.perf_counter()
             for call in subset:
                 last_error: Exception | None = None
+                call_started = time.perf_counter()
                 for _attempt in range(2):
                     try:
                         spans_by_call[call.call_id] = detector.detect(_document(call))
+                        elapsed_seconds = round(time.perf_counter() - call_started, 3)
+                        response_metadata = detector.last_response_metadata
+                        call_result = {
+                            "purpose": call.purpose,
+                            "raw_output": detector.last_raw_output,
+                            "think": think,
+                            "num_predict": num_predict,
+                            "done_reason": response_metadata["done_reason"],
+                            "eval_count": response_metadata["eval_count"],
+                            "prompt_eval_count": response_metadata["prompt_eval_count"],
+                            "thinking_length": response_metadata["thinking_length"],
+                            "elapsed_seconds": elapsed_seconds,
+                            "truncated": response_metadata["done_reason"] == "length",
+                            "status": "ok",
+                            "attempts": _attempt + 1,
+                        }
+                        raw_outputs[call.call_id] = call_result
+                        call_results[call.call_id] = dict(call_result)
+                        truncated_count += int(call_result["truncated"])
                         fallbacks += int(detector.last_stage1_fallback)
                         last_error = None
                         break
@@ -185,10 +302,35 @@ def run_ollama(
                         "status": "unavailable",
                         "base_url": base_url,
                         "error": str(last_error),
+                        "mode": mode,
+                        "num_ctx": num_ctx,
+                        "think": think,
+                        "num_predict": num_predict,
+                        "model_digests": model_digests,
                         "partial_runs": output["runs"],
                     }
                 if last_error is not None:
                     failed_doc_ids.append(call.call_id)
+                    response_metadata = detector.last_response_metadata
+                    truncated = response_metadata["done_reason"] == "length"
+                    call_result = {
+                        "purpose": call.purpose,
+                        "raw_output": detector.last_raw_output,
+                        "think": think,
+                        "num_predict": num_predict,
+                        "done_reason": response_metadata["done_reason"],
+                        "eval_count": response_metadata["eval_count"],
+                        "prompt_eval_count": response_metadata["prompt_eval_count"],
+                        "thinking_length": response_metadata["thinking_length"],
+                        "elapsed_seconds": round(time.perf_counter() - call_started, 3),
+                        "truncated": truncated,
+                        "status": "error",
+                        "attempts": 2,
+                        "error": f"{type(last_error).__name__}: {last_error}",
+                    }
+                    raw_outputs[call.call_id] = call_result
+                    call_results[call.call_id] = dict(call_result)
+                    truncated_count += int(truncated)
                     print(
                         f"[{model}/{call.call_id}] ERROR {last_error} after 2 attempts",
                         file=sys.stderr,
@@ -201,18 +343,39 @@ def run_ollama(
             metrics["linkage_p3_top1"] = None
             metrics["status"] = "partial_error" if failed_doc_ids else "ok"
             metrics["evaluated_documents"] = len(evaluated_subset)
+            metrics["requested_calls"] = len(subset)
             metrics["failed_documents"] = len(failed_doc_ids)
             metrics["failure_rate"] = (
                 len(failed_doc_ids) / len(subset) if subset else 0.0
             )
             metrics["failed_doc_ids"] = sorted(failed_doc_ids)
             metrics["stage1_fallbacks"] = fallbacks
+            metrics["empty_outputs"] = detector.empty_outputs
+            metrics["mode"] = mode
+            metrics["num_ctx"] = num_ctx
+            metrics["think"] = think
+            metrics["num_predict"] = num_predict
+            metrics["model_digest"] = model_digests.get(model)
+            metrics["raw_outputs"] = raw_outputs
+            metrics["call_results"] = call_results
+            metrics["truncated_count"] = truncated_count
             metrics["elapsed_seconds"] = round(elapsed, 3)
             metrics["mean_seconds_per_call"] = round(elapsed / len(subset), 3)
             output["runs"][f"{model}|{code}"] = metrics
             if failed_doc_ids:
                 output["status"] = "partial_error"
     return output
+
+
+def _weighted_ollama_rate(runs: list[dict], rate_key: str, count_key: str) -> float | None:
+    denominator = sum(int(run.get(count_key, 0) or 0) for run in runs)
+    if not denominator:
+        return None
+    numerator = sum(
+        float(run.get(rate_key, 0.0) or 0.0) * int(run.get(count_key, 0) or 0)
+        for run in runs
+    )
+    return numerator / denominator
 
 
 def run_public_transcripts(path: Path, purpose_code: str, limit: int = 20) -> dict:
@@ -264,6 +427,9 @@ def render_report(result: dict) -> str:
         "# 보험 TM STT 선택적 마스킹 실험 요약",
         "",
         "> 100% 합성 데이터입니다. 실제 고객 녹취·기관 평가 원자료는 사용하지 않았습니다.",
+        "",
+        f"> Ollama 설정: `think` = `{result['manifest'].get('ollama_think', 'default')}` · "
+        f"`num_predict` = `{result['manifest'].get('ollama_num_predict')}`",
         "",
         "## 0. 합성 코퍼스의 설계 근거 (ecological validity)",
         "",
@@ -423,13 +589,15 @@ def render_report(result: dict) -> str:
             )
 
     ollama = result.get("ollama")
-    lines.extend(["", "## 6. 로컬 LLM 2단계 캐스케이드", ""])
+    lines.extend(["", "## 6. 로컬 LLM 실행", ""])
     if not ollama:
         lines.append("- 실행하지 않았습니다(`--use-ollama` 미지정).")
     elif ollama.get("status") == "unavailable":
         lines.extend(
             [
                 f"- 상태: **실행 불가** (`{ollama.get('error')}`)",
+                f"- 실행 설정: `think` = `{ollama.get('think', 'default')}` · "
+                f"`num_predict` = `{ollama.get('num_predict')}`",
                 "- 이 환경에서는 LLM 수치를 생성하지 않았습니다.",
                 "- 집 PC 조치: `ollama serve` 실행 후",
                 "",
@@ -440,24 +608,66 @@ def render_report(result: dict) -> str:
             ]
         )
     else:
+        ollama_runs = list(ollama.get("runs", {}).values())
+        aggregate_calls = sum(
+            int(metrics.get("requested_calls", metrics.get("calls", 0)) or 0)
+            for metrics in ollama_runs
+        )
+        aggregate_elapsed = sum(
+            float(metrics.get("elapsed_seconds", 0.0) or 0.0)
+            for metrics in ollama_runs
+        )
+        aggregate_failed = sum(
+            int(metrics.get("failed_documents", 0) or 0) for metrics in ollama_runs
+        )
+        aggregate_truncated = sum(
+            int(metrics.get("truncated_count", 0) or 0) for metrics in ollama_runs
+        )
+        aggregate_numeric_residual = _weighted_ollama_rate(
+            ollama_runs,
+            "korean_numeral_residual_rate",
+            "korean_numeral_identifier_occurrences",
+        )
+        aggregate_direct_residual = _weighted_ollama_rate(
+            ollama_runs,
+            "direct_identifier_residual_rate",
+            "direct_identifier_occurrences",
+        )
         lines.extend(
             [
                 f"- 설치된 모델: {', '.join(ollama.get('installed_models', [])) or '(없음)'}",
+                f"- 모드: `{ollama.get('mode', 'cascade')}` · `num_ctx`: "
+                f"`{ollama.get('num_ctx')}`",
+                f"- 실행 설정: `think` = `{ollama.get('think', 'default')}` · "
+                f"`num_predict` = `{ollama.get('num_predict')}`",
+                f"- 모델 digest: `{ollama.get('model_digests', {})}`",
                 "",
-                "| 모델 | 목적 | 직접식별자 잔존 | 업무숫자 삭제 | 필수정보 보존 | Span F1 | 위치 F1 | 평균 초/통화 | 실패 | 규칙 폴백 |",
-                "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+                "| 모델 | think | num_predict | 총 소요 시간(초) | 호출 수 | 실패 수 | truncated 수 | 숫자 식별자 잔존율 | 직접식별자 잔존율 |",
+                "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+                f"| {', '.join(ollama.get('requested_models', [])) or '(없음)'} | "
+                f"{ollama.get('think', 'default')} | {ollama.get('num_predict')} | "
+                f"{aggregate_elapsed:.3f} | {aggregate_calls} | {aggregate_failed} | "
+                f"{aggregate_truncated} | {_pct(aggregate_numeric_residual)} | "
+                f"{_pct(aggregate_direct_residual)} |",
+                "",
+                "| 모델 | 모드 | 목적 | think | num_predict | 직접식별자 잔존 | 업무숫자 삭제 | 필수정보 보존 | Span F1 | 위치 F1 | 평균 초/통화 | 실패 | truncated | 빈 출력 | 규칙 폴백 |",
+                "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
             ]
         )
         for key, metrics in ollama.get("runs", {}).items():
             model, code = key.split("|")
             lines.append(
-                f"| {model} | {code} | "
+                f"| {model} | {metrics.get('mode', ollama.get('mode', 'cascade'))} | {code} | "
+                f"{metrics.get('think', ollama.get('think', 'default'))} | "
+                f"{metrics.get('num_predict', ollama.get('num_predict'))} | "
                 f"{_pct(metrics['direct_identifier_residual_rate'])} | "
                 f"{_pct(metrics['business_masked_rate'])} | "
                 f"{_pct(metrics['essential_retention_rate'])} | "
                 f"{metrics['span_f1']:.3f} | {metrics['locate_f1']:.3f} | "
                 f"{metrics['mean_seconds_per_call']:.2f} | "
-                f"{metrics['failed_documents']} | {metrics['stage1_fallbacks']} |"
+                f"{metrics['failed_documents']} | {metrics.get('truncated_count', 0)} | "
+                f"{metrics.get('empty_outputs', 0)} | "
+                f"{metrics['stage1_fallbacks']} |"
             )
 
     public = result.get("public_transcripts")
@@ -505,6 +715,18 @@ def main() -> None:
     parser.add_argument("--ollama-url", default="http://127.0.0.1:11434")
     parser.add_argument("--ollama-timeout", type=float, default=180.0)
     parser.add_argument("--ollama-limit", type=int, default=8, help="목적당 통화 수")
+    parser.add_argument(
+        "--ollama-mode",
+        choices=("cascade", "llm_only"),
+        default="cascade",
+    )
+    parser.add_argument("--ollama-num-ctx", type=int, default=None)
+    parser.add_argument(
+        "--ollama-think",
+        choices=("default", "on", "off"),
+        default="default",
+    )
+    parser.add_argument("--ollama-num-predict", type=int, default=None)
     parser.add_argument("--transcripts", type=Path, default=None, help="공개 전사본(JSON/JSONL/TXT)")
     parser.add_argument("--transcript-purpose", default="P1")
     parser.add_argument("--output", type=Path, default=Path("artifacts/tm_stt/tm_stt_baseline_results.json"))
@@ -569,8 +791,14 @@ def main() -> None:
     }
 
     ollama_result = None
+    prompt_inventory = None
     if args.use_ollama:
         models = tuple(item.strip() for item in args.ollama_models.split(",") if item.strip())
+        prompt_inventory = _prompt_inventory(
+            calls,
+            mode=args.ollama_mode,
+            num_ctx=args.ollama_num_ctx,
+        )
         ollama_result = run_ollama(
             calls,
             models,
@@ -578,6 +806,10 @@ def main() -> None:
             timeout=args.ollama_timeout,
             limit=args.ollama_limit,
             min_digit_run=args.min_digit_run,
+            mode=args.ollama_mode,
+            num_ctx=args.ollama_num_ctx,
+            think=args.ollama_think,
+            num_predict=args.ollama_num_predict,
         )
 
     public_result = None
@@ -593,6 +825,10 @@ def main() -> None:
             "platform": platform.platform(),
             "seed": args.seed,
             "min_digit_run": args.min_digit_run,
+            "ollama_mode": args.ollama_mode,
+            "ollama_num_ctx": args.ollama_num_ctx,
+            "ollama_think": args.ollama_think,
+            "ollama_num_predict": args.ollama_num_predict,
             "methods": list(deterministic),
             "policies": list(POLICIES),
             "note": (
@@ -603,6 +839,7 @@ def main() -> None:
         "headline": headline,
         "deterministic": deterministic,
         "ollama": ollama_result,
+        "prompt_inventory": prompt_inventory,
         "public_transcripts": public_result,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
