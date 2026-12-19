@@ -1,0 +1,12 @@
+﻿{
+    "status":  "aborted_timeout",
+    "condition":  "gemma4:12b_llm_only",
+    "command":  "run_tm_stt_experiment.py --customers 45 --transcripts artifacts/tm_stt/public_transcript_sample.json --transcript-purpose P5 --use-ollama --ollama-timeout 900 --ollama-num-ctx 8192 --ollama-limit 1 --ollama-models gemma4:12b --ollama-mode llm_only",
+    "started_kst":  "2026-12-18T08:00:16+09:00",
+    "ended_kst":  "2026-12-18T08:30:16+09:00",
+    "tool_timeout_seconds":  1800,
+    "completed_artifact":  false,
+    "failed_call":  "TMCALL0000-1",
+    "error":  "No JSON object or array found in model output after 2 attempts",
+    "note":  "The smoke process was terminated by the 1800-second execution limit before the runner wrote a completed JSON artifact. No full condition was started."
+}
