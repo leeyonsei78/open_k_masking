@@ -13,6 +13,7 @@
 - 원본 빈 양식(`../tm_stt_blind_checklist_rater_A.xlsx`)은 바꾸지 않았다.
 - 응답 분포: Q1 없음 22 / 심각 7 / 경미 1, Q4 부적정 12 / 보완필요 11 / 적정 7.
 - 저자가 평가자를 겸한다는 점은 논문의 한계로 적는다.
+- 2026-12-19: rater A removed one note phrase in 3 items (notes only, scores unchanged)
 
 ## 평가자 B
 
