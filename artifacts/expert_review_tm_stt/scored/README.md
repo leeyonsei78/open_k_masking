@@ -4,6 +4,8 @@
 |---|---|
 | `tm_stt_blind_checklist_rater_A_scored.xlsx` | 평가자 A 채점 결과 (30문항 전부 기입) |
 | `tm_stt_blind_checklist_rater_B_scored.xlsx` | 평가자 B 채점 결과 (30문항 전부 기입) |
+| `tm_stt_blind_answer_key_regenerated.json` | 정답 키 (두 평가자 커밋 뒤 재생성) |
+| `agreement.json`, `agreement.md` | 평가자 간 일치도와 참고값 대조 결과 |
 | `SHA256SUMS` | 위 파일들의 SHA-256 |
 
 ## 평가자 A
@@ -24,4 +26,11 @@
 - 응답 분포: Q1 없음 22 / 심각 7 / 경미 1, Q4 적정 14 / 보완필요 9 / 부적정 7.
 - 이 파일은 일치도 계산과 정답 키 대조 전에 커밋했다.
 
-정답 키 대조와 평가자 간 일치도(κ/ICC) 계산은 두 평가자 파일이 모두 커밋된 뒤에 한다.
+## 정답 키와 일치도
+
+- 정답 키는 git에 없었으므로, A·B 파일을 모두 커밋(b3bf783)한 뒤
+  `scripts/export_tm_blind_review.py`를 같은 설정(seed 20261218, customers 25,
+  per_purpose 6, download_dir 없음)으로 임시 폴더에 다시 돌려 만들었다.
+  재생성된 A·B 빈 양식은 커밋된 빈 양식과 모든 셀이 같고, 키의 item_id 30개도 같다.
+- `scripts/score_tm_stt_reviews.py`로 `agreement.json`, `agreement.md`를 만들었다.
+  κ·ICC는 30문항 파일럿 추정치다.

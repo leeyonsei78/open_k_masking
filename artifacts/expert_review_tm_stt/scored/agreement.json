@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "items_in_key": 30,
+    "items_rated_by_both": 30,
+    "rater_a_items": 30,
+    "rater_b_items": 30,
+    "missing_in_a": [],
+    "missing_in_b": []
+  },
+  "per_rater": {
+    "rater_A": {
+      "completed": {
+        "Q1": 30,
+        "Q2": 30,
+        "Q3": 30,
+        "Q4": 30
+      },
+      "Q1_distribution": {
+        "경미": 1,
+        "심각": 7,
+        "없음": 22
+      },
+      "Q4_distribution": {
+        "보완필요": 11,
+        "부적정": 12,
+        "적정": 7
+      },
+      "Q2_mean": 2.8,
+      "Q3_mean": 4.2,
+      "notes_filled": 30
+    },
+    "rater_B": {
+      "completed": {
+        "Q1": 30,
+        "Q2": 30,
+        "Q3": 30,
+        "Q4": 30
+      },
+      "Q1_distribution": {
+        "경미": 1,
+        "심각": 7,
+        "없음": 22
+      },
+      "Q4_distribution": {
+        "보완필요": 9,
+        "부적정": 7,
+        "적정": 14
+      },
+      "Q2_mean": 2.066666666666667,
+      "Q3_mean": 4.2,
+      "notes_filled": 30
+    }
+  },
+  "agreement": {
+    "Q1": {
+      "n": 30,
+      "exact_agreement": 1.0,
+      "cohen_kappa": 1.0,
+      "weighted_kappa": 1.0
+    },
+    "Q4": {
+      "n": 30,
+      "exact_agreement": 0.5333333333333333,
+      "cohen_kappa": 0.3214862681744749,
+      "weighted_kappa": 0.4976076555023923
+    },
+    "Q2": {
+      "n": 30,
+      "mean_absolute_difference": 1.2666666666666666,
+      "pearson_r": 0.6445490773777327,
+      "icc_2_1": 0.5191709844559584
+    },
+    "Q3": {
+      "n": 30,
+      "mean_absolute_difference": 0.5333333333333333,
+      "pearson_r": 0.7392151565572886,
+      "icc_2_1": 0.7401791867677465
+    }
+  },
+  "vs_reference": {
+    "rater_A": {
+      "items": 30,
+      "Q1_match_rate": 0.8666666666666667,
+      "Q4_match_rate": 0.4666666666666667,
+      "Q2_mean_absolute_deviation": 1.0,
+      "Q3_mean_absolute_deviation": 0.4666666666666667
+    },
+    "rater_B": {
+      "items": 30,
+      "Q1_match_rate": 0.8666666666666667,
+      "Q4_match_rate": 0.9333333333333333,
+      "Q2_mean_absolute_deviation": 0.6666666666666666,
+      "Q3_mean_absolute_deviation": 0.26666666666666666
+    }
+  },
+  "by_purpose": {
+    "P1": {
+      "items": 6,
+      "conditions": {
+        "rule_baseline": 2,
+        "oracle": 2,
+        "rule_numeral_plus_ner": 1,
+        "oracle_numeric_redaction": 1
+      },
+      "Q4_exact_agreement": 0.3333333333333333,
+      "Q4_reference_match_rate": 0.3333333333333333
+    },
+    "P2": {
+      "items": 6,
+      "conditions": {
+        "oracle_numeric_redaction": 1,
+        "rule_baseline": 2,
+        "rule_numeral_plus_ner": 2,
+        "oracle": 1
+      },
+      "Q4_exact_agreement": 0.5,
+      "Q4_reference_match_rate": 0.5
+    },
+    "P3": {
+      "items": 6,
+      "conditions": {
+        "rule_numeral_plus_ner": 2,
+        "oracle_numeric_redaction": 2,
+        "rule_baseline": 1,
+        "oracle": 1
+      },
+      "Q4_exact_agreement": 0.3333333333333333,
+      "Q4_reference_match_rate": 0.16666666666666666
+    },
+    "P4": {
+      "items": 6,
+      "conditions": {
+        "oracle": 2,
+        "rule_numeral_plus_ner": 1,
+        "oracle_numeric_redaction": 2,
+        "rule_baseline": 1
+      },
+      "Q4_exact_agreement": 0.6666666666666666,
+      "Q4_reference_match_rate": 0.5
+    },
+    "P5": {
+      "items": 6,
+      "conditions": {
+        "oracle_numeric_redaction": 1,
+        "oracle": 2,
+        "rule_baseline": 2,
+        "rule_numeral_plus_ner": 1
+      },
+      "Q4_exact_agreement": 0.8333333333333334,
+      "Q4_reference_match_rate": 0.8333333333333334
+    }
+  }
+}

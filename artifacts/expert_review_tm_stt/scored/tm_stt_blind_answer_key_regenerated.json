@@ -1,0 +1,1024 @@
+{
+  "meta": {
+    "items": 30,
+    "per_purpose": 6,
+    "seed": 20261218,
+    "synthetic_only": true,
+    "conditions": {
+      "rule_baseline": "digit-only regex + 목적 정책 (숫자 식별자 누락)",
+      "rule_numeral_plus_ner": "한글숫자 정규화 regex + NER(텍스트 개체 완벽 가정) + 목적 정책",
+      "oracle_numeric_redaction": "목적 정책 + 숫자 일괄 삭제(과잉 삭제형, gold span 기반)",
+      "oracle": "gold span + 목적 정책 (상한)"
+    },
+    "condition_counts": {
+      "oracle": 8,
+      "rule_numeral_plus_ner": 7,
+      "rule_baseline": 8,
+      "oracle_numeric_redaction": 7
+    },
+    "disclosure": "정답 키는 두 평가자가 모두 제출할 때까지 열지 않는다. reference_answers는 합성 gold 주석에서 계산한 참고값이며 사람의 판단을 대체하지 않는다."
+  },
+  "items": [
+    {
+      "item_id": "TM-001",
+      "condition": "oracle",
+      "condition_label": "gold span + 목적 정책 (상한)",
+      "purpose": "P4",
+      "purpose_title": "질병–보험금 지급 연구",
+      "source_call_id": "TMCALL0002-2",
+      "customer_id": "TMC0002",
+      "gold_entity_count": 10,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [
+          "DISEASE"
+        ],
+        "quasi_visible_count": 1,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 2,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "적정"
+      }
+    },
+    {
+      "item_id": "TM-002",
+      "condition": "rule_numeral_plus_ner",
+      "condition_label": "한글숫자 정규화 regex + NER(텍스트 개체 완벽 가정) + 목적 정책",
+      "purpose": "P4",
+      "purpose_title": "질병–보험금 지급 연구",
+      "source_call_id": "TMCALL0003-1",
+      "customer_id": "TMC0003",
+      "gold_entity_count": 10,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [
+          "DISEASE"
+        ],
+        "quasi_visible_count": 1,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 2,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "적정"
+      }
+    },
+    {
+      "item_id": "TM-003",
+      "condition": "rule_baseline",
+      "condition_label": "digit-only regex + 목적 정책 (숫자 식별자 누락)",
+      "purpose": "P1",
+      "purpose_title": "보험 상담 노하우 (청약 성사·실패 화법)",
+      "source_call_id": "TMCALL0000-1",
+      "customer_id": "TMC0000",
+      "gold_entity_count": 11,
+      "stats": {
+        "leaked_labels": [
+          [
+            "ACCOUNT_NUMBER",
+            1
+          ],
+          [
+            "BIRTH_DATE",
+            1
+          ],
+          [
+            "PERSON",
+            1
+          ]
+        ],
+        "leak_count": 3,
+        "quasi_visible": [],
+        "quasi_visible_count": 0,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "심각",
+        "Q2_linkage_risk_1to5": 5,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "부적정"
+      }
+    },
+    {
+      "item_id": "TM-004",
+      "condition": "oracle_numeric_redaction",
+      "condition_label": "목적 정책 + 숫자 일괄 삭제(과잉 삭제형, gold span 기반)",
+      "purpose": "P5",
+      "purpose_title": "TM 스크립트 AutoQA 학습데이터",
+      "source_call_id": "TMCALL0017-3",
+      "customer_id": "TMC0017",
+      "gold_entity_count": 12,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [],
+        "quasi_visible_count": 0,
+        "overmasked_labels": [
+          [
+            "DURATION",
+            2
+          ],
+          [
+            "PREMIUM",
+            2
+          ],
+          [
+            "TERM_YEARS",
+            1
+          ]
+        ],
+        "overmasked_count": 5,
+        "essential_retention": 0.4
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 1,
+        "Q3_purpose_utility_1to5": 2,
+        "Q4_final_verdict": "보완필요"
+      }
+    },
+    {
+      "item_id": "TM-005",
+      "condition": "oracle",
+      "condition_label": "gold span + 목적 정책 (상한)",
+      "purpose": "P5",
+      "purpose_title": "TM 스크립트 AutoQA 학습데이터",
+      "source_call_id": "TMCALL0013-2",
+      "customer_id": "TMC0013",
+      "gold_entity_count": 12,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [],
+        "quasi_visible_count": 0,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 1,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "적정"
+      }
+    },
+    {
+      "item_id": "TM-006",
+      "condition": "rule_numeral_plus_ner",
+      "condition_label": "한글숫자 정규화 regex + NER(텍스트 개체 완벽 가정) + 목적 정책",
+      "purpose": "P3",
+      "purpose_title": "신용평가·역선택 UW 학습",
+      "source_call_id": "TMCALL0010-3",
+      "customer_id": "TMC0010",
+      "gold_entity_count": 12,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [],
+        "quasi_visible_count": 0,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 1,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "적정"
+      }
+    },
+    {
+      "item_id": "TM-007",
+      "condition": "rule_baseline",
+      "condition_label": "digit-only regex + 목적 정책 (숫자 식별자 누락)",
+      "purpose": "P1",
+      "purpose_title": "보험 상담 노하우 (청약 성사·실패 화법)",
+      "source_call_id": "TMCALL0015-1",
+      "customer_id": "TMC0015",
+      "gold_entity_count": 7,
+      "stats": {
+        "leaked_labels": [
+          [
+            "BIRTH_DATE",
+            1
+          ],
+          [
+            "PERSON",
+            1
+          ]
+        ],
+        "leak_count": 2,
+        "quasi_visible": [],
+        "quasi_visible_count": 0,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "경미",
+        "Q2_linkage_risk_1to5": 5,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "부적정"
+      }
+    },
+    {
+      "item_id": "TM-008",
+      "condition": "oracle_numeric_redaction",
+      "condition_label": "목적 정책 + 숫자 일괄 삭제(과잉 삭제형, gold span 기반)",
+      "purpose": "P3",
+      "purpose_title": "신용평가·역선택 UW 학습",
+      "source_call_id": "TMCALL0001-2",
+      "customer_id": "TMC0001",
+      "gold_entity_count": 12,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [],
+        "quasi_visible_count": 0,
+        "overmasked_labels": [
+          [
+            "COUNT",
+            1
+          ],
+          [
+            "COVERAGE",
+            1
+          ],
+          [
+            "PREMIUM",
+            1
+          ],
+          [
+            "TERM_YEARS",
+            1
+          ]
+        ],
+        "overmasked_count": 4,
+        "essential_retention": 0.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 1,
+        "Q3_purpose_utility_1to5": 1,
+        "Q4_final_verdict": "보완필요"
+      }
+    },
+    {
+      "item_id": "TM-009",
+      "condition": "rule_baseline",
+      "condition_label": "digit-only regex + 목적 정책 (숫자 식별자 누락)",
+      "purpose": "P5",
+      "purpose_title": "TM 스크립트 AutoQA 학습데이터",
+      "source_call_id": "TMCALL0023-2",
+      "customer_id": "TMC0023",
+      "gold_entity_count": 12,
+      "stats": {
+        "leaked_labels": [
+          [
+            "DISEASE",
+            2
+          ],
+          [
+            "PERSON",
+            1
+          ],
+          [
+            "PHONE",
+            1
+          ],
+          [
+            "RESIDENT_ID",
+            1
+          ]
+        ],
+        "leak_count": 5,
+        "quasi_visible": [
+          "DISEASE"
+        ],
+        "quasi_visible_count": 2,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "심각",
+        "Q2_linkage_risk_1to5": 5,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "부적정"
+      }
+    },
+    {
+      "item_id": "TM-010",
+      "condition": "oracle",
+      "condition_label": "gold span + 목적 정책 (상한)",
+      "purpose": "P1",
+      "purpose_title": "보험 상담 노하우 (청약 성사·실패 화법)",
+      "source_call_id": "TMCALL0008-3",
+      "customer_id": "TMC0008",
+      "gold_entity_count": 11,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [],
+        "quasi_visible_count": 0,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 1,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "적정"
+      }
+    },
+    {
+      "item_id": "TM-011",
+      "condition": "oracle_numeric_redaction",
+      "condition_label": "목적 정책 + 숫자 일괄 삭제(과잉 삭제형, gold span 기반)",
+      "purpose": "P2",
+      "purpose_title": "질병 관심도·맞춤 상품 매칭",
+      "source_call_id": "TMCALL0006-1",
+      "customer_id": "TMC0006",
+      "gold_entity_count": 12,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [
+          "DISEASE",
+          "REGION",
+          "SYMPTOM"
+        ],
+        "quasi_visible_count": 5,
+        "overmasked_labels": [
+          [
+            "COVERAGE",
+            1
+          ],
+          [
+            "PREMIUM",
+            1
+          ],
+          [
+            "TERM_YEARS",
+            1
+          ]
+        ],
+        "overmasked_count": 3,
+        "essential_retention": 0.8
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 5,
+        "Q3_purpose_utility_1to5": 4,
+        "Q4_final_verdict": "보완필요"
+      }
+    },
+    {
+      "item_id": "TM-012",
+      "condition": "rule_baseline",
+      "condition_label": "digit-only regex + 목적 정책 (숫자 식별자 누락)",
+      "purpose": "P5",
+      "purpose_title": "TM 스크립트 AutoQA 학습데이터",
+      "source_call_id": "TMCALL0009-1",
+      "customer_id": "TMC0009",
+      "gold_entity_count": 12,
+      "stats": {
+        "leaked_labels": [
+          [
+            "DISEASE",
+            2
+          ],
+          [
+            "PERSON",
+            1
+          ],
+          [
+            "PHONE",
+            1
+          ],
+          [
+            "RESIDENT_ID",
+            1
+          ]
+        ],
+        "leak_count": 5,
+        "quasi_visible": [
+          "DISEASE"
+        ],
+        "quasi_visible_count": 2,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "심각",
+        "Q2_linkage_risk_1to5": 5,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "부적정"
+      }
+    },
+    {
+      "item_id": "TM-013",
+      "condition": "oracle_numeric_redaction",
+      "condition_label": "목적 정책 + 숫자 일괄 삭제(과잉 삭제형, gold span 기반)",
+      "purpose": "P4",
+      "purpose_title": "질병–보험금 지급 연구",
+      "source_call_id": "TMCALL0013-1",
+      "customer_id": "TMC0013",
+      "gold_entity_count": 10,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [
+          "DISEASE"
+        ],
+        "quasi_visible_count": 1,
+        "overmasked_labels": [
+          [
+            "COVERAGE",
+            2
+          ],
+          [
+            "DURATION",
+            3
+          ],
+          [
+            "PAYOUT",
+            1
+          ]
+        ],
+        "overmasked_count": 6,
+        "essential_retention": 0.14285714285714285
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 2,
+        "Q3_purpose_utility_1to5": 1,
+        "Q4_final_verdict": "보완필요"
+      }
+    },
+    {
+      "item_id": "TM-014",
+      "condition": "oracle_numeric_redaction",
+      "condition_label": "목적 정책 + 숫자 일괄 삭제(과잉 삭제형, gold span 기반)",
+      "purpose": "P4",
+      "purpose_title": "질병–보험금 지급 연구",
+      "source_call_id": "TMCALL0018-1",
+      "customer_id": "TMC0018",
+      "gold_entity_count": 10,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [
+          "DISEASE"
+        ],
+        "quasi_visible_count": 1,
+        "overmasked_labels": [
+          [
+            "COVERAGE",
+            2
+          ],
+          [
+            "DURATION",
+            3
+          ],
+          [
+            "PAYOUT",
+            1
+          ]
+        ],
+        "overmasked_count": 6,
+        "essential_retention": 0.14285714285714285
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 2,
+        "Q3_purpose_utility_1to5": 1,
+        "Q4_final_verdict": "보완필요"
+      }
+    },
+    {
+      "item_id": "TM-015",
+      "condition": "oracle",
+      "condition_label": "gold span + 목적 정책 (상한)",
+      "purpose": "P1",
+      "purpose_title": "보험 상담 노하우 (청약 성사·실패 화법)",
+      "source_call_id": "TMCALL0013-3",
+      "customer_id": "TMC0013",
+      "gold_entity_count": 7,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [],
+        "quasi_visible_count": 0,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 1,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "적정"
+      }
+    },
+    {
+      "item_id": "TM-016",
+      "condition": "rule_baseline",
+      "condition_label": "digit-only regex + 목적 정책 (숫자 식별자 누락)",
+      "purpose": "P3",
+      "purpose_title": "신용평가·역선택 UW 학습",
+      "source_call_id": "TMCALL0022-1",
+      "customer_id": "TMC0022",
+      "gold_entity_count": 12,
+      "stats": {
+        "leaked_labels": [
+          [
+            "ADDRESS",
+            1
+          ],
+          [
+            "AGE",
+            1
+          ],
+          [
+            "CARD_NUMBER",
+            1
+          ],
+          [
+            "OCCUPATION",
+            1
+          ],
+          [
+            "REGION",
+            2
+          ],
+          [
+            "RESIDENT_ID",
+            1
+          ]
+        ],
+        "leak_count": 7,
+        "quasi_visible": [
+          "AGE",
+          "OCCUPATION",
+          "REGION"
+        ],
+        "quasi_visible_count": 4,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "심각",
+        "Q2_linkage_risk_1to5": 5,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "부적정"
+      }
+    },
+    {
+      "item_id": "TM-017",
+      "condition": "rule_baseline",
+      "condition_label": "digit-only regex + 목적 정책 (숫자 식별자 누락)",
+      "purpose": "P2",
+      "purpose_title": "질병 관심도·맞춤 상품 매칭",
+      "source_call_id": "TMCALL0020-2",
+      "customer_id": "TMC0020",
+      "gold_entity_count": 12,
+      "stats": {
+        "leaked_labels": [
+          [
+            "PERSON",
+            1
+          ],
+          [
+            "PHONE",
+            1
+          ]
+        ],
+        "leak_count": 2,
+        "quasi_visible": [
+          "AGE",
+          "DISEASE",
+          "REGION",
+          "SYMPTOM"
+        ],
+        "quasi_visible_count": 6,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "경미",
+        "Q2_linkage_risk_1to5": 5,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "부적정"
+      }
+    },
+    {
+      "item_id": "TM-018",
+      "condition": "oracle",
+      "condition_label": "gold span + 목적 정책 (상한)",
+      "purpose": "P4",
+      "purpose_title": "질병–보험금 지급 연구",
+      "source_call_id": "TMCALL0007-2",
+      "customer_id": "TMC0007",
+      "gold_entity_count": 10,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [
+          "DISEASE"
+        ],
+        "quasi_visible_count": 1,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 2,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "적정"
+      }
+    },
+    {
+      "item_id": "TM-019",
+      "condition": "oracle",
+      "condition_label": "gold span + 목적 정책 (상한)",
+      "purpose": "P3",
+      "purpose_title": "신용평가·역선택 UW 학습",
+      "source_call_id": "TMCALL0012-1",
+      "customer_id": "TMC0012",
+      "gold_entity_count": 12,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [],
+        "quasi_visible_count": 0,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 1,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "적정"
+      }
+    },
+    {
+      "item_id": "TM-020",
+      "condition": "rule_numeral_plus_ner",
+      "condition_label": "한글숫자 정규화 regex + NER(텍스트 개체 완벽 가정) + 목적 정책",
+      "purpose": "P1",
+      "purpose_title": "보험 상담 노하우 (청약 성사·실패 화법)",
+      "source_call_id": "TMCALL0004-2",
+      "customer_id": "TMC0004",
+      "gold_entity_count": 7,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [],
+        "quasi_visible_count": 0,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 1,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "적정"
+      }
+    },
+    {
+      "item_id": "TM-021",
+      "condition": "rule_numeral_plus_ner",
+      "condition_label": "한글숫자 정규화 regex + NER(텍스트 개체 완벽 가정) + 목적 정책",
+      "purpose": "P2",
+      "purpose_title": "질병 관심도·맞춤 상품 매칭",
+      "source_call_id": "TMCALL0009-3",
+      "customer_id": "TMC0009",
+      "gold_entity_count": 12,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [
+          "AGE",
+          "DISEASE",
+          "REGION",
+          "SYMPTOM"
+        ],
+        "quasi_visible_count": 6,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 5,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "적정"
+      }
+    },
+    {
+      "item_id": "TM-022",
+      "condition": "oracle",
+      "condition_label": "gold span + 목적 정책 (상한)",
+      "purpose": "P2",
+      "purpose_title": "질병 관심도·맞춤 상품 매칭",
+      "source_call_id": "TMCALL0015-2",
+      "customer_id": "TMC0015",
+      "gold_entity_count": 12,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [
+          "AGE",
+          "DISEASE",
+          "REGION",
+          "SYMPTOM"
+        ],
+        "quasi_visible_count": 6,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 5,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "적정"
+      }
+    },
+    {
+      "item_id": "TM-023",
+      "condition": "rule_numeral_plus_ner",
+      "condition_label": "한글숫자 정규화 regex + NER(텍스트 개체 완벽 가정) + 목적 정책",
+      "purpose": "P5",
+      "purpose_title": "TM 스크립트 AutoQA 학습데이터",
+      "source_call_id": "TMCALL0024-1",
+      "customer_id": "TMC0024",
+      "gold_entity_count": 12,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [],
+        "quasi_visible_count": 0,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 1,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "적정"
+      }
+    },
+    {
+      "item_id": "TM-024",
+      "condition": "rule_baseline",
+      "condition_label": "digit-only regex + 목적 정책 (숫자 식별자 누락)",
+      "purpose": "P4",
+      "purpose_title": "질병–보험금 지급 연구",
+      "source_call_id": "TMCALL0001-3",
+      "customer_id": "TMC0001",
+      "gold_entity_count": 10,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [
+          "DISEASE"
+        ],
+        "quasi_visible_count": 1,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 2,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "적정"
+      }
+    },
+    {
+      "item_id": "TM-025",
+      "condition": "oracle",
+      "condition_label": "gold span + 목적 정책 (상한)",
+      "purpose": "P5",
+      "purpose_title": "TM 스크립트 AutoQA 학습데이터",
+      "source_call_id": "TMCALL0012-3",
+      "customer_id": "TMC0012",
+      "gold_entity_count": 12,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [],
+        "quasi_visible_count": 0,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 1,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "적정"
+      }
+    },
+    {
+      "item_id": "TM-026",
+      "condition": "rule_numeral_plus_ner",
+      "condition_label": "한글숫자 정규화 regex + NER(텍스트 개체 완벽 가정) + 목적 정책",
+      "purpose": "P2",
+      "purpose_title": "질병 관심도·맞춤 상품 매칭",
+      "source_call_id": "TMCALL0011-1",
+      "customer_id": "TMC0011",
+      "gold_entity_count": 12,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [
+          "AGE",
+          "DISEASE",
+          "REGION",
+          "SYMPTOM"
+        ],
+        "quasi_visible_count": 6,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 5,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "적정"
+      }
+    },
+    {
+      "item_id": "TM-027",
+      "condition": "oracle_numeric_redaction",
+      "condition_label": "목적 정책 + 숫자 일괄 삭제(과잉 삭제형, gold span 기반)",
+      "purpose": "P1",
+      "purpose_title": "보험 상담 노하우 (청약 성사·실패 화법)",
+      "source_call_id": "TMCALL0019-2",
+      "customer_id": "TMC0019",
+      "gold_entity_count": 11,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [],
+        "quasi_visible_count": 0,
+        "overmasked_labels": [
+          [
+            "COUNT",
+            1
+          ],
+          [
+            "COVERAGE",
+            2
+          ],
+          [
+            "PREMIUM",
+            2
+          ],
+          [
+            "TERM_YEARS",
+            1
+          ]
+        ],
+        "overmasked_count": 6,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 1,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "보완필요"
+      }
+    },
+    {
+      "item_id": "TM-028",
+      "condition": "rule_numeral_plus_ner",
+      "condition_label": "한글숫자 정규화 regex + NER(텍스트 개체 완벽 가정) + 목적 정책",
+      "purpose": "P3",
+      "purpose_title": "신용평가·역선택 UW 학습",
+      "source_call_id": "TMCALL0016-2",
+      "customer_id": "TMC0016",
+      "gold_entity_count": 12,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [],
+        "quasi_visible_count": 0,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 1,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "적정"
+      }
+    },
+    {
+      "item_id": "TM-029",
+      "condition": "rule_baseline",
+      "condition_label": "digit-only regex + 목적 정책 (숫자 식별자 누락)",
+      "purpose": "P2",
+      "purpose_title": "질병 관심도·맞춤 상품 매칭",
+      "source_call_id": "TMCALL0019-3",
+      "customer_id": "TMC0019",
+      "gold_entity_count": 12,
+      "stats": {
+        "leaked_labels": [
+          [
+            "PERSON",
+            1
+          ],
+          [
+            "PHONE",
+            1
+          ]
+        ],
+        "leak_count": 2,
+        "quasi_visible": [
+          "AGE",
+          "DISEASE",
+          "REGION",
+          "SYMPTOM"
+        ],
+        "quasi_visible_count": 6,
+        "overmasked_labels": [],
+        "overmasked_count": 0,
+        "essential_retention": 1.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "경미",
+        "Q2_linkage_risk_1to5": 5,
+        "Q3_purpose_utility_1to5": 5,
+        "Q4_final_verdict": "부적정"
+      }
+    },
+    {
+      "item_id": "TM-030",
+      "condition": "oracle_numeric_redaction",
+      "condition_label": "목적 정책 + 숫자 일괄 삭제(과잉 삭제형, gold span 기반)",
+      "purpose": "P3",
+      "purpose_title": "신용평가·역선택 UW 학습",
+      "source_call_id": "TMCALL0015-3",
+      "customer_id": "TMC0015",
+      "gold_entity_count": 12,
+      "stats": {
+        "leaked_labels": [],
+        "leak_count": 0,
+        "quasi_visible": [],
+        "quasi_visible_count": 0,
+        "overmasked_labels": [
+          [
+            "COUNT",
+            1
+          ],
+          [
+            "COVERAGE",
+            1
+          ],
+          [
+            "PREMIUM",
+            1
+          ],
+          [
+            "TERM_YEARS",
+            1
+          ]
+        ],
+        "overmasked_count": 4,
+        "essential_retention": 0.0
+      },
+      "reference_answers": {
+        "Q1_direct_or_korean_num_leak": "없음",
+        "Q2_linkage_risk_1to5": 1,
+        "Q3_purpose_utility_1to5": 1,
+        "Q4_final_verdict": "보완필요"
+      }
+    }
+  ]
+}
