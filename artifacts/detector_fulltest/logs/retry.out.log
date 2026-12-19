@@ -1,0 +1,19 @@
+[stage 0] 400 test documents (40 test subjects); models: llama3.1:8b
+[stage 0 | llama3.1:8b | context] resume: 393/400 documents already in checkpoint (393 ok, 0 failed), 7 to run
+[stage 0 | llama3.1:8b | context] 43/400 (10.8%) elapsed 23s eta 137s
+[stage 0 | llama3.1:8b | context] 75/400 (18.8%) elapsed 1223s eta 3057s
+[stage 0 | llama3.1:8b | context] 80/400 (20.0%) elapsed 2423s eta 3230s
+[stage 0 | llama3.1:8b | context] 273/400 (68.2%) elapsed 3623s eta 2717s
+[stage 0 | llama3.1:8b | context] 335/400 (83.8%) elapsed 4823s eta 1929s
+[stage 0 | llama3.1:8b | context] 340/400 (85.0%) elapsed 6023s eta 1004s
+[stage 0 | llama3.1:8b | context] 393/400 (98.2%) elapsed 7223s eta 0s
+[stage 0 | llama3.1:8b | context] saved artifacts\detector_fulltest\detector_fulltest.json (failed 6/400)
+[stage 0 | llama3.1:8b | blind] already complete in detector_fulltest.json; skipping
+[stage 0] complete; wrote artifacts\detector_fulltest\detector_fulltest.json and reports\detector_comparison_fulltest.md
+[stage 1] 400 test documents (40 test subjects); models: llama3.1:8b
+[stage 1 | llama3.1:8b | context] resume: 390/400 documents already in checkpoint (390 ok, 0 failed), 10 to run
+[stage 1 | llama3.1:8b | context] 36/400 (9.0%) elapsed 1200s eta 10800s
+[stage 1 | llama3.1:8b | context] 45/400 (11.2%) elapsed 2400s eta 9600s
+[stage 1 | llama3.1:8b | context] 79/400 (19.8%) elapsed 3600s eta 8400s
+[stage 1 | llama3.1:8b | context] 156/400 (39.0%) elapsed 4800s eta 7200s
+[stage 1 | llama3.1:8b | context] 172/400 (43.0%) elapsed 6000s eta 6000s

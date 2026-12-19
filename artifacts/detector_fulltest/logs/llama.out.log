@@ -1,0 +1,5 @@
+[stage 0] 400 test documents (40 test subjects); models: llama3.1:8b
+[stage 0 | llama3.1:8b | context] 10/400 (2.5%) elapsed 134s eta 5234s
+[stage 0 | llama3.1:8b | context] 20/400 (5.0%) elapsed 266s eta 5062s
+[stage 0 | llama3.1:8b | context] 30/400 (7.5%) elapsed 395s eta 4871s
+[stage 0 | llama3.1:8b | context] 40/400 (10.0%) elapsed 1142s eta 10275s

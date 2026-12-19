@@ -213,6 +213,19 @@ SCIE_COMPOSITION_SPEC = {
             "attribution clauses are added by template family."
         ),
     },
+    "profile_attribute_pools": {
+        "hospital": "6 shared facility names, balanced and shuffled per attribute seed",
+        "location": "8 shared region-district pairs, balanced and shuffled per attribute seed",
+        "occupation": "12 shared occupations, balanced and shuffled per attribute seed",
+        "disease": "12 shared diseases, balanced and shuffled per attribute seed",
+        "event": "8 shared events, balanced and shuffled per attribute seed",
+        "invariant": (
+            "No profile-label value belongs to a single subject; each value is "
+            "shared by a balanced group of subjects. Attribute assignment uses "
+            "attribute_seed (default: corpus seed), independent of the document "
+            "realization seed."
+        ),
+    },
     "safety": (
         "All identifiers are generated synthetic values; no real resident "
         "registration number, bank account, patient, or clinical record is used."
@@ -256,6 +269,37 @@ SCIE_EVENTS = (
     "식사 후 복부 불편감이 반복됨",
     "수면 부족 뒤 두통이 악화됨",
 )
+# Quasi-identifier pools shared by many subjects.  Earlier revisions gave
+# every subject a unique hospital ("<region>임상센터<index>") and a nearly
+# unique district, which made profile linkage trivially succeed and let a
+# train-only dictionary never cover test-subject values.  The pools below
+# guarantee that every profile value is shared by a group of subjects, while
+# the per-seed shuffle makes the assignment seed-dependent.
+SCIE_HOSPITALS = (
+    "한빛임상센터",
+    "새봄임상센터",
+    "푸른나무임상센터",
+    "온누리임상센터",
+    "가람임상센터",
+    "다솜임상센터",
+)
+SCIE_LOCATIONS = (
+    "서울 마포구",
+    "서울 강서구",
+    "부산 해운대구",
+    "대전 서구",
+    "광주 북구",
+    "인천 연수구",
+    "대구 수성구",
+    "수원 팔달구",
+)
+SCIE_PROFILE_ATTRIBUTE_POOLS = (
+    ("hospital", SCIE_HOSPITALS),
+    ("location", SCIE_LOCATIONS),
+    ("occupation", SCIE_OCCUPATIONS),
+    ("disease", SCIE_DISEASES),
+    ("event", SCIE_EVENTS),
+)
 KOREAN_DIGITS = {
     "0": "공",
     "1": "일",
@@ -270,7 +314,30 @@ KOREAN_DIGITS = {
 }
 
 
-def _scie_subject(index: int) -> Subject:
+def scie_attribute_assignments(
+    subjects: int,
+    attribute_seed: int = 20261205,
+) -> dict[str, tuple[str, ...]]:
+    """Assign shared profile attributes to subjects in a balanced, seed-shuffled way.
+
+    Each pool is repeated evenly across the subject list and then shuffled with
+    a dedicated RNG, so every pool value is shared by a balanced group of
+    subjects (never a singleton when the subject count exceeds the pool size)
+    and the layout changes across attribute seeds.
+    """
+
+    if subjects < 1:
+        raise ValueError("subjects must be positive")
+    rng = random.Random(attribute_seed)
+    assignments: dict[str, tuple[str, ...]] = {}
+    for name, pool in SCIE_PROFILE_ATTRIBUTE_POOLS:
+        values = [pool[index % len(pool)] for index in range(subjects)]
+        rng.shuffle(values)
+        assignments[name] = tuple(values)
+    return assignments
+
+
+def _scie_subject(index: int, attributes: dict[str, str]) -> Subject:
     family = SCIE_FAMILY_NAMES[index % len(SCIE_FAMILY_NAMES)]
     given = SCIE_GIVEN_SYLLABLES[
         (index // len(SCIE_FAMILY_NAMES)) % len(SCIE_GIVEN_SYLLABLES)
@@ -283,11 +350,11 @@ def _scie_subject(index: int) -> Subject:
         email=f"synthetic{index:04d}@example.test",
         address=f"{region} {index % 40 + 1}구 표준로 {index % 80 + 1}길",
         birth_date=f"{1965 + index % 35}-{index % 12 + 1:02d}-{index % 27 + 1:02d}",
-        hospital=f"{region}임상센터{index:04d}",
-        location=f"{region} {index % 40 + 1}구",
-        occupation=SCIE_OCCUPATIONS[index % len(SCIE_OCCUPATIONS)],
-        disease=SCIE_DISEASES[index % len(SCIE_DISEASES)],
-        event=SCIE_EVENTS[index % len(SCIE_EVENTS)],
+        hospital=attributes["hospital"],
+        location=attributes["location"],
+        occupation=attributes["occupation"],
+        disease=attributes["disease"],
+        event=attributes["event"],
         patient_id=f"PT-{index:06d}",
         # These are deliberately synthetic, non-routable identifiers.  They
         # are included to test high-risk numeric strings without using real
@@ -568,15 +635,33 @@ def generate_scie_corpus(
     docs_per_subject: int = 10,
     seed: int = 20261205,
     complexity_stage: int = 3,
+    attribute_seed: int | None = None,
 ) -> tuple[Document, ...]:
-    """Generate the larger, varied synthetic corpus for the validity track."""
+    """Generate the larger, varied synthetic corpus for the validity track.
+
+    ``seed`` controls the document realization (note-type order, word-number
+    forms, spacing, typo triggers).  ``attribute_seed`` controls only the
+    subject-level profile attribute assignment (hospital, location, occupation,
+    disease, event); when omitted it defaults to ``seed``.  Passing the same
+    ``attribute_seed`` with a different ``seed`` yields other auxiliary
+    documents for the same subjects with identical profile attributes.
+    """
 
     if subjects < 1 or docs_per_subject < 1:
         raise ValueError("subjects and docs_per_subject must be positive")
     if complexity_stage not in SCIE_STAGE_NOTE_TYPES:
         raise ValueError("complexity_stage must be one of 0, 1, 2, 3")
+    if attribute_seed is None:
+        attribute_seed = seed
     rng = random.Random(seed)
-    subject_list = [_scie_subject(index) for index in range(subjects)]
+    assignments = scie_attribute_assignments(subjects, attribute_seed)
+    subject_list = [
+        _scie_subject(
+            index,
+            {name: values[index] for name, values in assignments.items()},
+        )
+        for index in range(subjects)
+    ]
     documents: list[Document] = []
     for subject in subject_list:
         note_types = list(SCIE_STAGE_NOTE_TYPES[complexity_stage])

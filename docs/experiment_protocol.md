@@ -66,6 +66,18 @@ profile, evaluator와 bootstrap 설정을 유지한 채 테스트 문구의 복�
 문서 수·비율, gold span과 synthetic 문장 예시를 기록한다. 따라서 난이도 증가는
 사후 설명이 아니라 seed로 재생성 가능한 데이터 구성요소로 감사할 수 있다.
 
+### Profile-attribute pools (linkage-fix v1)
+
+`generate_scie_corpus`의 준식별자 속성(HOSPITAL 6곳, LOCATION 8곳,
+OCCUPATION 12종, DISEASE 12종, EVENT 8종)은 대상자마다 유일한 값이 아니라
+다수 대상자가 공유하는 pool에서 균등 배정 후 seed 기반 RNG로 섞는다.
+속성 배정은 문서 realization seed와 분리된 `attribute_seed`(기본값: corpus
+seed)로 결정되며, 보조 공격 프로필은 문서 seed만 `seed + 9000`으로 달리하고
+`attribute_seed=seed`를 그대로 사용해 같은 대상자에 같은 속성을 부여한다.
+분포 감사는 `scripts/audit_scie_attributes.py`로 수행하고
+`artifacts/scie_attribute_audit.json`, `reports/scie_attribute_audit.md`에
+남긴다.
+
 ```powershell
 python scripts/run_scie_experiment.py `
   --subjects 200 --docs-per-subject 10 `
@@ -104,6 +116,17 @@ python scripts/run_detector_comparison.py `
   --subjects 10 --docs-per-subject 2 `
   --stages 0,1,2,3 --timeout 600
 ```
+
+중간에 끊긴 실행은 `--resume`으로 이어서 돌린다. 체크포인트는 output별
+`<output stem>.ckpt.jsonl`(예: `artifacts/detector_comparison.ckpt.jsonl`, git 추적 제외)에
+문서 완료마다 append되며, `--resume`은 같은 dataset 인자의 끝난
+`(stage, model, mode, doc_id)`를 건너뛰고, 기존 output JSON에 이미 완료된 method도
+재사용한다. 다른 모델을 같은 output에 추가할 때도 `--resume`을 쓰면 기존 모델 결과를
+보존한 채 새 모델만 돌린다. `--retry-failed`는 체크포인트의 실패 문서만 재시도한다.
+진행률은 문서마다
+`[stage 0 | llama3.1:8b | context] 12/107 (11.2%) elapsed 95s eta 750s` 형식으로
+stdout에 flush된다(`--progress-every N`으로 간격 조정).
+`--models`/`--stages`는 `a,b`와 `a b`를 모두 허용한다.
 
 ## 실행
 

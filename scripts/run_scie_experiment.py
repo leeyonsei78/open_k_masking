@@ -245,6 +245,38 @@ def _run_condition(
     }
 
 
+def _auxiliary_documents(
+    subjects: int,
+    docs_per_subject: int,
+    seed: int,
+    complexity_stage: int,
+    test_subjects: set[str],
+) -> tuple[Document, ...]:
+    """Build independent auxiliary profile documents for the test subjects.
+
+    The auxiliary corpus uses a different document realization seed
+    (``seed + 9000``) but the same ``attribute_seed`` as the target corpus, so
+    each auxiliary profile describes the same subject attributes (hospital,
+    location, occupation, disease, event) while the document wording differs.
+    """
+
+    auxiliary_all = generate_scie_corpus(
+        subjects,
+        max(2, min(docs_per_subject, 4)),
+        seed + 9000,
+        complexity_stage=complexity_stage,
+        attribute_seed=seed,
+    )
+    return tuple(
+        replace(
+            document,
+            doc_id=f"AUX_{seed}_{document.doc_id}",
+        )
+        for document in auxiliary_all
+        if document.subject_id in test_subjects
+    )
+
+
 def _run_seed(
     seed: int,
     *,
@@ -267,20 +299,13 @@ def _run_seed(
     # Generate a separate set of documents for the auxiliary attacker profile.
     # The subject attributes are shared by design, but no target document is
     # reused and auxiliary doc_ids are re-keyed to make accidental reuse fail.
-    auxiliary_all = generate_scie_corpus(
-        subjects,
-        max(2, min(docs_per_subject, 4)),
-        seed + 9000,
-        complexity_stage=complexity_stage,
-    )
     test_subjects = {document.subject_id for document in splits["test"]}
-    auxiliary_documents = tuple(
-        replace(
-            document,
-            doc_id=f"AUX_{seed}_{document.doc_id}",
-        )
-        for document in auxiliary_all
-        if document.subject_id in test_subjects
+    auxiliary_documents = _auxiliary_documents(
+        subjects,
+        docs_per_subject,
+        seed,
+        complexity_stage,
+        test_subjects,
     )
     target_ids = {document.doc_id for document in splits["test"]}
     auxiliary_ids = {document.doc_id for document in auxiliary_documents}
@@ -500,6 +525,7 @@ def _render_report(result: dict) -> str:
             "raw_noop",
             "regex_direct_only",
             "regex_dictionary_direct_only",
+            "regex_dictionary_context",
             "gold_direct_and_context",
         ):
             metrics = stage_result["aggregate"][condition]
@@ -509,6 +535,55 @@ def _render_report(result: dict) -> str:
                 f"{metrics['all_entity_removal_rate_mean']:.3f} | "
                 f"{metrics['linkage_top1_mean']:.3f} | "
                 f"{metrics['subject_trir_mean']:.3f} |"
+            )
+    lines.extend(
+        [
+            "",
+            "## Bootstrap 95% confidence intervals",
+            "",
+            "Subject-cluster percentile bootstrap (per realization). Each cell "
+            "shows the mean estimate across realization seeds followed by the "
+            "range (minimum lower - maximum upper) of the per-seed 95% CIs.",
+            "",
+            "| Stage | Condition | Direct residual (CI range) | Linkage top-1 (CI range) | Subject TRIR (CI range) |",
+            "|---:|---|---:|---:|---:|",
+        ]
+    )
+
+    def _ci_cell(stage_result: dict, condition: str, metric: str, mean: float) -> str:
+        intervals = [
+            realization["conditions"][condition]["bootstrap_95_ci"][metric]
+            for realization in stage_result["realizations"]
+        ]
+        lower = min(item["lower"] for item in intervals)
+        upper = max(item["upper"] for item in intervals)
+        return f"{mean:.3f} ({lower:.3f}-{upper:.3f})"
+
+    for stage, stage_result in result["stages"].items():
+        for condition, metrics in stage_result["aggregate"].items():
+            lines.append(
+                f"| {stage} | {condition} | "
+                + _ci_cell(
+                    stage_result,
+                    condition,
+                    "direct_identifier_residual_rate",
+                    metrics["direct_identifier_residual_rate_mean"],
+                )
+                + " | "
+                + _ci_cell(
+                    stage_result,
+                    condition,
+                    "document_top1",
+                    metrics["linkage_top1_mean"],
+                )
+                + " | "
+                + _ci_cell(
+                    stage_result,
+                    condition,
+                    "subject_trir",
+                    metrics["subject_trir_mean"],
+                )
+                + " |"
             )
     lines.extend(
         [
@@ -729,6 +804,11 @@ def main() -> None:
             "platform": platform.platform(),
             "split_policy": "subject-level 60/20/20; dictionary fit on train only",
             "attack_policy": "independent auxiliary documents for test subjects",
+            "generator": (
+                "shared profile-attribute pools; attribute_seed equals the "
+                "corpus seed, auxiliary documents use document seed + 9000 "
+                "with the same attribute_seed"
+            ),
             "bootstrap": "subject-cluster percentile 95% CI",
             "complexity_stages": {
                 "0": "straightforward templates",

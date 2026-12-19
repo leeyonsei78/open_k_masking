@@ -59,6 +59,15 @@ synthetic 예시를 함께 기록합니다.
 않습니다.
 규칙 기반 baseline과의 공정 비교 및 LLM context/blind 정책 비교는
 `artifacts/detector_comparison.json`과 `reports/detector_comparison.md`에 기록합니다.
+`run_detector_comparison.py`는 stage·method가 끝날 때마다 출력 JSON과 리포트를
+atomic write로 저장하고, 문서 단위 결과를 `<output>.ckpt.jsonl`(예:
+`artifacts/detector_comparison.ckpt.jsonl`)에 append합니다. 실행이 중간에 끊기면
+같은 인자에 `--resume`을 붙여 끝난 `(stage, model, mode, doc_id)`는 건너뛰고 이어서
+돌릴 수 있으며, `--retry-failed`를 함께 주면 체크포인트에 실패(`error`)로 남은 문서만
+다시 시도합니다. 진행률은 문서마다
+`[stage 0 | llama3.1:8b | context] 12/107 (11.2%) elapsed 95s eta 750s` 형식으로
+stdout에 flush됩니다(`--progress-every N`으로 N건마다 출력). `--models`와 `--stages`는
+쉼표(`a,b`)와 공백(`a b`) 구분을 모두 받습니다.
 동일 비교의 privacy–utility Pareto 및 context-policy 효과크기는
 `artifacts/pareto_analysis.json`과 `reports/pareto_analysis.md`에 기록합니다.
 실행환경과 핵심 파일 hash는 `artifacts/reproducibility_manifest.json`에 기록하며,
