@@ -1,5 +1,7 @@
 from types import SimpleNamespace
 
+import pytest
+
 from pseudonym_lab.external_detectors import (
     EXTERNAL_LABEL_MAPS,
     GOLD_LABELS,
@@ -105,6 +107,7 @@ def test_spacy_offsets_preserve_spaces_and_digits():
 
 
 def test_presidio_patterns_are_independent_and_keep_unmapped_card_spans():
+    pytest.importorskip("presidio_analyzer")
     document = Document(
         "offset-2",
         "S2",
