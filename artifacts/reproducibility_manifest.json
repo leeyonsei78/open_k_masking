@@ -18,15 +18,15 @@
     "external_llm_api": false
   },
   "file_sha256": {
-    "src/pseudonym_lab/synthetic.py": "a63650e0b8c6302664fac643037bc2aaa144123598a9a0bb0d25121950eeee39",
+    "src/pseudonym_lab/synthetic.py": "1c75034be6c98eea0c65f192a721bf6e08a4a42a2053f5d361545e5975d8d139",
     "src/pseudonym_lab/detectors.py": "a2bace15369cacc90e571ad3b9c4094cc4d7e3655e0ced52cd877699d9ebe4b7",
     "src/pseudonym_lab/llm_detector.py": "3b7a34a31b8099195bce8611be44b1a52b2bbd97a238921e19aa70a5dea4084f",
     "src/pseudonym_lab/ollama_detector.py": "820ad9a5605e113a46ef7a6d863e38c0fce008196f2a0fa193a49a9f9566988f",
     "src/pseudonym_lab/pseudonymizer.py": "443963543ff32bf35bfa2455eb148e3cb416f8dc814adc149d3cca700a8db050",
     "src/pseudonym_lab/metrics.py": "933ff79b12229458ae0f7790cea3957c3c044756f2608ff3fb56abc445d2d067",
     "src/pseudonym_lab/utility.py": "35673c9b740d52e16dba440538f0440f0bd3a1a8f09f0d4643f92999172f6feb",
-    "scripts/run_scie_experiment.py": "22a8b33ae5fc96871da1fc230beb3f1e02a244acd024aae0fc5f1ec69b661ab0",
-    "scripts/run_detector_comparison.py": "d64c1423723e065329814f16997122206fa81adb398fc10a2e3979a474517198",
-    "docs/experiment_protocol.md": "8c8b0b5a7f0ed9b3a8dcf4b2325cffbdb1a530c3d23c1ea2bc1edf58a7dd3ed4"
+    "scripts/run_scie_experiment.py": "5f2aba78b5fb4c4e3bcf75e104950a8c55d0320968babfb87f15c0e8088b44fc",
+    "scripts/run_detector_comparison.py": "4da350a18525d93e69cee675161a48e5e36b1d2df8fd9050b64d3dbe9cfdc822",
+    "docs/experiment_protocol.md": "770c541b4d65328cfbb72663f067c2c7c86e8ccf698f05c63ff077d90c90a69a"
   }
 }

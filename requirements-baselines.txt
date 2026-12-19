@@ -1,0 +1,9 @@
+# External-baseline environment.  The repository's existing environment is
+# installed first with: python -m pip install -e ".[dev,local]"
+torch==2.15.0
+transformers==4.57.6
+safetensors==0.7.0
+spacy==3.8.21
+presidio-analyzer==2.2.366
+openpyxl==3.1.5
+https://github.com/explosion/spacy-models/releases/download/ko_core_news_lg-3.8.0/ko_core_news_lg-3.8.0-py3-none-any.whl
