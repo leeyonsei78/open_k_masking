@@ -72,6 +72,10 @@ stdout에 flush됩니다(`--progress-every N`으로 N건마다 출력). `--model
 `artifacts/pareto_analysis.json`과 `reports/pareto_analysis.md`에 기록합니다.
 실행환경과 핵심 파일 hash는 `artifacts/reproducibility_manifest.json`에 기록하며,
 원문·vault mapping·raw LLM output은 포함하지 않습니다.
+열린 어휘 조건(시험 대상자의 병원·지역·직업·질병·사건 값을 학습 split에 없는 값 묶음에서
+뽑는 조건)은 `python scripts/run_open_vocab.py`로 돌리며, 결과는
+`artifacts/open_vocab/open_vocab_results.json`과 `reports/open_vocab.md`에 기록합니다.
+기존 SCIE 결과는 학습 사전이 시험 값을 모두 담는 닫힌 어휘 조건입니다.
 primary direct-residual endpoint의 cluster ICC별 planning power는
 `artifacts/power_analysis.json`과 `reports/power_analysis.md`에 별도로 기록합니다.
 투고용 synthetic data release는 `artifacts/synthetic_data/`에 있으며, Stage별
@@ -119,6 +123,9 @@ python scripts/score_tm_stt_reviews.py --rater-a artifacts/expert_review_tm_stt/
 변이)을 파라미터로 옮겼고, 실행 시 실현 분포를 함께 기록합니다(`CORPUS_DESIGN`).
 특정 말뭉치의 실측 분포를 복제한 것은 아니며 원문 전사본은 포함하지 않습니다.
 공개 전사본을 내려받았다면 같은 파이프라인에 그대로 태울 수 있습니다.
+저장소에 든 `artifacts/tm_stt/public_transcript_sample.json`(2콜)은 이름과 달리 공개
+전사본이 아니라 저자가 직접 만든 합성 형식 예시입니다(재현성을 위해 파일 이름은 유지).
+TM 트랙의 마스킹 결과도 가명처리이며 법적 익명화가 아닙니다.
 
 ```python
 from pseudonym_lab.tm_stt import load_aihub_like_dialogue

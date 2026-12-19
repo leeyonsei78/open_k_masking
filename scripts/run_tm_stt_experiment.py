@@ -378,8 +378,24 @@ def _weighted_ollama_rate(runs: list[dict], rate_key: str, count_key: str) -> fl
     return numerator / denominator
 
 
+NOT_LEGAL_ANONYMIZATION = (
+    "마스킹 결과는 가명처리(pseudonymization)이며 법적 익명화가 아닙니다. "
+    "재식별 불가능성이나 실제 기관 데이터의 안전성을 의미하지 않습니다."
+)
+# The bundled two-call file keeps its historical name for reproducibility, but
+# it is an author-made synthetic format example, not a public dataset.
+BUNDLED_TRANSCRIPT_SAMPLE = "public_transcript_sample.json"
+BUNDLED_TRANSCRIPT_DESCRIPTION = "저자가 직접 만든 합성 형식 예시(공개 데이터셋이 아님)"
+
+
+def describe_transcript_source(path: Path) -> str:
+    if Path(path).name == BUNDLED_TRANSCRIPT_SAMPLE:
+        return BUNDLED_TRANSCRIPT_DESCRIPTION
+    return "외부 전사본(사용자 지정, gold 주석 없음)"
+
+
 def run_public_transcripts(path: Path, purpose_code: str, limit: int = 20) -> dict:
-    """Push public (unlabelled) transcripts through detection and masking."""
+    """Push unlabelled transcripts (adapter input) through detection and masking."""
 
     calls = load_aihub_like_dialogue(path)[:limit]
     purpose = PURPOSES[purpose_code]
@@ -405,10 +421,11 @@ def run_public_transcripts(path: Path, purpose_code: str, limit: int = 20) -> di
         )
     return {
         "source": str(path),
+        "source_description": describe_transcript_source(path),
         "calls": len(calls),
         "purpose": purpose_code,
         "gold_annotation": False,
-        "note": "공개 전사본은 gold 주석이 없어 탐지 건수와 마스킹 예시만 기록한다.",
+        "note": "gold 주석이 없는 전사본 입력이므로 탐지 건수와 마스킹 예시만 기록한다.",
         "detected_spans": sum(len(value) for value in spans_by_call.values()),
         "baseline_spans": sum(len(value) for value in baseline_by_call.values()),
         "samples": samples,
@@ -427,6 +444,7 @@ def render_report(result: dict) -> str:
         "# 보험 TM STT 선택적 마스킹 실험 요약",
         "",
         "> 100% 합성 데이터입니다. 실제 고객 녹취·기관 평가 원자료는 사용하지 않았습니다.",
+        f"> {NOT_LEGAL_ANONYMIZATION}",
         "",
         f"> Ollama 설정: `think` = `{result['manifest'].get('ollama_think', 'default')}` · "
         f"`num_predict` = `{result['manifest'].get('ollama_num_predict')}`",
@@ -675,9 +693,11 @@ def render_report(result: dict) -> str:
         lines.extend(
             [
                 "",
-                "## 7. 공개 전사본 연동 확인",
+                "## 7. 전사본 어댑터 연동 확인",
                 "",
                 f"- 파일: `{public['source']}` · 통화 {public['calls']}건 · 목적 {public['purpose']}",
+                "- 성격: "
+                + public.get("source_description", describe_transcript_source(Path(public["source"]))),
                 f"- 탐지된 숫자 개체: 규칙 baseline {public['baseline_spans']}건 → "
                 f"한글숫자 정규화 {public['detected_spans']}건",
                 f"- gold 주석이 없어 잔존·과마스킹 지표는 계산하지 않습니다({public['note']})",
@@ -690,6 +710,7 @@ def render_report(result: dict) -> str:
             "## 8. 한계",
             "",
             "- 합성 데이터이며 실제 보험 TM 성과·심사 결과와 무관합니다.",
+            f"- {NOT_LEGAL_ANONYMIZATION}",
             "- 합성 생성기의 파라미터는 공개 상담·구어 전사에서 관찰되는 특성을 참조했지만,",
             "  특정 말뭉치의 실측 분포를 복제한 것은 아닙니다. 실제 AI Hub/모두의 말뭉치 전사본으로",
             "  `--transcripts` 경로를 통해 같은 파이프라인을 재검증해야 합니다.",
@@ -727,7 +748,7 @@ def main() -> None:
         default="default",
     )
     parser.add_argument("--ollama-num-predict", type=int, default=None)
-    parser.add_argument("--transcripts", type=Path, default=None, help="공개 전사본(JSON/JSONL/TXT)")
+    parser.add_argument("--transcripts", type=Path, default=None, help="gold 없는 전사본(JSON/JSONL/TXT). 저장소의 public_transcript_sample.json은 저자가 만든 합성 형식 예시")
     parser.add_argument("--transcript-purpose", default="P1")
     parser.add_argument("--output", type=Path, default=Path("artifacts/tm_stt/tm_stt_baseline_results.json"))
     parser.add_argument("--report", type=Path, default=Path("reports/tm_stt_experiment_summary.md"))

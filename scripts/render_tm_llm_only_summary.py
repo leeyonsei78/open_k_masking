@@ -350,6 +350,7 @@ def render(
                 "`llama3.1:8b` P4의 업무숫자 삭제만 2.3%→2.8%로 바뀐다(`artifacts/tm_stt/fix_trailing_digit/`)."
             ),
             "- 모든 TM 통화는 합성 데이터이며 실제 보험 상담 녹취가 아니다.",
+            "- 마스킹 결과는 가명처리이며 법적 익명화가 아니다.",
             "- `num_ctx` 토큰 한도와 tokenizer 추정치는 모델별 실제 tokenizer와 다를 수 있다.",
             "- LLM 원출력과 실패/empty 상태는 각 조건 JSON에 보존한다.",
             "- 합성 TM 번호 패턴이 규칙적이라 실제 녹취보다 쉬울 수 있다.",
