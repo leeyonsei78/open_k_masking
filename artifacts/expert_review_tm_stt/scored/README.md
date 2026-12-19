@@ -3,7 +3,8 @@
 | 파일 | 내용 |
 |---|---|
 | `tm_stt_blind_checklist_rater_A_scored.xlsx` | 평가자 A 채점 결과 (30문항 전부 기입) |
-| `SHA256SUMS` | 위 파일의 SHA-256 |
+| `tm_stt_blind_checklist_rater_B_scored.xlsx` | 평가자 B 채점 결과 (30문항 전부 기입) |
+| `SHA256SUMS` | 위 파일들의 SHA-256 |
 
 ## 평가자 A
 
@@ -17,6 +18,10 @@
 
 ## 평가자 B
 
-- 대기 중. 받으면 이 폴더에 같은 방식으로 추가하고 `SHA256SUMS`를 갱신한다.
+- Rater B = external company colleague (not an author), returned 2026-12-19 KST via the author; scores used as received, notes unedited.
+- Whether rater B used AI tools for note wording was not recorded.
+- 받은 파일의 점수와 notes를 원본 B 빈 양식(`../tm_stt_blind_checklist_rater_B.xlsx`)에 옮겨 넣었다. item_id·목적·대화문은 빈 양식과 같고, 받은 텍스트와 셀 단위로 대조해 차이가 없다.
+- 응답 분포: Q1 없음 22 / 심각 7 / 경미 1, Q4 적정 14 / 보완필요 9 / 부적정 7.
+- 이 파일은 일치도 계산과 정답 키 대조 전에 커밋했다.
 
 정답 키 대조와 평가자 간 일치도(κ/ICC) 계산은 두 평가자 파일이 모두 커밋된 뒤에 한다.
