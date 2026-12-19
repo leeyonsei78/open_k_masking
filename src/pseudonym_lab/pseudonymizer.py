@@ -39,14 +39,26 @@ def apply_policy(
         span for span in spans
         if span.label in labels and 0 <= span.start < span.end <= len(document.text)
     ]
-    selected.sort(key=lambda span: (span.start, span.end))
+    # Longest span first at each start, and an overlapping span extends the
+    # region it overlaps instead of being dropped.  Dropping it used to leave
+    # its tail readable: of "공일공 팔공일공" and "공일공 팔공일공 일삼칠공" the
+    # shorter one was masked and "일삼칠공" stayed in the text.
+    selected.sort(key=lambda span: (span.start, -span.end))
     accepted: list[DetectedSpan] = []
-    cursor = -1
     for span in selected:
-        if span.start < cursor:
+        if accepted and span.start < accepted[-1].end:
+            previous = accepted[-1]
+            if span.end > previous.end:
+                accepted[-1] = DetectedSpan(
+                    label=previous.label,
+                    start=previous.start,
+                    end=span.end,
+                    text=document.text[previous.start : span.end],
+                    detector=previous.detector,
+                    confidence=previous.confidence,
+                )
             continue
         accepted.append(span)
-        cursor = span.end
 
     output: list[str] = []
     replacements: list[Replacement] = []

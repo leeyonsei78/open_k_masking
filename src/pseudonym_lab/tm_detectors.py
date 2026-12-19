@@ -489,6 +489,47 @@ class TmCascadeDetector(Detector):
         # Rules are kept where the LLM stayed silent on a numeral identifier,
         # because a missed identifier is the expensive error.
         numeral_only = tuple(
-            span for span in stage1 if span.label in {"PHONE", "RESIDENT_ID", "ACCOUNT_NUMBER", "CARD_NUMBER", "BIRTH_DATE"}
+            span for span in stage1 if span.label in NUMERAL_IDENTIFIER_LABELS
         )
-        return merge_spans(spans, numeral_only)
+        return extend_identifier_tails(document.text, merge_spans(spans, numeral_only), numeral_only)
+
+
+NUMERAL_IDENTIFIER_LABELS = frozenset(
+    {"PHONE", "RESIDENT_ID", "ACCOUNT_NUMBER", "CARD_NUMBER", "BIRTH_DATE"}
+)
+
+
+def extend_identifier_tails(
+    text: str,
+    merged: Sequence[DetectedSpan],
+    rule_identifiers: Sequence[DetectedSpan],
+) -> tuple[DetectedSpan, ...]:
+    """Stretch a kept identifier span over the rule span it overlaps.
+
+    ``merge_spans`` keeps the span that starts first.  When the LLM returns a
+    shorter identifier that starts earlier (``계좌는 하나하나공 사사삼``), the
+    rule span with the full number (``하나하나공 사사삼 이칠이구``) used to be
+    dropped and its last digits stayed readable.  An identifier span that
+    overlaps a rule identifier now covers both; a span the LLM labelled as
+    something else (a business number) is left as the LLM decided.
+    """
+
+    result = list(merged)
+    for rule in rule_identifiers:
+        for index, span in enumerate(result):
+            if not (span.start < rule.end and rule.start < span.end):
+                continue
+            if span.label not in NUMERAL_IDENTIFIER_LABELS:
+                continue
+            start = min(span.start, rule.start)
+            end = max(span.end, rule.end)
+            if (start, end) != (span.start, span.end):
+                result[index] = DetectedSpan(
+                    label=span.label,
+                    start=start,
+                    end=end,
+                    text=text[start:end],
+                    detector=span.detector,
+                    confidence=span.confidence,
+                )
+    return merge_spans(result)

@@ -1,0 +1,170 @@
+{
+  "synthetic_only": true,
+  "customers": 45,
+  "seed": 20261216,
+  "identifiers": 142,
+  "sentences": 426,
+  "outcomes": {
+    "exact": 252,
+    "miss": 69,
+    "tail_leak": 105
+  },
+  "tail_leak_rate": 0.24647887323943662,
+  "by_particle": {
+    "예요": {
+      "exact": 84,
+      "miss": 23,
+      "tail_leak": 35
+    },
+    "고요": {
+      "exact": 84,
+      "miss": 23,
+      "tail_leak": 35
+    },
+    "라고요": {
+      "exact": 84,
+      "miss": 23,
+      "tail_leak": 35
+    }
+  },
+  "by_last_digit_word": {
+    "곱": {
+      "exact": 3
+    },
+    "공": {
+      "exact": 51
+    },
+    "구": {
+      "miss": 15,
+      "tail_leak": 33
+    },
+    "넷": {
+      "exact": 3
+    },
+    "사": {
+      "miss": 21,
+      "tail_leak": 36
+    },
+    "삼": {
+      "exact": 39
+    },
+    "오": {
+      "miss": 15,
+      "tail_leak": 18
+    },
+    "육": {
+      "exact": 51
+    },
+    "이": {
+      "miss": 18,
+      "tail_leak": 18
+    },
+    "일": {
+      "exact": 39
+    },
+    "칠": {
+      "exact": 45
+    },
+    "팔": {
+      "exact": 21
+    }
+  },
+  "examples": [
+    {
+      "label": "PHONE",
+      "text": "연락처는 공일공 팔공공이 일공칠사예요.",
+      "detected": [
+        "공일공 팔공공이 일공칠"
+      ],
+      "outcome": "tail_leak"
+    },
+    {
+      "label": "PHONE",
+      "text": "연락처는 공일공 팔공공이 일공칠사고요.",
+      "detected": [
+        "공일공 팔공공이 일공칠"
+      ],
+      "outcome": "tail_leak"
+    },
+    {
+      "label": "PHONE",
+      "text": "연락처는 공일공 팔공공이 일공칠사라고요.",
+      "detected": [
+        "공일공 팔공공이 일공칠"
+      ],
+      "outcome": "tail_leak"
+    },
+    {
+      "label": "ACCOUNT_NUMBER",
+      "text": "계좌는 일공삼 일공이일 일공공구예요.",
+      "detected": [
+        "일공삼 일공이일 일공공"
+      ],
+      "outcome": "tail_leak"
+    },
+    {
+      "label": "ACCOUNT_NUMBER",
+      "text": "계좌는 일공삼 일공이일 일공공구고요.",
+      "detected": [
+        "일공삼 일공이일 일공공"
+      ],
+      "outcome": "tail_leak"
+    },
+    {
+      "label": "ACCOUNT_NUMBER",
+      "text": "계좌는 일공삼 일공이일 일공공구라고요.",
+      "detected": [
+        "일공삼 일공이일 일공공"
+      ],
+      "outcome": "tail_leak"
+    },
+    {
+      "label": "RESIDENT_ID",
+      "text": "주민번호는 육칠공사일육 이삼공공공삼구예요.",
+      "detected": [
+        "육칠공사일육 이삼공공공삼"
+      ],
+      "outcome": "tail_leak"
+    },
+    {
+      "label": "RESIDENT_ID",
+      "text": "주민번호는 육칠공사일육 이삼공공공삼구고요.",
+      "detected": [
+        "육칠공사일육 이삼공공공삼"
+      ],
+      "outcome": "tail_leak"
+    },
+    {
+      "label": "RESIDENT_ID",
+      "text": "주민번호는 육칠공사일육 이삼공공공삼구라고요.",
+      "detected": [
+        "육칠공사일육 이삼공공공삼"
+      ],
+      "outcome": "tail_leak"
+    },
+    {
+      "label": "RESIDENT_ID",
+      "text": "주민번호는 칠공공오이일 일사공공공오이예요.",
+      "detected": [
+        "칠공공오이일 일사공공공오"
+      ],
+      "outcome": "tail_leak"
+    },
+    {
+      "label": "RESIDENT_ID",
+      "text": "주민번호는 칠공공오이일 일사공공공오이고요.",
+      "detected": [
+        "칠공공오이일 일사공공공오"
+      ],
+      "outcome": "tail_leak"
+    },
+    {
+      "label": "RESIDENT_ID",
+      "text": "주민번호는 칠공공오이일 일사공공공오이라고요.",
+      "detected": [
+        "칠공공오이일 일사공공공오"
+      ],
+      "outcome": "tail_leak"
+    }
+  ]
+}
