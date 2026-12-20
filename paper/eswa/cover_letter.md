@@ -17,9 +17,9 @@ The paper makes three findings that I believe are useful to readers who build or
 2. A train-fitted dictionary that appears to be the strongest rule detector falls to the regular-expression level when test quasi-identifier values are unseen, and linkage accuracy rises from 0.025 to 0.994.
 3. Purpose-specific policies, rather than detector choice, decide how many business numbers survive and how easily a customer can be linked across calls.
 
-The work fits the journal's scope on the design, testing and implementation of intelligent systems in finance and medicine, and it builds on the recent evaluation of LLM-based text anonymization published in this journal (Manzanares-Salor & Sánchez, 2026). The code, synthetic data and all aggregate results are available for review through an anonymized repository; raw third-party text is not released, in line with the data provider's terms.
+The work fits the journal's scope on the design, testing and implementation of intelligent systems in finance and medicine, and it builds on the recent evaluation of LLM-based text anonymization published in this journal (Manzanares-Salor & Sánchez, 2026). The code, synthetic data and all aggregate results are available to the editor and reviewers on request and will be released publicly upon publication; raw third-party text is not released, in line with the data provider's terms.
 
-The manuscript is not under consideration by any other journal and has not been published elsewhere. [Confirm before sending.] I have no competing interests to declare. Generative-AI use is declared in the manuscript.
+The manuscript is not under consideration by any other journal and has not been published elsewhere. I have no competing interests to declare. Generative-AI use is declared in the manuscript.
 
 Thank you for considering this submission.
 

@@ -73,7 +73,9 @@ transcripts; Named entity recognition; Re-identification risk; Large language mo
   submitted to an institutional review board; no IRB approval or exemption was sought."
 - **Data availability.** Code, synthetic corpora with gold spans and splits, all
   aggregate results with SHA-256 checksums, and the AI Hub dialogue identifier list with
-  hashes are available at [ANONYMIZED_REPO_URL]. AI Hub text cannot be redistributed;
+  hashes are available to the editor and reviewers on request during review and will be
+  released on publication (author's choice 2026-12-20: build the anonymous mirror only
+  after the desk stage). AI Hub text cannot be redistributed;
   it is available from AI Hub (https://aihub.or.kr) on application, and the repository
   scripts reproduce all reported aggregates from the original files.
 - **Generative AI.** Elsevier-format statement naming Claude Code (Anthropic) and
@@ -86,13 +88,18 @@ transcripts; Named entity recognition; Re-identification risk; Large language mo
 
 - [ ] Merge PR #6 (D61 rerun and bootstrap CIs) into main first: the paper's D61 and CI
       numbers come from that branch.
-- [ ] Replace [ANONYMIZED_REPO_URL] with an anonymous mirror (e.g. anonymous.4open.science).
+- [x] No repository link at submission (author's choice): Data availability says code and
+      aggregates are available on request. After the desk stage, build an anonymous mirror
+      (e.g. anonymous.4open.science) and swap the first Data availability sentence for its link.
       The public GitHub URL contains the author's username and the git history shows the
       author name; reviewers must not get that link.
 - [ ] Build the anonymous mirror from a branch or folder **without `paper/`** (the title
       page and cover letter there name the author), and check the mirror's file list.
-- [ ] Check AI Hub's required acknowledgement sentence for this dataset (title page has a
-      draft) and whether it may appear in the blinded manuscript.
+- [x] AI Hub attribution added to Data availability (blinded manuscript and title page) and
+      to the title-page acknowledgements, in the English form AI Hub datasets are commonly
+      cited with. aihub.or.kr was not reachable from this workspace (HTTP 403), so the
+      dataset page's own terms were not read; check them once before submission.
+- [ ] Title page: add the colleague rater's name to the acknowledgements (author will do this later).
 - [ ] Add a LICENSE file to the repository (none at main 9ea9337) so the data-
       availability statement can name the licence.
 - [ ] Blinded manuscript: no name, affiliation, acknowledgements, self-identifying
