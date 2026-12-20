@@ -164,3 +164,25 @@ python -m pytest -q
 - `artifacts/tm_stt/tm_stt_baseline_results.json`
 - `reports/tm_stt_experiment_summary.md`
 - `artifacts/expert_review_tm_stt/*.xlsx`, `tm_stt_blind_answer_key.json`, `README_EVALUATION.md`
+
+## 11. 신뢰구간 (고객 단위 부트스트랩)
+
+```powershell
+python scripts/bootstrap_tm_ci.py
+# 외부 기준선까지(기준선 환경, CPU, 수십 분):
+python scripts/bootstrap_tm_ci.py --external spacy,hf,presidio `
+  --output artifacts/tm_stt/ci/tm_bootstrap_ci_external.json `
+  --report reports/tm_bootstrap_ci_external.md
+```
+
+- 같은 코퍼스(고객 45명 × 3통화, seed 20261216)를 다시 만들고 규칙·oracle 탐지기를 다시 돌린다.
+  LLM은 `artifacts/tm_stt/llm_only/full_*.json`의 저장된 원출력을 재채점한다(새 호출 없음).
+- 통화마다 각 비율의 분자·분모(`tm_evaluation.masking_counts_by_call`)와 P3 연결 공격의 대상별
+  결과(`p3_linkage_by_target`)를 남기고, 고객을 복원추출해 분자 합/분모 합을 다시 계산한다
+  (기본 10,000회, seed 20261220, 퍼센타일 95%). F1은 2TP/(2TP+FP+FN).
+- 추정치가 정확히 0 또는 1이면 구간 폭이 0이므로 고객 1명을 관측 1개로 본 보수적
+  Clopper-Pearson 구간(`exact_cluster_bound`, 보고서의 `†`)을 쓴다. 고객 45명이면 0% 상한은 7.9%.
+- 짝지은 차이(정규식 - 정규화기 등)는 같은 재표집 고객으로 계산한다.
+- 점추정이 `artifacts/tm_stt/fix_trailing_digit/tm_stt_results_fixed.json`과 다르면 종료 코드 1.
+
+산출물: `artifacts/tm_stt/ci/tm_bootstrap_ci.json`, `reports/tm_bootstrap_ci.md`.

@@ -90,6 +90,105 @@ def mask_call(
     return masked.text
 
 
+COUNT_KEYS: tuple[str, ...] = (
+    "direct_total",
+    "direct_residual",
+    "numeral_total",
+    "numeral_residual",
+    "business_total",
+    "business_masked",
+    "business_overmasked",
+    "essential_total",
+    "essential_retained",
+    "numeric_essential_total",
+    "numeric_essential_retained",
+    "cell_total",
+    "cell_correct",
+    "required_total",
+    "required_unmasked",
+    "masked_spans",
+    "span_tp",
+    "span_fp",
+    "span_fn",
+    "locate_hits",
+    "locate_predicted",
+    "locate_gold",
+)
+
+
+def masking_counts_by_call(
+    calls: Sequence[TmCall],
+    spans_by_call: Mapping[str, Sequence[DetectedSpan]],
+    policy: PolicyProfile,
+) -> dict[str, dict[str, int]]:
+    """Per-call numerators and denominators behind :func:`evaluate_masking`.
+
+    Every rate ``evaluate_masking`` reports is a ratio of sums of these
+    counts, so the same counts support a cluster (customer) bootstrap.
+    """
+
+    return _masking_counts(calls, spans_by_call, policy)[0]
+
+
+def _masking_counts(
+    calls: Sequence[TmCall],
+    spans_by_call: Mapping[str, Sequence[DetectedSpan]],
+    policy: PolicyProfile,
+) -> tuple[dict[str, dict[str, int]], int]:
+    vault = PseudonymVault()
+    documents = calls_to_documents(calls)
+    counts: dict[str, dict[str, int]] = {}
+    for call, document in zip(calls, documents):
+        predicted = tuple(spans_by_call.get(call.call_id, ()))
+        masked = apply_policy(document, predicted, vault, set(policy.mask_labels))
+        masked_text = masked.text
+        forms = digit_forms(masked_text)
+        row = dict.fromkeys(COUNT_KEYS, 0)
+        for entity in call.entities:
+            readable = value_is_readable(masked_text, entity, forms)
+            if entity.label in DIRECT_LABELS:
+                row["direct_total"] += 1
+                row["direct_residual"] += int(readable)
+                if entity.numeral_style.startswith("korean"):
+                    row["numeral_total"] += 1
+                    row["numeral_residual"] += int(readable)
+            if entity.label in BUSINESS_LABELS:
+                row["business_total"] += 1
+                if not readable:
+                    row["business_masked"] += 1
+                    if entity.label not in policy.mask_labels:
+                        row["business_overmasked"] += 1
+            if entity.label in policy.essential_labels:
+                row["essential_total"] += 1
+                row["essential_retained"] += int(readable)
+                if entity.label in NUMERIC_BUSINESS_LABELS:
+                    row["numeric_essential_total"] += 1
+                    row["numeric_essential_retained"] += int(readable)
+            should_mask = entity.label in policy.mask_labels
+            if should_mask:
+                row["required_total"] += 1
+                row["required_unmasked"] += int(readable)
+            row["cell_total"] += 1
+            row["cell_correct"] += int((not readable) if should_mask else readable)
+        row["masked_spans"] = len([span for span in predicted if span.label in policy.mask_labels])
+        span = span_metrics([document], {call.call_id: predicted})
+        row["span_tp"] = int(span["true_positive"])
+        row["span_fp"] = int(span["false_positive"])
+        row["span_fn"] = int(span["false_negative"])
+        hits, n_predicted, gold = _locate_counts(call, predicted)
+        row["locate_hits"] = hits
+        row["locate_predicted"] = n_predicted
+        row["locate_gold"] = gold
+        if call.call_id in counts:
+            raise ValueError(f"duplicate call_id {call.call_id}")
+        counts[call.call_id] = row
+    return counts, vault.size
+
+
+def _ratio(numerator: int, denominator: int, empty=0.0):
+    return numerator / denominator if denominator else empty
+
+
 def evaluate_masking(
     calls: Sequence[TmCall],
     spans_by_call: Mapping[str, Sequence[DetectedSpan]],
@@ -97,140 +196,126 @@ def evaluate_masking(
 ) -> dict[str, float | int]:
     """Privacy/utility metrics of one detector under one policy."""
 
-    vault = PseudonymVault()
-    documents = calls_to_documents(calls)
-    predictions = {call.call_id: tuple(spans_by_call.get(call.call_id, ())) for call in calls}
-    masked_texts: dict[str, str] = {}
-    for call, document in zip(calls, documents):
-        masked = apply_policy(document, predictions[call.call_id], vault, set(policy.mask_labels))
-        masked_texts[call.call_id] = masked.text
-
-    direct_total = direct_residual = numeral_total = numeral_residual = 0
-    business_total = business_overmasked = business_masked = 0
-    essential_total = essential_retained = 0
-    numeric_essential_total = numeric_essential_retained = 0
-    cell_total = cell_correct = 0
-    required_total = required_unmasked = 0
-    masked_span_total = 0
-
-    for call in calls:
-        masked_text = masked_texts[call.call_id]
-        forms = digit_forms(masked_text)
-        for entity in call.entities:
-            readable = value_is_readable(masked_text, entity, forms)
-            if entity.label in DIRECT_LABELS:
-                direct_total += 1
-                direct_residual += int(readable)
-                if entity.numeral_style.startswith("korean"):
-                    numeral_total += 1
-                    numeral_residual += int(readable)
-            if entity.label in BUSINESS_LABELS:
-                business_total += 1
-                if not readable:
-                    business_masked += 1
-                    if entity.label not in policy.mask_labels:
-                        business_overmasked += 1
-            if entity.label in policy.essential_labels:
-                essential_total += 1
-                essential_retained += int(readable)
-                if entity.label in NUMERIC_BUSINESS_LABELS:
-                    numeric_essential_total += 1
-                    numeric_essential_retained += int(readable)
-            should_mask = entity.label in policy.mask_labels
-            if should_mask:
-                required_total += 1
-                required_unmasked += int(readable)
-            cell_total += 1
-            cell_correct += int((not readable) if should_mask else readable)
-        masked_span_total += len(
-            [span for span in predictions[call.call_id] if span.label in policy.mask_labels]
-        )
-
-    span = span_metrics(documents, predictions)
-    locate = _locate_metrics(calls, predictions)
+    per_call, vault_size = _masking_counts(calls, spans_by_call, policy)
+    total = dict.fromkeys(COUNT_KEYS, 0)
+    for row in per_call.values():
+        for key in COUNT_KEYS:
+            total[key] += row[key]
+    span_precision = _ratio(total["span_tp"], total["span_tp"] + total["span_fp"])
+    span_recall = _ratio(total["span_tp"], total["span_tp"] + total["span_fn"])
+    locate_precision = _ratio(total["locate_hits"], total["locate_predicted"])
+    locate_recall = _ratio(total["locate_hits"], total["locate_gold"])
     return {
         "calls": len(calls),
-        "masked_spans_applied": masked_span_total,
-        "direct_identifier_occurrences": direct_total,
-        "direct_identifier_residual_rate": (
-            direct_residual / direct_total if direct_total else 0.0
-        ),
-        "korean_numeral_identifier_occurrences": numeral_total,
-        "korean_numeral_residual_rate": (
-            numeral_residual / numeral_total if numeral_total else 0.0
-        ),
-        "business_span_occurrences": business_total,
-        "business_masked_rate": business_masked / business_total if business_total else 0.0,
+        "masked_spans_applied": total["masked_spans"],
+        "direct_identifier_occurrences": total["direct_total"],
+        "direct_identifier_residual_rate": _ratio(total["direct_residual"], total["direct_total"]),
+        "korean_numeral_identifier_occurrences": total["numeral_total"],
+        "korean_numeral_residual_rate": _ratio(total["numeral_residual"], total["numeral_total"]),
+        "business_span_occurrences": total["business_total"],
+        "business_masked_rate": _ratio(total["business_masked"], total["business_total"]),
         "business_retention_rate": (
-            1 - business_masked / business_total if business_total else 0.0
+            1 - total["business_masked"] / total["business_total"] if total["business_total"] else 0.0
         ),
-        "business_overmask_rate": (
-            business_overmasked / business_total if business_total else 0.0
+        "business_overmask_rate": _ratio(total["business_overmasked"], total["business_total"]),
+        "required_unmasked_rate": _ratio(total["required_unmasked"], total["required_total"]),
+        "required_masking_occurrences": total["required_total"],
+        "numeric_essential_retention_rate": _ratio(
+            total["numeric_essential_retained"], total["numeric_essential_total"], None
         ),
-        "required_unmasked_rate": (
-            required_unmasked / required_total if required_total else 0.0
+        "essential_span_occurrences": total["essential_total"],
+        "essential_retention_rate": _ratio(total["essential_retained"], total["essential_total"]),
+        "cell_accuracy": _ratio(total["cell_correct"], total["cell_total"]),
+        "span_precision": span_precision,
+        "span_recall": span_recall,
+        "span_f1": (
+            2 * span_precision * span_recall / (span_precision + span_recall)
+            if span_precision + span_recall
+            else 0.0
         ),
-        "required_masking_occurrences": required_total,
-        "numeric_essential_retention_rate": (
-            numeric_essential_retained / numeric_essential_total
-            if numeric_essential_total
-            else None
+        "locate_precision": locate_precision,
+        "locate_recall": locate_recall,
+        "locate_f1": (
+            2 * locate_precision * locate_recall / (locate_precision + locate_recall)
+            if locate_precision + locate_recall
+            else 0.0
         ),
-        "essential_span_occurrences": essential_total,
-        "essential_retention_rate": (
-            essential_retained / essential_total if essential_total else 0.0
-        ),
-        "cell_accuracy": cell_correct / cell_total if cell_total else 0.0,
-        "span_precision": span["micro_precision"],
-        "span_recall": span["micro_recall"],
-        "span_f1": span["micro_f1"],
-        "locate_precision": locate["precision"],
-        "locate_recall": locate["recall"],
-        "locate_f1": locate["f1"],
-        "span_true_positive": int(span["true_positive"]),
-        "span_false_positive": int(span["false_positive"]),
-        "span_false_negative": int(span["false_negative"]),
-        "vault_entries": vault.size,
+        "span_true_positive": total["span_tp"],
+        "span_false_positive": total["span_fp"],
+        "span_false_negative": total["span_fn"],
+        "vault_entries": vault_size,
     }
 
 
-def _locate_metrics(
-    calls: Sequence[TmCall],
-    predictions: Mapping[str, Sequence[DetectedSpan]],
-) -> dict[str, float]:
-    """Span detection ignoring labels (are the right character ranges found?).
+def _locate_counts(call: TmCall, spans: Sequence[DetectedSpan]) -> tuple[int, int, int]:
+    """(hits, predicted, gold) for label-free span location in one call."""
 
-    Rule systems often locate the right phrase and attach the wrong business
-    label; separating location from labelling keeps the detector comparison
-    honest.
+    hits = gold = 0
+    used: set[int] = set()
+    for entity in call.entities:
+        gold += 1
+        match_index = None
+        for index, span in enumerate(spans):
+            if index in used:
+                continue
+            overlap = min(span.end, entity.end) - max(span.start, entity.start)
+            longest = max(span.end - span.start, entity.end - entity.start)
+            if overlap > 0 and overlap / longest >= 0.5:
+                match_index = index
+                break
+        if match_index is not None:
+            used.add(match_index)
+            hits += 1
+    return hits, len(spans), gold
+
+
+def p3_linkage_by_target(
+    calls: Sequence[TmCall],
+    spans_by_call: Mapping[str, Sequence[DetectedSpan]],
+    policy: PolicyProfile,
+    *,
+    top_k: int = 5,
+) -> tuple[dict[str, dict[str, float]], float]:
+    """Per-target outcome of the P3 profile-linkage attack.
+
+    Returns ``({call_id: {customer_id, top1, topk, reciprocal_rank}},
+    candidate_count)``.  Document-level top-1/top-k/MRR are means of these.
     """
 
-    hits = predicted = gold = 0
-    for call in calls:
-        spans = tuple(predictions.get(call.call_id, ()))
-        used: set[int] = set()
-        for entity in call.entities:
-            gold += 1
-            match_index = None
-            for index, span in enumerate(spans):
-                if index in used:
-                    continue
-                overlap = min(span.end, entity.end) - max(span.start, entity.start)
-                longest = max(span.end - span.start, entity.end - entity.start)
-                if overlap > 0 and overlap / longest >= 0.5:
-                    match_index = index
-                    break
-            if match_index is not None:
-                used.add(match_index)
-                hits += 1
-        predicted += len(spans)
-    precision = hits / predicted if predicted else 0.0
-    recall = hits / gold if gold else 0.0
-    return {
-        "precision": precision,
-        "recall": recall,
-        "f1": 2 * precision * recall / (precision + recall) if precision + recall else 0.0,
-    }
+    vault = PseudonymVault()
+    target_calls = [call for call in calls if call.purpose == "P3"]
+    if not target_calls:
+        return {}, 0.0
+    documents = calls_to_documents(target_calls)
+    target_ids = {call.call_id for call in target_calls}
+    profile_calls = [call for call in calls if call.call_id not in target_ids]
+    masked = []
+    for call, document in zip(target_calls, documents):
+        result = apply_policy(
+            document,
+            tuple(spans_by_call.get(call.call_id, ())),
+            vault,
+            set(policy.mask_labels),
+        )
+        masked.append(masked_to_document(call, result.text))
+    metrics, predictions = evaluate_linkage(
+        documents,
+        masked,
+        profile_documents=calls_to_documents(profile_calls),
+        labels=PROFILE_LABELS,
+        top_k=top_k,
+    )
+    by_target: dict[str, dict[str, float]] = {}
+    for call, prediction in zip(target_calls, predictions):
+        ranked = prediction.ranked_subject_ids
+        truth = prediction.true_subject_id
+        by_target[call.call_id] = {
+            "customer_id": call.customer_id,
+            "top1": float(ranked[:1] == (truth,)),
+            "topk": float(truth in ranked[:top_k]),
+            "reciprocal_rank": 1.0 / (ranked.index(truth) + 1) if truth in ranked else 0.0,
+        }
+    return by_target, metrics["candidate_subjects"]
 
 
 def evaluate_p3_linkage(
@@ -245,38 +330,20 @@ def evaluate_p3_linkage(
     left in the target transcript lets the attacker link it back.
     """
 
-    vault = PseudonymVault()
-    target_calls = [call for call in calls if call.purpose == "P3"]
-    if not target_calls:
+    by_target, candidates = p3_linkage_by_target(calls, spans_by_call, policy)
+    if not by_target:
         return {
             "document_top1_accuracy": 0.0,
             "document_topk_accuracy": 0.0,
             "document_mrr": 0.0,
             "candidates": 0.0,
         }
-    documents = calls_to_documents(target_calls)
-    profile_calls = [call for call in calls if call.call_id not in {c.call_id for c in target_calls}]
-    masked = []
-    for call, document in zip(target_calls, documents):
-        result = apply_policy(
-            document,
-            tuple(spans_by_call.get(call.call_id, ())),
-            vault,
-            set(policy.mask_labels),
-        )
-        masked.append(masked_to_document(call, result.text))
-    metrics, _ = evaluate_linkage(
-        documents,
-        masked,
-        profile_documents=calls_to_documents(profile_calls),
-        labels=PROFILE_LABELS,
-        top_k=5,
-    )
+    n = len(by_target)
     return {
-        "document_top1_accuracy": metrics["document_top1_accuracy"],
-        "document_topk_accuracy": metrics["document_topk_accuracy"],
-        "document_mrr": metrics["document_mrr"],
-        "candidates": metrics["candidate_subjects"],
+        "document_top1_accuracy": sum(item["top1"] for item in by_target.values()) / n,
+        "document_topk_accuracy": sum(item["topk"] for item in by_target.values()) / n,
+        "document_mrr": sum(item["reciprocal_rank"] for item in by_target.values()) / n,
+        "candidates": candidates,
     }
 
 

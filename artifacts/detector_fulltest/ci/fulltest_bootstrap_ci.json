@@ -1,0 +1,1353 @@
+{
+  "manifest": {
+    "name": "detector-fulltest-bootstrap-ci",
+    "cluster": "test subject",
+    "dataset": {
+      "subjects": 200,
+      "docs_per_subject": 10,
+      "seed": 20261205,
+      "split_seed": 20261205,
+      "stages": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "note": "합성 데이터만 사용. 새 LLM 호출 없음. LLM 스팬은 저장된 체크포인트에서 읽음."
+  },
+  "stages": {
+    "0": {
+      "evaluated_documents": {
+        "rule_regex_direct": 400,
+        "rule_train_dictionary_direct": 400,
+        "rule_train_dictionary_context": 400,
+        "llm_llama3.1:8b_context": 394,
+        "llm_llama3.1:8b_blind": 400
+      },
+      "bootstrap": {
+        "method": "cluster percentile bootstrap",
+        "confidence": 0.95,
+        "replicates": 10000,
+        "seed": 20261220,
+        "clusters": 40,
+        "metrics": {
+          "rule_regex_direct|span_f1": {
+            "estimate": 0.7,
+            "lower": 0.7,
+            "upper": 0.7,
+            "numerator": 5600.0,
+            "denominator": 8000.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_regex_direct|span_recall": {
+            "estimate": 0.5384615384615384,
+            "lower": 0.5384615384615384,
+            "upper": 0.5384615384615384,
+            "numerator": 2800.0,
+            "denominator": 5200.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_regex_direct|direct_residual": {
+            "estimate": 0.25,
+            "lower": 0.25,
+            "upper": 0.25,
+            "numerator": 800.0,
+            "denominator": 3200.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_regex_direct|all_entity_removal": {
+            "estimate": 0.46153846153846156,
+            "lower": 0.46153846153846156,
+            "upper": 0.46153846153846156,
+            "numerator": 2400.0,
+            "denominator": 5200.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_regex_direct|linkage_top1": {
+            "estimate": 0.9775,
+            "lower": 0.9575,
+            "upper": 0.9925,
+            "numerator": 391.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_regex_direct|linkage_top5": {
+            "estimate": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "numerator": 400.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0,
+            "exact_cluster_bound": {
+              "lower": 0.9119026971211976,
+              "upper": 1.0,
+              "n_clusters": 40
+            }
+          },
+          "rule_train_dictionary_direct|span_f1": {
+            "estimate": 0.9166666666666666,
+            "lower": 0.9166666666666666,
+            "upper": 0.9166666666666666,
+            "numerator": 8800.0,
+            "denominator": 9600.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_direct|span_recall": {
+            "estimate": 0.8461538461538461,
+            "lower": 0.8461538461538461,
+            "upper": 0.8461538461538461,
+            "numerator": 4400.0,
+            "denominator": 5200.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_direct|direct_residual": {
+            "estimate": 0.25,
+            "lower": 0.25,
+            "upper": 0.25,
+            "numerator": 800.0,
+            "denominator": 3200.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_direct|all_entity_removal": {
+            "estimate": 0.46153846153846156,
+            "lower": 0.46153846153846156,
+            "upper": 0.46153846153846156,
+            "numerator": 2400.0,
+            "denominator": 5200.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_direct|linkage_top1": {
+            "estimate": 0.9775,
+            "lower": 0.9575,
+            "upper": 0.9925,
+            "numerator": 391.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_direct|linkage_top5": {
+            "estimate": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "numerator": 400.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0,
+            "exact_cluster_bound": {
+              "lower": 0.9119026971211976,
+              "upper": 1.0,
+              "n_clusters": 40
+            }
+          },
+          "rule_train_dictionary_context|span_f1": {
+            "estimate": 0.9166666666666666,
+            "lower": 0.9166666666666666,
+            "upper": 0.9166666666666666,
+            "numerator": 8800.0,
+            "denominator": 9600.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_context|span_recall": {
+            "estimate": 0.8461538461538461,
+            "lower": 0.8461538461538461,
+            "upper": 0.8461538461538461,
+            "numerator": 4400.0,
+            "denominator": 5200.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_context|direct_residual": {
+            "estimate": 0.25,
+            "lower": 0.25,
+            "upper": 0.25,
+            "numerator": 800.0,
+            "denominator": 3200.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_context|all_entity_removal": {
+            "estimate": 0.8461538461538461,
+            "lower": 0.8461538461538461,
+            "upper": 0.8461538461538461,
+            "numerator": 4400.0,
+            "denominator": 5200.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_context|linkage_top1": {
+            "estimate": 0.025,
+            "lower": 0.0,
+            "upper": 0.075,
+            "numerator": 10.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_context|linkage_top5": {
+            "estimate": 0.125,
+            "lower": 0.025,
+            "upper": 0.225,
+            "numerator": 50.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|span_f1": {
+            "estimate": 0.9152924306053467,
+            "lower": 0.9095045671593697,
+            "upper": 0.9210872633941912,
+            "numerator": 8936.0,
+            "denominator": 9763.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|span_recall": {
+            "estimate": 0.8733385457388585,
+            "lower": 0.8655660377358491,
+            "upper": 0.881155486622722,
+            "numerator": 4468.0,
+            "denominator": 5116.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|direct_residual": {
+            "estimate": 0.07392131979695432,
+            "lower": 0.06598984771573604,
+            "upper": 0.08184143222506395,
+            "numerator": 233.0,
+            "denominator": 3152.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|all_entity_removal": {
+            "estimate": 0.8950351837372947,
+            "lower": 0.8861598440545809,
+            "upper": 0.904292343387471,
+            "numerator": 4579.0,
+            "denominator": 5116.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|linkage_top1": {
+            "estimate": 0.22588832487309646,
+            "lower": 0.15656565656565657,
+            "upper": 0.3020304568527919,
+            "numerator": 89.0,
+            "denominator": 394.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|linkage_top5": {
+            "estimate": 0.5304568527918782,
+            "lower": 0.4370179948586118,
+            "upper": 0.6243654822335025,
+            "numerator": 209.0,
+            "denominator": 394.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|span_f1": {
+            "estimate": 0.7140214576396596,
+            "lower": 0.7090706595718351,
+            "upper": 0.719294375807205,
+            "numerator": 5790.0,
+            "denominator": 8109.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|span_recall": {
+            "estimate": 0.5567307692307693,
+            "lower": 0.5503846153846154,
+            "upper": 0.5636538461538462,
+            "numerator": 2895.0,
+            "denominator": 5200.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|direct_residual": {
+            "estimate": 0.0953125,
+            "lower": 0.0840625,
+            "upper": 0.105625,
+            "numerator": 305.0,
+            "denominator": 3200.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|all_entity_removal": {
+            "estimate": 0.5590384615384615,
+            "lower": 0.5517307692307692,
+            "upper": 0.5671153846153846,
+            "numerator": 2907.0,
+            "denominator": 5200.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|linkage_top1": {
+            "estimate": 0.97,
+            "lower": 0.9475,
+            "upper": 0.99,
+            "numerator": 388.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|linkage_top5": {
+            "estimate": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "numerator": 400.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0,
+            "exact_cluster_bound": {
+              "lower": 0.9119026971211976,
+              "upper": 1.0,
+              "n_clusters": 40
+            }
+          }
+        },
+        "contrasts": {
+          "span_f1: llm_llama3.1:8b_context - rule_train_dictionary_context": {
+            "a": "llm_llama3.1:8b_context|span_f1",
+            "b": "rule_train_dictionary_context|span_f1",
+            "estimate": -0.0013742360613199223,
+            "lower": -0.007162099507296927,
+            "upper": 0.0044205967275245716,
+            "undefined_replicates": 0,
+            "excludes_zero": false
+          },
+          "direct_residual: llm_llama3.1:8b_context - rule_train_dictionary_context": {
+            "a": "llm_llama3.1:8b_context|direct_residual",
+            "b": "rule_train_dictionary_context|direct_residual",
+            "estimate": -0.17607868020304568,
+            "lower": -0.18401015228426396,
+            "upper": -0.16815856777493604,
+            "undefined_replicates": 0,
+            "excludes_zero": true
+          },
+          "linkage_top1: llm_llama3.1:8b_context - rule_train_dictionary_context": {
+            "a": "llm_llama3.1:8b_context|linkage_top1",
+            "b": "rule_train_dictionary_context|linkage_top1",
+            "estimate": 0.20088832487309646,
+            "lower": 0.1395929849643385,
+            "upper": 0.2653080847723705,
+            "undefined_replicates": 0,
+            "excludes_zero": true
+          }
+        }
+      }
+    },
+    "1": {
+      "evaluated_documents": {
+        "rule_regex_direct": 400,
+        "rule_train_dictionary_direct": 400,
+        "rule_train_dictionary_context": 400,
+        "llm_llama3.1:8b_context": 390,
+        "llm_llama3.1:8b_blind": 398
+      },
+      "bootstrap": {
+        "method": "cluster percentile bootstrap",
+        "confidence": 0.95,
+        "replicates": 10000,
+        "seed": 20261220,
+        "clusters": 40,
+        "metrics": {
+          "rule_regex_direct|span_f1": {
+            "estimate": 0.6545831175556707,
+            "lower": 0.6521513737687922,
+            "upper": 0.6570023297954958,
+            "numerator": 5056.0,
+            "denominator": 7724.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_regex_direct|span_recall": {
+            "estimate": 0.4865280985373364,
+            "lower": 0.48384615384615387,
+            "upper": 0.4892058596761758,
+            "numerator": 2528.0,
+            "denominator": 5196.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_regex_direct|direct_residual": {
+            "estimate": 0.335,
+            "lower": 0.33125,
+            "upper": 0.33875,
+            "numerator": 1072.0,
+            "denominator": 3200.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_regex_direct|all_entity_removal": {
+            "estimate": 0.4095458044649731,
+            "lower": 0.40692307692307694,
+            "upper": 0.4121048573631457,
+            "numerator": 2128.0,
+            "denominator": 5196.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_regex_direct|linkage_top1": {
+            "estimate": 0.9825,
+            "lower": 0.9675,
+            "upper": 0.995,
+            "numerator": 393.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_regex_direct|linkage_top5": {
+            "estimate": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "numerator": 400.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0,
+            "exact_cluster_bound": {
+              "lower": 0.9119026971211976,
+              "upper": 1.0,
+              "n_clusters": 40
+            }
+          },
+          "rule_train_dictionary_direct|span_f1": {
+            "estimate": 0.8849785407725322,
+            "lower": 0.8835261242176137,
+            "upper": 0.8863393893544781,
+            "numerator": 8248.0,
+            "denominator": 9320.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_direct|span_recall": {
+            "estimate": 0.7936874518860662,
+            "lower": 0.791354050808109,
+            "upper": 0.7958792659836186,
+            "numerator": 4124.0,
+            "denominator": 5196.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_direct|direct_residual": {
+            "estimate": 0.335,
+            "lower": 0.33125,
+            "upper": 0.33875,
+            "numerator": 1072.0,
+            "denominator": 3200.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_direct|all_entity_removal": {
+            "estimate": 0.4095458044649731,
+            "lower": 0.40692307692307694,
+            "upper": 0.4121048573631457,
+            "numerator": 2128.0,
+            "denominator": 5196.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_direct|linkage_top1": {
+            "estimate": 0.9825,
+            "lower": 0.9675,
+            "upper": 0.995,
+            "numerator": 393.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_direct|linkage_top5": {
+            "estimate": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "numerator": 400.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0,
+            "exact_cluster_bound": {
+              "lower": 0.9119026971211976,
+              "upper": 1.0,
+              "n_clusters": 40
+            }
+          },
+          "rule_train_dictionary_context|span_f1": {
+            "estimate": 0.8849785407725322,
+            "lower": 0.8835261242176137,
+            "upper": 0.8863393893544781,
+            "numerator": 8248.0,
+            "denominator": 9320.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_context|span_recall": {
+            "estimate": 0.7936874518860662,
+            "lower": 0.791354050808109,
+            "upper": 0.7958792659836186,
+            "numerator": 4124.0,
+            "denominator": 5196.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_context|direct_residual": {
+            "estimate": 0.335,
+            "lower": 0.33125,
+            "upper": 0.33875,
+            "numerator": 1072.0,
+            "denominator": 3200.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_context|all_entity_removal": {
+            "estimate": 0.7936874518860662,
+            "lower": 0.791354050808109,
+            "upper": 0.7958792659836186,
+            "numerator": 4124.0,
+            "denominator": 5196.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_context|linkage_top1": {
+            "estimate": 0.025,
+            "lower": 0.0,
+            "upper": 0.075,
+            "numerator": 10.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_context|linkage_top5": {
+            "estimate": 0.125,
+            "lower": 0.025,
+            "upper": 0.225,
+            "numerator": 50.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|span_f1": {
+            "estimate": 0.9078796710731758,
+            "lower": 0.9005684615451153,
+            "upper": 0.915053122514931,
+            "numerator": 8722.0,
+            "denominator": 9607.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|span_recall": {
+            "estimate": 0.8610069101678184,
+            "lower": 0.850965829060925,
+            "upper": 0.8708349867266502,
+            "numerator": 4361.0,
+            "denominator": 5065.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|direct_residual": {
+            "estimate": 0.09230769230769231,
+            "lower": 0.08269720101781171,
+            "upper": 0.10200777202072539,
+            "numerator": 288.0,
+            "denominator": 3120.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|all_entity_removal": {
+            "estimate": 0.8858835143139191,
+            "lower": 0.8755033872339341,
+            "upper": 0.8961581469059459,
+            "numerator": 4487.0,
+            "denominator": 5065.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|linkage_top1": {
+            "estimate": 0.2128205128205128,
+            "lower": 0.1432225063938619,
+            "upper": 0.29081864564007415,
+            "numerator": 83.0,
+            "denominator": 390.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|linkage_top5": {
+            "estimate": 0.5076923076923077,
+            "lower": 0.40920425482445943,
+            "upper": 0.6062176165803109,
+            "numerator": 198.0,
+            "denominator": 390.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|span_f1": {
+            "estimate": 0.7130974549968964,
+            "lower": 0.7086241276171485,
+            "upper": 0.7177210506844247,
+            "numerator": 5744.0,
+            "denominator": 8055.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|span_recall": {
+            "estimate": 0.5554051440727132,
+            "lower": 0.5498835290262535,
+            "upper": 0.5611261087543387,
+            "numerator": 2872.0,
+            "denominator": 5171.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|direct_residual": {
+            "estimate": 0.09798994974874371,
+            "lower": 0.0888819095477387,
+            "upper": 0.10678391959798995,
+            "numerator": 312.0,
+            "denominator": 3184.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|all_entity_removal": {
+            "estimate": 0.5575323921871979,
+            "lower": 0.551704105344694,
+            "upper": 0.5635028030156582,
+            "numerator": 2883.0,
+            "denominator": 5171.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|linkage_top1": {
+            "estimate": 0.9824120603015075,
+            "lower": 0.9673366834170855,
+            "upper": 0.9949748743718593,
+            "numerator": 391.0,
+            "denominator": 398.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|linkage_top5": {
+            "estimate": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "numerator": 398.0,
+            "denominator": 398.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0,
+            "exact_cluster_bound": {
+              "lower": 0.9119026971211976,
+              "upper": 1.0,
+              "n_clusters": 40
+            }
+          }
+        },
+        "contrasts": {
+          "span_f1: llm_llama3.1:8b_context - rule_train_dictionary_context": {
+            "a": "llm_llama3.1:8b_context|span_f1",
+            "b": "rule_train_dictionary_context|span_f1",
+            "estimate": 0.022901130300643557,
+            "lower": 0.015698695144060155,
+            "upper": 0.029990618256691432,
+            "undefined_replicates": 0,
+            "excludes_zero": true
+          },
+          "direct_residual: llm_llama3.1:8b_context - rule_train_dictionary_context": {
+            "a": "llm_llama3.1:8b_context|direct_residual",
+            "b": "rule_train_dictionary_context|direct_residual",
+            "estimate": -0.2426923076923077,
+            "lower": -0.2526979422306897,
+            "upper": -0.23252884329560322,
+            "undefined_replicates": 0,
+            "excludes_zero": true
+          },
+          "linkage_top1: llm_llama3.1:8b_context - rule_train_dictionary_context": {
+            "a": "llm_llama3.1:8b_context|linkage_top1",
+            "b": "rule_train_dictionary_context|linkage_top1",
+            "estimate": 0.18782051282051282,
+            "lower": 0.1282051282051282,
+            "upper": 0.2538860103626943,
+            "undefined_replicates": 0,
+            "excludes_zero": true
+          }
+        }
+      }
+    },
+    "2": {
+      "evaluated_documents": {
+        "rule_regex_direct": 400,
+        "rule_train_dictionary_direct": 400,
+        "rule_train_dictionary_context": 400,
+        "llm_llama3.1:8b_context": 386,
+        "llm_llama3.1:8b_blind": 399
+      },
+      "bootstrap": {
+        "method": "cluster percentile bootstrap",
+        "confidence": 0.95,
+        "replicates": 10000,
+        "seed": 20261220,
+        "clusters": 40,
+        "metrics": {
+          "rule_regex_direct|span_f1": {
+            "estimate": 0.6510430079835179,
+            "lower": 0.6486904915494774,
+            "upper": 0.6532921810699589,
+            "numerator": 5056.0,
+            "denominator": 7766.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_regex_direct|span_recall": {
+            "estimate": 0.482626956853761,
+            "lower": 0.480045827763987,
+            "upper": 0.4851031321619557,
+            "numerator": 2528.0,
+            "denominator": 5238.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_regex_direct|direct_residual": {
+            "estimate": 0.335,
+            "lower": 0.33125,
+            "upper": 0.33875,
+            "numerator": 1072.0,
+            "denominator": 3200.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_regex_direct|all_entity_removal": {
+            "estimate": 0.4062619320351279,
+            "lower": 0.40373617994662603,
+            "upper": 0.4087089381207028,
+            "numerator": 2128.0,
+            "denominator": 5238.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_regex_direct|linkage_top1": {
+            "estimate": 0.9725,
+            "lower": 0.9525,
+            "upper": 0.99,
+            "numerator": 389.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_regex_direct|linkage_top5": {
+            "estimate": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "numerator": 400.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0,
+            "exact_cluster_bound": {
+              "lower": 0.9119026971211976,
+              "upper": 1.0,
+              "n_clusters": 40
+            }
+          },
+          "rule_train_dictionary_direct|span_f1": {
+            "estimate": 0.8860059549128031,
+            "lower": 0.8845580404685836,
+            "upper": 0.8874017420862546,
+            "numerator": 8332.0,
+            "denominator": 9404.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_direct|span_recall": {
+            "estimate": 0.7953417334860634,
+            "lower": 0.7930112659919801,
+            "upper": 0.7975940423906817,
+            "numerator": 4166.0,
+            "denominator": 5238.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_direct|direct_residual": {
+            "estimate": 0.335,
+            "lower": 0.33125,
+            "upper": 0.33875,
+            "numerator": 1072.0,
+            "denominator": 3200.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_direct|all_entity_removal": {
+            "estimate": 0.4062619320351279,
+            "lower": 0.40373617994662603,
+            "upper": 0.4087089381207028,
+            "numerator": 2128.0,
+            "denominator": 5238.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_direct|linkage_top1": {
+            "estimate": 0.9725,
+            "lower": 0.9525,
+            "upper": 0.99,
+            "numerator": 389.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_direct|linkage_top5": {
+            "estimate": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "numerator": 400.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0,
+            "exact_cluster_bound": {
+              "lower": 0.9119026971211976,
+              "upper": 1.0,
+              "n_clusters": 40
+            }
+          },
+          "rule_train_dictionary_context|span_f1": {
+            "estimate": 0.8860059549128031,
+            "lower": 0.8845580404685836,
+            "upper": 0.8874017420862546,
+            "numerator": 8332.0,
+            "denominator": 9404.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_context|span_recall": {
+            "estimate": 0.7953417334860634,
+            "lower": 0.7930112659919801,
+            "upper": 0.7975940423906817,
+            "numerator": 4166.0,
+            "denominator": 5238.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_context|direct_residual": {
+            "estimate": 0.335,
+            "lower": 0.33125,
+            "upper": 0.33875,
+            "numerator": 1072.0,
+            "denominator": 3200.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_context|all_entity_removal": {
+            "estimate": 0.7953417334860634,
+            "lower": 0.7930112659919801,
+            "upper": 0.7975940423906817,
+            "numerator": 4166.0,
+            "denominator": 5238.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_context|linkage_top1": {
+            "estimate": 0.025,
+            "lower": 0.0,
+            "upper": 0.075,
+            "numerator": 10.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_context|linkage_top5": {
+            "estimate": 0.125,
+            "lower": 0.025,
+            "upper": 0.225,
+            "numerator": 50.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|span_f1": {
+            "estimate": 0.9085219568165224,
+            "lower": 0.9014643786225186,
+            "upper": 0.9151592638931323,
+            "numerator": 8710.0,
+            "denominator": 9587.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|span_recall": {
+            "estimate": 0.8620348376880443,
+            "lower": 0.8512594844943148,
+            "upper": 0.8721094369839987,
+            "numerator": 4355.0,
+            "denominator": 5052.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|direct_residual": {
+            "estimate": 0.08257772020725389,
+            "lower": 0.07356770833333333,
+            "upper": 0.09181701030927836,
+            "numerator": 255.0,
+            "denominator": 3088.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|all_entity_removal": {
+            "estimate": 0.8891528107680127,
+            "lower": 0.8773944834907387,
+            "upper": 0.9005033396483539,
+            "numerator": 4492.0,
+            "denominator": 5052.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|linkage_top1": {
+            "estimate": 0.22797927461139897,
+            "lower": 0.15789473684210525,
+            "upper": 0.30749354005167956,
+            "numerator": 88.0,
+            "denominator": 386.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|linkage_top5": {
+            "estimate": 0.538860103626943,
+            "lower": 0.44010156250000004,
+            "upper": 0.6366037058032535,
+            "numerator": 208.0,
+            "denominator": 386.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|span_f1": {
+            "estimate": 0.7047619047619048,
+            "lower": 0.6998514023676758,
+            "upper": 0.7098598475534792,
+            "numerator": 5698.0,
+            "denominator": 8085.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|span_recall": {
+            "estimate": 0.5452631578947369,
+            "lower": 0.5395060954300523,
+            "upper": 0.5513193217433155,
+            "numerator": 2849.0,
+            "denominator": 5225.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|direct_residual": {
+            "estimate": 0.1074561403508772,
+            "lower": 0.09774436090225563,
+            "upper": 0.1165625,
+            "numerator": 343.0,
+            "denominator": 3192.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|all_entity_removal": {
+            "estimate": 0.5469856459330144,
+            "lower": 0.5410462008400153,
+            "upper": 0.5530855796879179,
+            "numerator": 2858.0,
+            "denominator": 5225.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|linkage_top1": {
+            "estimate": 0.9674185463659147,
+            "lower": 0.945,
+            "upper": 0.9874055415617129,
+            "numerator": 386.0,
+            "denominator": 399.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|linkage_top5": {
+            "estimate": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "numerator": 399.0,
+            "denominator": 399.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0,
+            "exact_cluster_bound": {
+              "lower": 0.9119026971211976,
+              "upper": 1.0,
+              "n_clusters": 40
+            }
+          }
+        },
+        "contrasts": {
+          "span_f1: llm_llama3.1:8b_context - rule_train_dictionary_context": {
+            "a": "llm_llama3.1:8b_context|span_f1",
+            "b": "rule_train_dictionary_context|span_f1",
+            "estimate": 0.022516001903719274,
+            "lower": 0.015900666686608396,
+            "upper": 0.02871923424863364,
+            "undefined_replicates": 0,
+            "excludes_zero": true
+          },
+          "direct_residual: llm_llama3.1:8b_context - rule_train_dictionary_context": {
+            "a": "llm_llama3.1:8b_context|direct_residual",
+            "b": "rule_train_dictionary_context|direct_residual",
+            "estimate": -0.2524222797927461,
+            "lower": -0.2616865009877874,
+            "upper": -0.2428896103896104,
+            "undefined_replicates": 0,
+            "excludes_zero": true
+          },
+          "linkage_top1: llm_llama3.1:8b_context - rule_train_dictionary_context": {
+            "a": "llm_llama3.1:8b_context|linkage_top1",
+            "b": "rule_train_dictionary_context|linkage_top1",
+            "estimate": 0.20297927461139897,
+            "lower": 0.1407202322883434,
+            "upper": 0.26958762886597937,
+            "undefined_replicates": 0,
+            "excludes_zero": true
+          }
+        }
+      }
+    },
+    "3": {
+      "evaluated_documents": {
+        "rule_regex_direct": 400,
+        "rule_train_dictionary_direct": 400,
+        "rule_train_dictionary_context": 400,
+        "llm_llama3.1:8b_context": 389,
+        "llm_llama3.1:8b_blind": 398
+      },
+      "bootstrap": {
+        "method": "cluster percentile bootstrap",
+        "confidence": 0.95,
+        "replicates": 10000,
+        "seed": 20261220,
+        "clusters": 40,
+        "metrics": {
+          "rule_regex_direct|span_f1": {
+            "estimate": 0.650875386199794,
+            "lower": 0.6487880350696236,
+            "upper": 0.6529562982005142,
+            "numerator": 5056.0,
+            "denominator": 7768.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_regex_direct|span_recall": {
+            "estimate": 0.48244274809160304,
+            "lower": 0.4801526717557252,
+            "upper": 0.4847328244274809,
+            "numerator": 2528.0,
+            "denominator": 5240.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_regex_direct|direct_residual": {
+            "estimate": 0.335,
+            "lower": 0.33125,
+            "upper": 0.33875,
+            "numerator": 1072.0,
+            "denominator": 3200.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_regex_direct|all_entity_removal": {
+            "estimate": 0.40610687022900765,
+            "lower": 0.40381679389312974,
+            "upper": 0.4083969465648855,
+            "numerator": 2128.0,
+            "denominator": 5240.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_regex_direct|linkage_top1": {
+            "estimate": 0.9875,
+            "lower": 0.97,
+            "upper": 1.0,
+            "numerator": 395.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_regex_direct|linkage_top5": {
+            "estimate": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "numerator": 400.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0,
+            "exact_cluster_bound": {
+              "lower": 0.9119026971211976,
+              "upper": 1.0,
+              "n_clusters": 40
+            }
+          },
+          "rule_train_dictionary_direct|span_f1": {
+            "estimate": 0.8860544217687075,
+            "lower": 0.8846317581949766,
+            "upper": 0.8874734607218684,
+            "numerator": 8336.0,
+            "denominator": 9408.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_direct|span_recall": {
+            "estimate": 0.7954198473282442,
+            "lower": 0.7931297709923664,
+            "upper": 0.7977099236641222,
+            "numerator": 4168.0,
+            "denominator": 5240.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_direct|direct_residual": {
+            "estimate": 0.335,
+            "lower": 0.33125,
+            "upper": 0.33875,
+            "numerator": 1072.0,
+            "denominator": 3200.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_direct|all_entity_removal": {
+            "estimate": 0.40610687022900765,
+            "lower": 0.40381679389312974,
+            "upper": 0.4083969465648855,
+            "numerator": 2128.0,
+            "denominator": 5240.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_direct|linkage_top1": {
+            "estimate": 0.9875,
+            "lower": 0.97,
+            "upper": 1.0,
+            "numerator": 395.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_direct|linkage_top5": {
+            "estimate": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "numerator": 400.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0,
+            "exact_cluster_bound": {
+              "lower": 0.9119026971211976,
+              "upper": 1.0,
+              "n_clusters": 40
+            }
+          },
+          "rule_train_dictionary_context|span_f1": {
+            "estimate": 0.8860544217687075,
+            "lower": 0.8846317581949766,
+            "upper": 0.8874734607218684,
+            "numerator": 8336.0,
+            "denominator": 9408.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_context|span_recall": {
+            "estimate": 0.7954198473282442,
+            "lower": 0.7931297709923664,
+            "upper": 0.7977099236641222,
+            "numerator": 4168.0,
+            "denominator": 5240.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_context|direct_residual": {
+            "estimate": 0.335,
+            "lower": 0.33125,
+            "upper": 0.33875,
+            "numerator": 1072.0,
+            "denominator": 3200.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_context|all_entity_removal": {
+            "estimate": 0.7954198473282442,
+            "lower": 0.7931297709923664,
+            "upper": 0.7977099236641222,
+            "numerator": 4168.0,
+            "denominator": 5240.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_context|linkage_top1": {
+            "estimate": 0.025,
+            "lower": 0.0,
+            "upper": 0.075,
+            "numerator": 10.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "rule_train_dictionary_context|linkage_top5": {
+            "estimate": 0.125,
+            "lower": 0.025,
+            "upper": 0.225,
+            "numerator": 50.0,
+            "denominator": 400.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|span_f1": {
+            "estimate": 0.9060624870680737,
+            "lower": 0.899208866172722,
+            "upper": 0.9125835158223965,
+            "numerator": 8758.0,
+            "denominator": 9666.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|span_recall": {
+            "estimate": 0.8598075790300412,
+            "lower": 0.850370052634701,
+            "upper": 0.8688397442079101,
+            "numerator": 4379.0,
+            "denominator": 5093.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|direct_residual": {
+            "estimate": 0.08129820051413882,
+            "lower": 0.07260076349431818,
+            "upper": 0.09016978589794303,
+            "numerator": 253.0,
+            "denominator": 3112.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|all_entity_removal": {
+            "estimate": 0.8865108973100334,
+            "lower": 0.8773938411889457,
+            "upper": 0.8957600357005423,
+            "numerator": 4515.0,
+            "denominator": 5093.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|linkage_top1": {
+            "estimate": 0.22879177377892032,
+            "lower": 0.15624803211586902,
+            "upper": 0.3086734693877551,
+            "numerator": 89.0,
+            "denominator": 389.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_context|linkage_top5": {
+            "estimate": 0.5347043701799485,
+            "lower": 0.4351145038167939,
+            "upper": 0.6330749354005168,
+            "numerator": 208.0,
+            "denominator": 389.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|span_f1": {
+            "estimate": 0.7055040197897341,
+            "lower": 0.7009462151394422,
+            "upper": 0.7102231983663554,
+            "numerator": 5704.0,
+            "denominator": 8085.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|span_recall": {
+            "estimate": 0.5470938039516593,
+            "lower": 0.5416185225294088,
+            "upper": 0.5528488048782365,
+            "numerator": 2852.0,
+            "denominator": 5213.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|direct_residual": {
+            "estimate": 0.10427135678391959,
+            "lower": 0.09492481203007519,
+            "upper": 0.113125,
+            "numerator": 332.0,
+            "denominator": 3184.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|all_entity_removal": {
+            "estimate": 0.5505467101477076,
+            "lower": 0.5446000383656244,
+            "upper": 0.5567246986799311,
+            "numerator": 2870.0,
+            "denominator": 5213.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|linkage_top1": {
+            "estimate": 0.9798994974874372,
+            "lower": 0.9598997493734336,
+            "upper": 0.9949622166246851,
+            "numerator": 390.0,
+            "denominator": 398.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0
+          },
+          "llm_llama3.1:8b_blind|linkage_top5": {
+            "estimate": 1.0,
+            "lower": 1.0,
+            "upper": 1.0,
+            "numerator": 398.0,
+            "denominator": 398.0,
+            "clusters_with_data": 40,
+            "undefined_replicates": 0,
+            "exact_cluster_bound": {
+              "lower": 0.9119026971211976,
+              "upper": 1.0,
+              "n_clusters": 40
+            }
+          }
+        },
+        "contrasts": {
+          "span_f1: llm_llama3.1:8b_context - rule_train_dictionary_context": {
+            "a": "llm_llama3.1:8b_context|span_f1",
+            "b": "rule_train_dictionary_context|span_f1",
+            "estimate": 0.020008065299366162,
+            "lower": 0.013666549608592904,
+            "upper": 0.026119457782430033,
+            "undefined_replicates": 0,
+            "excludes_zero": true
+          },
+          "direct_residual: llm_llama3.1:8b_context - rule_train_dictionary_context": {
+            "a": "llm_llama3.1:8b_context|direct_residual",
+            "b": "rule_train_dictionary_context|direct_residual",
+            "estimate": -0.2537017994858612,
+            "lower": -0.2627397000379785,
+            "upper": -0.24504336942443924,
+            "undefined_replicates": 0,
+            "excludes_zero": true
+          },
+          "linkage_top1: llm_llama3.1:8b_context - rule_train_dictionary_context": {
+            "a": "llm_llama3.1:8b_context|linkage_top1",
+            "b": "rule_train_dictionary_context|linkage_top1",
+            "estimate": 0.20379177377892033,
+            "lower": 0.13952340173408534,
+            "upper": 0.2716781838153321,
+            "undefined_replicates": 0,
+            "excludes_zero": true
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "point_estimates_match_stored": true,
+    "mismatches": []
+  }
+}

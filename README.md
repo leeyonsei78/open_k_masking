@@ -143,3 +143,8 @@ calls = load_aihub_like_dialogue("aihub_tm_sample.json")   # JSON/JSONL/TXT, [�
 
 이 저장소의 결과는 통제된 합성 데이터에서의 상대 비교입니다. 법적 익명화,
 재식별 불가능성 또는 실제 기관 데이터의 안전성을 의미하지 않습니다.
+
+## 라이선스
+
+코드와 저자가 만든 합성 데이터·설정·보고서·집계 결과는 MIT 라이선스입니다([LICENSE](LICENSE)).
+AI Hub 데이터는 이 저장소에 포함되지 않으며 AI Hub 이용 조건을 따릅니다.
