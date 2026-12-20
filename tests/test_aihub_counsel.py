@@ -1,0 +1,284 @@
+"""Tests for the AI Hub 상담 음성 converter/evaluator on a hand-made fixture.
+
+The fixture copies only the file layout and JSON keys of the real dataset.
+Every sentence below is invented; no dataset text is used.
+"""
+
+from __future__ import annotations
+
+import gzip
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+from pseudonym_lab.aihub_counsel import (
+    TextPathResolver,
+    ViewScorer,
+    build_views,
+    digit_bucket,
+    guess_numeric_type,
+    join_dialog,
+    split_dialog_spans,
+)
+from pseudonym_lab.schema import DetectedSpan
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _load_script(name: str):
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+FINANCE_DIALOG_A = [
+    ("1", "네 연락처는 (010-1234-5678)/(공일공 일이삼사 오육칠팔) 이고요"),
+    ("2", "월 (3만 원)/(삼만 원) 내시면 되고 [이름] 고객님 맞으시죠"),
+    ("1", "(2)/(두) 번 연락드렸고 (MRI)/(엠알아이) 결과는 아직이에요"),
+    ("2", "계좌는 (110-123-456789)/(일일공 일이삼 사오육칠팔구) 입니다"),
+]
+FINANCE_DIALOG_B = [
+    ("1", "(2026년 1월)/(이천이십육 년 일 월)부터 바뀌어요"),
+    ("2", "괄호가 깨진 (3)/(삼 경우와 (웃음) 표기"),
+    ("1", ""),
+]
+EDUCATION_DIALOG = [("1", "수업은 (3)/(세) 시간이에요")]
+
+
+def _write_dialog(root: Path, split_dir: str, domain: str, category: str, dialog_id: str,
+                  lines, *, encoding: str = "utf-8") -> Path:
+    folder = root / split_dir / "라벨링데이터" / domain / dialog_id
+    folder.mkdir(parents=True, exist_ok=True)
+    dialogs = []
+    for index, (speaker, text) in enumerate(lines):
+        name = f"{dialog_id}_{index:04d}.txt"
+        (folder / name).write_bytes(text.encode(encoding))
+        dialogs.append(
+            {
+                "speaker": speaker,
+                "audioPath": f"{domain}/{dialog_id}/{dialog_id}_{index:04d}.wav",
+                "textPath": f"{domain}/{dialog_id}/{name}",
+            }
+        )
+    record = {
+        "dataSet": {
+            "version": "1.0",
+            "date": "20210101",
+            "typeInfo": {"category": category, "subcategory": "x", "place": "x"},
+            "speakers": [
+                {"id": "1", "gender": "F", "type": "상담사", "age": "30", "residence": "x"},
+                {"id": "2", "gender": "M", "type": "고객", "age": "40", "residence": "x"},
+            ],
+            "inputType": "x",
+        },
+        "dialogs": dialogs,
+    }
+    path = folder / f"{dialog_id}.json"
+    path.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+@pytest.fixture()
+def data_root(tmp_path: Path) -> Path:
+    root = tmp_path / "상담 음성"
+    _write_dialog(root, "1.Training", "D61", "금융", "D61_A0001", FINANCE_DIALOG_A)
+    _write_dialog(root, "2.Validation", "D61", "금융", "D61_B0001", FINANCE_DIALOG_B, encoding="cp949")
+    _write_dialog(root, "1.Training", "D60", "교육", "D60_C0001", EDUCATION_DIALOG)
+    return root
+
+
+def test_build_views_offsets_and_placeholders():
+    raw = FINANCE_DIALOG_A[0][1] + " " + FINANCE_DIALOG_A[1][1]
+    views = build_views(raw)
+    assert "(" not in views.spelling and "(" not in views.pronunciation
+    first, second = views.pairs[0], views.pairs[1]
+    assert views.spelling[first.spell_start:first.spell_end] == "010-1234-5678"
+    assert views.pronunciation[first.pron_start:first.pron_end] == "공일공 일이삼사 오육칠팔"
+    assert first.type_guess == "phone_like" and first.bucket == "9+" and first.has_zero_word
+    assert views.pronunciation[second.pron_start:second.pron_end] == "삼만 원"
+    assert second.type_guess == "money"
+    (start, end), = views.protected_pronunciation
+    assert views.pronunciation[start:end] == "[이름]"
+
+
+def test_build_views_counts_malformed_without_crashing():
+    views = build_views(FINANCE_DIALOG_B[1][1])
+    assert views.pairs == ()
+    assert views.counts["single_paren_groups"] == 2
+    assert views.counts["unbalanced_paren_chars"] == 1
+    assert views.spelling == views.pronunciation == FINANCE_DIALOG_B[1][1]
+
+
+def test_type_guess_and_buckets():
+    assert digit_bucket(2) == "1-2" and digit_bucket(4) == "3-4"
+    assert digit_bucket(8) == "5-8" and digit_bucket(12) == "9+"
+    assert guess_numeric_type("2", " 번 연락") == "count"
+    assert guess_numeric_type("2026년 1월") == "date_time"
+    assert guess_numeric_type("10:30") == "date_time"
+    assert guess_numeric_type("45", "세예요") == "age"
+    assert guess_numeric_type("3.5", "% 금리") == "percent"
+    assert guess_numeric_type("110-123-456789") == "long_number"
+    assert guess_numeric_type("0212345678") == "phone_like"
+    assert guess_numeric_type("7") == "other"
+
+
+def test_resolver_finds_text_relative_to_json(data_root: Path):
+    json_path = next(data_root.rglob("D61_A0001.json"))
+    resolver = TextPathResolver(data_root)
+    found = resolver.resolve("D61/D61_A0001/D61_A0001_0000.txt", json_path)
+    assert found is not None and found.name == "D61_A0001_0000.txt"
+    # Unknown leading folders and Windows separators still resolve.
+    found = resolver.resolve("C:\\old\\release\\D61_A0001_0001.txt", json_path)
+    assert found is not None and found.name == "D61_A0001_0001.txt"
+    assert resolver.resolve("nowhere.txt", json_path) is None
+
+
+def test_split_dialog_spans_clips_across_utterances():
+    texts = ["가나다", "라마"]
+    joined, offsets = join_dialog(texts)
+    span = DetectedSpan(label="X", start=1, end=6, text=joined[1:6], detector="t")
+    first, second = split_dialog_spans(offsets, [span], texts)
+    assert [(s.start, s.end) for s in first] == [(1, 3)]
+    assert [(s.start, s.end) for s in second] == [(0, 2)]
+
+
+def test_view_scorer_partial_and_placeholder():
+    record = {
+        "pronunciation": build_views(FINANCE_DIALOG_A[1][1]).pronunciation,
+    }
+    views = build_views(FINANCE_DIALOG_A[1][1])
+    record["pairs"] = [pair.__dict__ for pair in views.pairs]
+    record["protected_pronunciation"] = [list(r) for r in views.protected_pronunciation]
+    pair = views.pairs[0]
+    ph_start, ph_end = views.protected_pronunciation[0]
+    spans = [
+        DetectedSpan("PREMIUM", pair.pron_start, pair.pron_start + 2, "", "t"),
+        DetectedSpan("PERSON", ph_start, ph_end, "", "t"),
+    ]
+    scorer = ViewScorer()
+    scorer.add(record, "pronunciation", spans)
+    result = scorer.result()
+    assert result["by_type_guess"]["money"]["partial"] == 1
+    assert result["by_type_guess"]["money"]["residual_rate"] == 1.0
+    assert result["detections"]["on_placeholder_excluded"] == 1
+    assert result["detections"]["outside_gold"] == 0
+
+
+def _convert(data_root: Path, tmp_path: Path, *extra: str):
+    convert = _load_script("convert_aihub_counsel")
+    out_dir = tmp_path / "out"
+    artifact_dir = tmp_path / "artifacts"
+    convert.main([
+        "--data-root", str(data_root), "--out-dir", str(out_dir),
+        "--artifact-dir", str(artifact_dir), *extra,
+    ])
+    return out_dir, artifact_dir
+
+
+def test_converter_end_to_end(data_root: Path, tmp_path: Path):
+    out_dir, artifact_dir = _convert(data_root, tmp_path)
+    records = [json.loads(line) for line in (out_dir / "views.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert {record["dialog_id"] for record in records} == {"D61_A0001", "D61_B0001"}
+    assert {record["split"] for record in records} == {"train", "valid"}
+    assert records[0]["speaker_type"] == "상담사"
+    stats = json.loads((artifact_dir / "convert_stats_d61.json").read_text(encoding="utf-8"))
+    assert stats["dialogs_used"] == 2
+    assert stats["discovery"]["json_other_category"] == 1
+    assert stats["conversion"]["utterances"] == 6
+    assert stats["conversion"]["empty_utterances"] == 1
+    assert stats["text_encodings"].get("cp949") == 2
+    pairs = stats["pairs"]
+    assert pairs["dual_pairs"] == 6 and pairs["dual_pairs_with_digits"] == 5
+    assert pairs["dual_pairs_without_digits"] == 1
+    assert pairs["digit_bucket"] == {"1-2": 2, "3-4": 0, "5-8": 1, "9+": 2}
+    assert pairs["placeholders"] == {"bracket": 1}
+    with gzip.open(artifact_dir / "manifest_d61.tsv.gz", "rt", encoding="utf-8") as handle:
+        rows = [line.rstrip("\n").split("\t") for line in handle]
+    assert rows[0][0] == "dialog_id" and len(rows) == 3
+    # No utterance text reaches the committed artifacts.
+    committed = (artifact_dir / "convert_stats_d61.json").read_text(encoding="utf-8")
+    committed += "\n".join("\t".join(row) for row in rows)
+    for _, text in FINANCE_DIALOG_A + FINANCE_DIALOG_B:
+        if text:
+            assert text not in committed
+    assert "공일공" not in committed and "[이름]" not in committed
+
+
+def test_converter_is_deterministic_and_samples(data_root: Path, tmp_path: Path):
+    _, first = _convert(data_root, tmp_path / "a")
+    _, second = _convert(data_root, tmp_path / "b")
+    assert (first / "manifest_d61.tsv.gz").read_bytes() == (second / "manifest_d61.tsv.gz").read_bytes()
+    _, sampled = _convert(data_root, tmp_path / "c", "--sample-per-split", "1", "--category", "D61")
+    stats = json.loads((sampled / "convert_stats_d61.json").read_text(encoding="utf-8"))
+    assert stats["dialogs_used"] == 2
+
+
+def test_converter_refuses_out_dir_inside_repo(data_root: Path):
+    convert = _load_script("convert_aihub_counsel")
+    with pytest.raises(SystemExit):
+        convert.main(["--data-root", str(data_root), "--out-dir", str(ROOT / "tmp_views")])
+
+
+def test_evaluate_end_to_end(data_root: Path, tmp_path: Path):
+    out_dir, _ = _convert(data_root, tmp_path)
+    evaluate = _load_script("evaluate_aihub_counsel")
+    output = tmp_path / "eval.json"
+    report = tmp_path / "eval.md"
+    evaluate.main(["--views", str(out_dir / "views.jsonl"), "--output", str(output), "--report", str(report)])
+    results = json.loads(output.read_text(encoding="utf-8"))
+    methods = results["methods"]
+    baseline_pron = methods["regex_baseline"]["views"]["pronunciation"]["summary"]["identifier_like"]
+    baseline_spell = methods["regex_baseline"]["views"]["spelling"]["summary"]["identifier_like"]
+    numeral_pron = methods["korean_num_norm_regex"]["views"]["pronunciation"]["summary"]["identifier_like"]
+    assert baseline_pron["n"] == 2
+    assert baseline_pron["residual_rate"] == 1.0  # digits gone: the regex sees nothing
+    assert baseline_spell["residual_rate"] < 1.0  # the phone number is caught in digits
+    assert numeral_pron["residual_rate"] == 0.0  # spoken numerals are found
+    assert methods["dictionary_rule"]["status"] == "not_applicable"
+    assert results["ollama"] is None
+    text = output.read_text(encoding="utf-8") + report.read_text(encoding="utf-8")
+    for _, line in FINANCE_DIALOG_A + FINANCE_DIALOG_B:
+        if line:
+            assert line not in text
+    assert "공일공" not in text and "삼만" not in text
+
+
+def test_evaluate_ollama_checkpoint_and_resume(data_root: Path, tmp_path: Path, monkeypatch):
+    out_dir, _ = _convert(data_root, tmp_path)
+    evaluate = _load_script("evaluate_aihub_counsel")
+    calls = []
+
+    class FakeLlm:
+        def __init__(self, model, purpose, **kwargs):
+            self.last_response_metadata = {"done_reason": "stop", "eval_count": 1}
+
+        def detect(self, document):
+            calls.append(document.doc_id)
+            start = document.text.find("공일공")
+            if start < 0:
+                return ()
+            return (DetectedSpan("PHONE", start, start + 3, "", "fake"),)
+
+    monkeypatch.setattr(evaluate, "TmCascadeDetector", FakeLlm)
+    monkeypatch.setattr(evaluate, "ollama_tags", lambda url: (True, {"fake:1b": "abc"}, None))
+    argv = [
+        "--views", str(out_dir / "views.jsonl"),
+        "--output", str(tmp_path / "e.json"), "--report", str(tmp_path / "e.md"),
+        "--use-ollama", "--ollama-models", "fake:1b",
+    ]
+    evaluate.main(argv)
+    assert len(calls) == 2
+    checkpoint = out_dir / "llm_checkpoint.jsonl"
+    assert len(checkpoint.read_text(encoding="utf-8").splitlines()) == 2
+    results = json.loads((tmp_path / "e.json").read_text(encoding="utf-8"))
+    run = results["ollama"]["runs"]["fake:1b|pronunciation"]
+    assert run["calls"]["ok_dialogs"] == 2
+    phone = run["result"]["by_type_guess"]["phone_like"]
+    assert phone["n"] == 1 and phone["partial"] == 1
+    evaluate.main(argv + ["--resume"])
+    assert len(calls) == 2  # everything came from the checkpoint
+    results = json.loads((tmp_path / "e.json").read_text(encoding="utf-8"))
+    assert results["ollama"]["runs"]["fake:1b|pronunciation"]["calls"]["resumed"] == 2

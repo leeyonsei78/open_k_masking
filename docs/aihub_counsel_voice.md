@@ -1,0 +1,185 @@
+# AI Hub 상담 음성 (금융, D61) 숫자 구간 평가
+
+이 문서는 AI Hub `상담 음성`(dataSetSn 100) 라벨 중 금융 분야(D61)를 이용한
+외부 점검 실험의 데이터 처리 방법과 PC 실행 절차를 고정한다.
+
+## 1. 데이터와 사용 제한
+
+- 출처: AI Hub `상담 음성` 라벨 파일(대화별 JSON + 발화별 TXT). 음성 파일은 쓰지 않는다.
+- AI Hub 데이터는 재배포가 금지되어 있다. 원문(발화 텍스트)은 저장소, 채팅,
+  클라우드 작업 공간 어디에도 올리지 않는다.
+- 저장소에 들어가는 것: 코드, 대화 ID 목록과 해시(`manifest_*.tsv.gz`), 집계
+  (`convert_stats_*.json`, `eval_*.json`, `reports/aihub_counsel_*.md`).
+- PC에만 두는 것: `views.jsonl`(두 가지 보기의 발화 원문), `views_meta.json`,
+  `llm_checkpoint.jsonl`(LLM 출력). 두 스크립트는 이 파일을 저장소 폴더 안에
+  쓰려고 하면 멈춘다. `.gitignore`에도 같은 이름을 넣었다.
+- 이 데이터의 실제 개인정보는 배포 전에 이미 `[...]`, `&...&` 표기로 바뀌어 있다.
+  그래서 이 실험은 개인정보 유출 실험이 아니라 "한글로 발음된 숫자를 탐지기가
+  찾는가, 업무 숫자를 지나치게 지우는가"를 실제 상담 전사로 확인하는 외부 점검이다.
+
+## 2. 왜 이 데이터인가: 이중 전사
+
+금융 분야 전사는 숫자를 `(철자)/(발음)` 두 번 적는다. 예를 들어 만든 예시로
+`(010-1234-5678)/(공일공 일이삼사 오육칠팔)`, `(3만 원)/(삼만 원)`.
+PC 집계(2026-12-20, Paul): 이중 전사 쌍 294,754개, 그중 앞 괄호에 숫자가 있는 쌍
+221,702개, 뒤 괄호에 `공` 또는 `영`이 있는 쌍 12,321개.
+
+변환기는 발화마다 두 보기를 만든다.
+
+| 보기 | 쌍을 바꾸는 방법 | 의미 |
+|---|---|---|
+| `spelling` | 앞 괄호(숫자 표기)로 | 숫자로 적힌 전사 |
+| `pronunciation` | 뒤 괄호(한글 발음)로 | STT가 한글 숫자로 적은 전사 |
+
+각 쌍의 두 보기 안 위치가 정답 구간이다. 앞 괄호의 숫자 개수로 자릿수 구간
+(1-2, 3-4, 5-8, 9+)을 정하고, 모양과 바로 뒤 단어로 거친 유형을 추정한다.
+
+| 유형 추정 | 기준 |
+|---|---|
+| `phone_like` | `0`으로 시작하는 9-11자리, 또는 전화번호 모양 |
+| `long_number` | 그 밖의 9자리 이상(계좌·카드 등일 수 있음) |
+| `money` | 괄호 안이나 바로 뒤가 원·만·천·억 |
+| `percent` | `%`, 퍼센트, 프로 |
+| `age` | 세, 살 |
+| `date_time` | 년·월·일·시·분·초·개월·주, `10:30`, `2026.1.5` 모양 |
+| `count` | 개·번·회·건·명·차·통·장·가지 |
+| `other` | 위에 없는 1-8자리 |
+
+이 유형은 지표를 나누는 데만 쓴다. 정답 라벨이 아니다.
+
+`[...]`와 `&...&` 표기는 가려야 할 대상이 아니라 이미 가려진 자리로 보고 그대로
+둔다. 탐지기가 이 자리를 가리면 오탐으로 세지 않고 따로 센다.
+쌍이 아닌 괄호(PC 집계 801개)와 깨진 괄호는 원문 그대로 두고 개수만 센다.
+
+## 3. 지표
+
+탐지기 × 보기마다 다음을 집계한다(`artifacts/aihub_counsel/eval_<tag>.json`).
+
+- `residual_rate`: 정답 숫자 구간에서 공백이 아닌 글자가 하나라도 남은 비율.
+  자릿수 구간별, 유형별로 나눈다. 식별자형(`phone_like`, `long_number`)에서
+  의미 있는 잔존 지표다.
+- `untouched_rate`: 정답 구간에 마스크가 전혀 닿지 않은 비율.
+- `masked_any_rate`: 조금이라도 가린 비율. 업무형(금액·날짜·나이·횟수·비율)과
+  식별자형이 아닌 1-2자리 숫자에서는 과잉 마스킹 지표다.
+- `zero_word_residual_rate`: 발음에 `공`/`영`이 들어간 쌍만 본 잔존.
+- `outside_gold`: 어떤 정답 구간과도, 데이터셋 표기와도 겹치지 않는 마스크 수.
+  원래 한글로 적힌 수(이중 전사 안 된 수)도 여기에 들어가므로 모두 오탐은 아니다.
+
+탐지기:
+
+| 방법 | 기본 실행 | 비고 |
+|---|---|---|
+| `regex_baseline` | 예 | 저장소의 숫자 전용 정규식 |
+| `korean_num_norm_regex` | 예 | 한글 숫자 정규화 탐지기(논문 핵심) |
+| `korean_num_norm_regex_raw` | 예 | 동음이의 보호를 끈 절제 실험 |
+| `dictionary_rule` | 아니오 | 정답 값 사전이 없어 적용할 수 없음으로 기록 |
+| `external:spacy`, `external:hf`, `external:presidio` | `--external` | 설치된 경우만, 기본 200대화 |
+| `ollama:<model>` | `--use-ollama` | 대화 단위 호출, 기본 20대화, 발음 보기만 |
+
+LLM은 TM 실험의 `TmCascadeDetector` 프롬프트(목적 P1, 기본 `llm_only`)를 그대로
+쓴다. 보험 TM용 문구라서 금융 상담과 완전히 맞지는 않는다는 점을 한계로 적는다.
+
+## 4. PC 실행 방법 (PowerShell)
+
+라벨 JSON이 압축 해제된 폴더를 `--data-root`로 준다. 폴더 이름을 코드에
+박아 두지 않았다. 변환기가 그 아래 모든 JSON을 읽고 `dataSet.typeInfo.category`가
+`금융`인 대화만 고른다(`--category D61`처럼 폴더 이름으로도 고를 수 있다).
+`C:\vm_originals\AI_Hub_data` 전체를 줘도 되지만, `25.금융분야 고객상담 데이터`의
+JSON 15만여 개까지 읽게 되어 느리다. 상담 음성 폴더를 직접 주는 편이 빠르다.
+
+```powershell
+cd C:\work\open_k_masking
+git fetch origin
+git switch claude/project-thread-2qms2f
+python -m pytest -q
+$env:PYTHONIOENCODING = "utf-8"
+```
+
+### 4.1 시험 변환 (split당 50대화)
+
+```powershell
+python scripts/convert_aihub_counsel.py `
+  --data-root "C:\vm_originals\AI_Hub_data\상담 음성" `
+  --out-dir "C:\vm_originals\aihub_counsel_out\d61_smoke" `
+  --sample-per-split 50 --tag d61_smoke --show-placeholder-labels
+```
+
+확인할 것: 마지막 줄의 대화·발화·쌍 개수가 0이 아닌지,
+`artifacts\aihub_counsel\convert_stats_d61_smoke.json`의 `text_path_resolution`에
+`unresolved`가 없는지, `conversion.text_file_missing`이 0인지.
+
+### 4.2 전체 변환
+
+```powershell
+python scripts/convert_aihub_counsel.py `
+  --data-root "C:\vm_originals\AI_Hub_data\상담 음성" `
+  --out-dir "C:\vm_originals\aihub_counsel_out\d61" `
+  --tag d61 --show-placeholder-labels
+```
+
+`convert_stats_d61.json`의 `pairs` 값이 PC 집계와 맞아야 한다:
+`dual_pairs` 294,754, `dual_pairs_with_digits` 221,702,
+`second_paren_zero_word` 12,321, `digit_bucket` 147,969 / 25,785 / 42,729 / 5,219,
+발화 554,248. 다르면 실행을 멈추고 차이를 알려 준다.
+`--show-placeholder-labels`는 20회 이상 나온 `[...]` 표기를 화면에만 보여 준다
+(파일에는 해시만 남는다).
+
+### 4.3 규칙 탐지기 평가
+
+```powershell
+python scripts/evaluate_aihub_counsel.py `
+  --views "C:\vm_originals\aihub_counsel_out\d61\views.jsonl" --tag d61
+```
+
+결과: `artifacts\aihub_counsel\eval_d61.json`, `reports\aihub_counsel_d61.md`.
+
+### 4.4 선택: 외부 기준선
+
+```powershell
+python scripts/evaluate_aihub_counsel.py `
+  --views "C:\vm_originals\aihub_counsel_out\d61\views.jsonl" --tag d61 `
+  --external spacy,hf,presidio --external-limit-dialogs 200
+```
+
+### 4.5 선택: 로컬 LLM
+
+GPU는 adv_ocr, 음성 비식별 실험과 같이 쓰므로 먼저 `ollama ps`로 비어 있는지 본다.
+OpenCode 안에서 돌리면 OpenCode를 닫을 때 실행이 끊기므로 PowerShell 창에서 직접 돌린다.
+
+```powershell
+ollama ps
+python scripts/evaluate_aihub_counsel.py `
+  --views "C:\vm_originals\aihub_counsel_out\d61\views.jsonl" --tag d61_llm `
+  --use-ollama --ollama-models gemma4:12b --llm-mode llm_only `
+  --think off --num-ctx 8192 --ollama-timeout 600 --llm-limit-dialogs 20
+```
+
+끊겼으면 같은 명령 끝에 `--resume`을 붙여 다시 돌린다. 체크포인트는
+`views.jsonl` 옆 `llm_checkpoint.jsonl`에 쌓이며 저장소에 넣지 않는다.
+
+### 4.6 커밋할 파일
+
+```powershell
+git add artifacts/aihub_counsel/convert_stats_d61.json `
+        artifacts/aihub_counsel/manifest_d61.tsv.gz `
+        artifacts/aihub_counsel/eval_d61.json `
+        reports/aihub_counsel_d61.md
+git status   # views.jsonl, llm_checkpoint.jsonl이 목록에 없어야 한다
+```
+
+## 5. 예상 시간 (CPU, 추정)
+
+- 변환: 파일 약 57만 개를 읽는 시간이 대부분이다. Windows SSD에서 10-30분으로 본다.
+- 규칙 탐지기 평가: 합성 3.4만 발화(두 보기, 세 탐지기)가 클라우드 CPU에서 8초였다.
+  55만 발화면 약 2-3분, Windows에서는 5-10분 정도로 본다. 메모리는 2-3GB.
+- 외부 기준선 200대화: spaCy 수 분, HF·Presidio는 각각 10-20분 정도로 본다.
+- LLM 20대화: 대화 하나가 30-40발화라서 호출당 수십 초, 전체 10-30분 정도로 본다.
+
+이 시간은 PC에서 재지 않은 추정이다. 실제 시간은 결과 JSON의 `elapsed_seconds`에 남는다.
+
+## 6. 한계
+
+- 유형 추정은 규칙 기반 거친 분류다.
+- 데이터의 개인정보는 이미 표기로 바뀌어 있어 식별자형 숫자(9자리 이상)는 적다
+  (PC 집계 5,219개). 식별자 잔존의 주 근거는 여전히 합성 TM 실험이다.
+- 이중 전사가 없는 한글 숫자는 정답에 없으므로 재현율 분모에 들어가지 않는다.

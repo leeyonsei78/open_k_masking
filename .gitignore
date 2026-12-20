@@ -11,3 +11,10 @@ artifacts/*smoke*.log
 artifacts/expert_review/answer_key.jsonl
 artifacts/expert_review_tm_stt/tm_stt_blind_answer_key.json
 reports/*smoke*.md
+# AI Hub 상담 음성: dataset text must never be committed (redistribution banned).
+views.jsonl
+views_meta.json
+llm_checkpoint.jsonl
+aihub_out/
+artifacts/aihub_counsel/*smoke*
+reports/aihub_counsel_*smoke*.md
