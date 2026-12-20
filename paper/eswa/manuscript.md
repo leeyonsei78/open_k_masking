@@ -199,7 +199,7 @@ On the clinical-style track llama3.1:8b ran on all 400 test documents per stage 
 
 ## 6.4 Statistics
 
-For the clinical-style track we report means over the three realizations and the range of per-realization subject-cluster percentile bootstrap 95% confidence intervals (500 replicates) (Efron, 1979). A planning simulation for the primary endpoint (direct-identifier residual, baseline 0.334 vs 0.200, 200 subjects × 10 documents) gave power 0.999, 0.944 and 0.834 for intra-subject correlations of 0.1, 0.3 and 0.5. For TM and D61 proportions we report Wilson score 95% intervals (Wilson, 1927) and, for paired detector comparisons on the same items, exact two-sided McNemar tests. Wilson intervals treat items as independent and are therefore narrower than intervals that account for clustering by customer or dialogue. [CI: replace with dialogue- and customer-level cluster bootstrap intervals when available.]
+For the clinical-style track we report means over the three realizations and the range of per-realization subject-cluster percentile bootstrap 95% confidence intervals (500 replicates) (Efron, 1979). A planning simulation for the primary endpoint (direct-identifier residual, baseline 0.334 vs 0.200, 200 subjects × 10 documents) gave power 0.999, 0.944 and 0.834 for intra-subject correlations of 0.1, 0.3 and 0.5. For the synthetic full test with LLMs we resample the 40 test subjects, and for the TM track the 45 customers, in a cluster percentile bootstrap with 10,000 replicates; paired differences are computed on the same resampled clusters. When an estimate is exactly 0 or 1 the bootstrap interval has zero width, and we report instead a conservative exact (Clopper–Pearson) interval that treats each cluster as one observation. For D61 we currently report Wilson score 95% intervals (Wilson, 1927), which treat numbers as independent and are therefore narrower than dialogue-level intervals, and exact two-sided McNemar tests for paired detector comparisons on the same numbers. [CI: replace D61 Wilson intervals with dialogue-level bootstrap intervals when the rerun is available.]
 
 ## 6.5 Human review
 
@@ -242,42 +242,42 @@ The three public detectors did not depend on vocabulary (Table 5), but they were
 
 ## 7.4 Spoken numerals and purpose policies on synthetic TM (RQ3, RQ4)
 
-Table 6 summarises the TM track. The digit regex left 305 of 323 direct-identifier occurrences readable (0.944, Wilson 95% CI 0.914–0.964) and all 167 Korean-numeral identifiers (1.000, 0.978–1.000). The normalizer left none of the 167 (0.000, 0.000–0.022; exact McNemar p < 10⁻⁴⁹) and reduced the direct residual to 108 of 323 (0.334, 0.285–0.387); the remainder is names and addresses, which no rule detects. Locate F1 rose from 0.024 to 0.720. Switching the homophone guard off did not find more identifiers on this corpus but lowered locate F1 to 0.610 through false positives.
+Table 6 summarises the TM track. The digit regex left 305 of 323 direct-identifier occurrences readable (0.944, customer-level bootstrap 95% CI 0.917–0.969) and all 167 Korean-numeral identifiers (1.000, 0.921–1.000). The normalizer left none of the 167 (0.000, 0.000–0.079) and reduced the direct residual to 108 of 323 (0.334, 0.319–0.350; paired difference 0.610, 0.578–0.639); the remainder is names and addresses, which no rule detects. Locate F1 rose from 0.024 to 0.720. Switching the homophone guard off did not find more identifiers on this corpus but lowered locate F1 to 0.610 through false positives (paired difference 0.110, 0.095–0.125).
 
-The policy layer, not the detector, controlled over-masking. With the same normalizer, `uniform_numeric_all` deleted 566 of 809 business-number occurrences (0.700, 0.667–0.730), while all five purpose policies deleted none and kept every required business number. For the underwriting purpose P3, which needs consistent pseudonyms across a customer's calls but must not leave age, region or occupation, the linkage attacker identified the right customer at rank 1 for 18 of 27 P3 calls with the regex detector (0.667, 0.478–0.814), 3 of 27 with the normalizer under the P3 policy (0.111, 0.039–0.281) and 1 of 27 with the gold oracle (0.037, 0.007–0.183), against a chance level of 1 in 45. Under `uniform_direct` all detectors stayed at 0.667: masking direct identifiers alone, even perfectly, does not stop linkage through QIs.
+The policy layer, not the detector, controlled over-masking. With the same normalizer, `uniform_numeric_all` deleted 566 of 809 business-number occurrences (0.700, 0.694–0.705), while all five purpose policies deleted none (0.000, 0.000–0.079) and kept every required business number. For the underwriting purpose P3, which needs consistent pseudonyms across a customer's calls but must not leave age, region or occupation, the linkage attacker identified the right customer at rank 1 for 18 of 27 P3 calls with the regex detector (0.667, 0.478–0.839), 3 of 27 with the normalizer under the P3 policy (0.111, 0.000–0.241) and 1 of 27 with the gold oracle (0.037, 0.000–0.125), against a chance level of 1 in 45. The regex–normalizer difference was clear (0.556, 0.367–0.741); the normalizer–oracle difference was not (0.074, 0.000–0.185). Under `uniform_direct` all detectors stayed at 0.667: masking direct identifiers alone, even perfectly, does not stop linkage through QIs.
 
-**Table 6.** Synthetic TM track (135 calls). Wilson 95% CIs in brackets.
+**Table 6.** Synthetic TM track (135 calls, 45 customers). Customer-level cluster bootstrap 95% CIs in brackets; † conservative exact interval for estimates of 0 or 1.
 
 | Detector | Policy | Direct residual | Korean-numeral identifier residual | Business numbers deleted | Required business numbers kept | Locate F1 |
 |---|---|---:|---:|---:|---:|---:|
-| Digit regex | uniform_direct | 0.944 [0.914–0.964] | 1.000 [0.978–1.000] | 0.000 | 1.000 | 0.024 |
-| Normalizer | uniform_direct | 0.334 [0.285–0.387] | 0.000 [0.000–0.022] | 0.000 | 1.000 | 0.720 |
-| Normalizer | uniform_numeric_all | 0.334 | 0.000 | 0.700 [0.667–0.730] | — | 0.720 |
-| Normalizer | P1–P5 (mean) | 0.334 | 0.000 | 0.000 | 1.000 | 0.720 |
-| Normalizer, guard off | uniform_direct | 0.334 | 0.000 | 0.000 | 1.000 | 0.610 |
+| Digit regex | uniform_direct | 0.944 [0.917–0.969] | 1.000 [0.921–1.000]† | 0.000 | 1.000 | 0.024 [0.014–0.035] |
+| Normalizer | uniform_direct | 0.334 [0.319–0.350] | 0.000 [0.000–0.079]† | 0.000 | 1.000 | 0.720 [0.709–0.733] |
+| Normalizer | uniform_numeric_all | 0.334 | 0.000 | 0.700 [0.694–0.705] | — | 0.720 |
+| Normalizer | P1–P5 (mean) | 0.334 | 0.000 | 0.000 [0.000–0.079]† | 1.000 | 0.720 |
+| Normalizer, guard off | uniform_direct | 0.334 | 0.000 | 0.000 | 1.000 | 0.610 [0.599–0.622] |
 | Gold oracle | P1–P5 | 0.000 | 0.000 | 0.000 | 1.000 | 1.000 |
 
 ![**Fig. 3.** Synthetic TM privacy–utility plane for detector–policy combinations: share of policy-required masks left unmasked (vertical) against share of business numbers deleted (horizontal). Lower left is better.](figures/fig3_tm_tradeoff.png)
 
 ## 7.5 Local LLM detectors (RQ5)
 
-Table 7 reports the LLM detectors. [CI] On the clinical-style track (stage 3, 400 documents), llama3.1:8b with the context prompt reached span F1 0.906 and a direct residual of 0.081, far below the rules' 0.335, and reduced linkage top-1 to 0.229. It paid for this with utility: disease retention 0.204 and event retention 0.557, against 1.000 for direct-only rules. Its per-label behaviour was uneven: PERSON recall 0.396 and EVENT F1 0.168, but near-perfect recall on phone, e-mail, birth date and patient ID. Only 85.4% of gold mentions ended up replaced by their expected pseudonym, a figure that mostly tracks the model's recall (0.860): what the detector misses, the vault cannot make consistent. Eleven of 400 documents failed after the 600-second retry, and the mean time was 28.5 s per document, against well under 1 ms for the rules. With the blind prompt, F1 was 0.706, the residual 0.104 and linkage top-1 0.980: restricting the prompt to direct identifiers keeps utility and leaves linkage at the raw level, as for the rules.
+Table 7 reports the LLM detectors. On the clinical-style track (stage 3, 400 documents), llama3.1:8b with the context prompt reached span F1 0.906 and a direct residual of 0.081, far below the rules' 0.335 (paired difference against the dictionary with context masking −0.254, subject-level bootstrap 95% CI −0.263 to −0.245), and reduced linkage top-1 to 0.229. Its linkage top-1 was nevertheless higher than the dictionary's under closed vocabulary (difference 0.204, 0.140–0.272), because it missed some QI mentions that the dictionary, having seen every test value, found. It paid for this with utility: disease retention 0.204 and event retention 0.557, against 1.000 for direct-only rules. Its per-label behaviour was uneven: PERSON recall 0.396 and EVENT F1 0.168, but near-perfect recall on phone, e-mail, birth date and patient ID. Only 85.4% of gold mentions ended up replaced by their expected pseudonym, a figure that mostly tracks the model's recall (0.860): what the detector misses, the vault cannot make consistent. Eleven of 400 documents failed after the 600-second retry, and the mean time was 28.5 s per document, against well under 1 ms for the rules. With the blind prompt, F1 was 0.706, the residual 0.104 and linkage top-1 0.980: restricting the prompt to direct identifiers keeps utility and leaves linkage at the raw level, as for the rules.
 
 On the TM track, the gemma models removed almost all direct identifiers (residual 0.0–0.6%) and all Korean-numeral identifiers, but their recall over all policy-relevant entities was 0.64–0.77, and under P5 they left 32.6–40.0% of the entities that must be masked (mostly disease and symptom mentions). llama3.1:8b left 50.5% of direct identifiers; 15 of its 135 outputs were cut off at the 2,048-token limit, several of them repeating one entity. With thinking switched on, gemma4:12b timed out or was truncated on all five calls of a smoke test. LLMs thus close the direct-identifier gap on synthetic text, but they do not by themselves enforce a purpose policy, and their output volume, truncation and latency are operational risks.
 
-**Table 7.** Local LLM detectors. Clinical-style: stage 3, 400 test documents, closed vocabulary, seed 20261205. TM: 135 calls, `uniform_direct`, occurrence-weighted. [CI]
+**Table 7.** Local LLM detectors. Clinical-style: stage 3, 400 test documents, closed vocabulary, seed 20261205, subject-level bootstrap 95% CIs. TM: 135 calls, all direct identifiers masked, customer-level bootstrap 95% CIs; † conservative exact interval. External detectors on TM have no interval yet.
 
 | Track | Detector | Span F1 | Direct residual | Korean-numeral residual | Linkage top-1 | Disease retention | Failures / truncations | Seconds per item |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Clinical | Regex + dictionary (direct) | 0.886 | 0.335 | — | 0.988 | 1.000 | 0 | < 0.001 |
-| Clinical | llama3.1:8b, context | 0.906 | 0.081 | — | 0.229 | 0.204 | 11 / 400 | 28.5 |
-| Clinical | llama3.1:8b, blind | 0.706 | 0.104 | — | 0.980 | 1.000 | 2 / 400 | 10.0 |
-| TM | Digit regex | 0.024 | 0.944 | 1.000 | — | — | 0 | < 0.001 |
-| TM | gemma4:12b, cascade | 0.851 | 0.006 | 0.000 | — | — | 0 | 22.9 |
-| TM | gemma4:12b, LLM only | 0.828 | 0.003 | 0.000 | — | — | 0 | 23.3 |
-| TM | gemma4:26b, cascade | 0.762 | 0.000 | 0.000 | — | — | 0 | 8.2 |
-| TM | gemma4:26b, LLM only | 0.772 | 0.000 | 0.000 | — | — | 0 | 8.9 |
-| TM | llama3.1:8b, LLM only | 0.350 | 0.505 | 0.359 | — | — | 15 truncated | 24.0 |
+| Clinical | Regex + dictionary (direct) | 0.886 [0.885–0.887] | 0.335 [0.331–0.339] | — | 0.988 [0.970–1.000] | 1.000 | 0 | < 0.001 |
+| Clinical | llama3.1:8b, context | 0.906 [0.899–0.913] | 0.081 [0.073–0.090] | — | 0.229 [0.156–0.309] | 0.204 | 11 / 400 | 28.5 |
+| Clinical | llama3.1:8b, blind | 0.706 [0.701–0.710] | 0.104 [0.095–0.113] | — | 0.980 [0.960–0.995] | 1.000 | 2 / 400 | 10.0 |
+| TM | Digit regex | 0.024 [0.014–0.035] | 0.944 [0.917–0.969] | 1.000 [0.921–1.000]† | — | — | 0 | < 0.001 |
+| TM | gemma4:12b, cascade | 0.851 [0.845–0.857] | 0.006 [0.000–0.016] | 0.000 [0.000–0.079]† | — | — | 0 | 22.9 |
+| TM | gemma4:12b, LLM only | 0.828 [0.818–0.839] | 0.003 [0.000–0.010] | 0.000 [0.000–0.079]† | — | — | 0 | 23.3 |
+| TM | gemma4:26b, cascade | 0.762 [0.737–0.786] | 0.000 [0.000–0.079]† | 0.000 [0.000–0.079]† | — | — | 0 | 8.2 |
+| TM | gemma4:26b, LLM only | 0.772 [0.757–0.787] | 0.000 [0.000–0.079]† | 0.000 [0.000–0.079]† | — | — | 0 | 8.9 |
+| TM | llama3.1:8b, LLM only | 0.350 [0.324–0.373] | 0.505 [0.450–0.562] | 0.359 [0.290–0.435] | — | — | 15 truncated | 24.0 |
 | TM | spaCy | 0.053 | 0.690 | 0.886 | — | — | 0 | 0.018 |
 | TM | HF `korean-pii-ner-v3` | 0.114 | 0.653 | 0.958 | — | — | 0 | 0.611 |
 | TM | Presidio + HF backend | 0.144 | 0.560 | 0.958 | — | — | 0 | 0.617 |
@@ -358,7 +358,7 @@ Our findings extend the attacker-centred evaluation of Lison et al. (2021), Pil�
 
 **Uneven LLM coverage.** One LLM was run on the full clinical-style test (one realization, closed vocabulary) and gemma models on the synthetic TM corpus; no LLM or public detector was run on the open-vocabulary LLM condition or on D61. LLM results depend on prompts, model versions and decoding settings, which we record.
 
-**Sample sizes and dependence.** The TM corpus has one realization of 135 calls. Wilson intervals for TM and D61 treat items as independent; intervals that account for clustering by customer or dialogue would be wider.
+**Sample sizes and dependence.** The TM corpus has one realization of 135 calls from 45 customers, so customer-level intervals are wide for linkage (27 P3 queries). Because the generator gives every call of a purpose the same structure, some TM rates vary little across customers (for example, the share of P5 must-mask entities left by the normalizer is 0.600 for every customer), and their bootstrap intervals understate real-world variability. D61 intervals currently treat numbers as independent.
 
 **Human review.** The review covered 30 items and two raters, one of whom is the author. The author scored first and before opening the answer key, and the scoring order is documented, but an author-rater may share the system designer's view; rater B's rationale was collected after scoring. The κ of 0.321 for the final verdict is a pilot estimate.
 
