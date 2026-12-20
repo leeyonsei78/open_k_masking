@@ -1,0 +1,248 @@
+{
+  "method": "Wilson score interval (95%); exact McNemar, two-sided",
+  "rows": [
+    {
+      "name": "TM regex_baseline direct residual (uniform_direct)",
+      "k": 305,
+      "n": 323,
+      "rate": 0.9442724458204335,
+      "wilson95": [
+        0.9136392416218903,
+        0.9644623340948207
+      ],
+      "note": ""
+    },
+    {
+      "name": "TM regex_baseline Korean-numeral identifier residual",
+      "k": 167,
+      "n": 167,
+      "rate": 1.0,
+      "wilson95": [
+        0.9775144812786577,
+        0.9999999999999999
+      ],
+      "note": ""
+    },
+    {
+      "name": "TM korean_num_norm_regex direct residual (uniform_direct)",
+      "k": 108,
+      "n": 323,
+      "rate": 0.33436532507739936,
+      "wilson95": [
+        0.28512945970225445,
+        0.38749469151137583
+      ],
+      "note": ""
+    },
+    {
+      "name": "TM korean_num_norm_regex Korean-numeral identifier residual",
+      "k": 0,
+      "n": 167,
+      "rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.02248551872134217
+      ],
+      "note": ""
+    },
+    {
+      "name": "TM normalizer + uniform_numeric_all business numbers deleted",
+      "k": 566,
+      "n": 809,
+      "rate": 0.6996291718170581,
+      "wilson95": [
+        0.6671572888369552,
+        0.7302141745584065
+      ],
+      "note": ""
+    },
+    {
+      "name": "TM P3 linkage top-1, regex + P3 policy",
+      "k": 18,
+      "n": 27,
+      "rate": 0.6666666666666666,
+      "wilson95": [
+        0.47824760507320074,
+        0.8135673850128435
+      ],
+      "note": "27 P3 calls, 45 candidates; chance 1/45"
+    },
+    {
+      "name": "TM P3 linkage top-1, normalizer + P3 policy",
+      "k": 3,
+      "n": 27,
+      "rate": 0.1111111111111111,
+      "wilson95": [
+        0.038520348283098374,
+        0.2805780081827982
+      ],
+      "note": "27 P3 calls, 45 candidates; chance 1/45"
+    },
+    {
+      "name": "TM P3 linkage top-1, oracle + P3 policy",
+      "k": 1,
+      "n": 27,
+      "rate": 0.037037037037037035,
+      "wilson95": [
+        0.006568145980785103,
+        0.18283465933575843
+      ],
+      "note": "27 P3 calls, 45 candidates; chance 1/45"
+    },
+    {
+      "name": "D61 pron regex_baseline identifier-like dual pairs residual",
+      "k": 4287,
+      "n": 4287,
+      "rate": 1.0,
+      "wilson95": [
+        0.9991047306553827,
+        0.9999999999999999
+      ],
+      "note": ""
+    },
+    {
+      "name": "D61 pron regex_baseline bracketed digit runs residual",
+      "k": 2313,
+      "n": 2313,
+      "rate": 1.0,
+      "wilson95": [
+        0.9983419414366621,
+        1.0
+      ],
+      "note": ""
+    },
+    {
+      "name": "D61 pron regex_baseline business-like masked (any)",
+      "k": 0,
+      "n": 165957,
+      "rate": 0.0,
+      "wilson95": [
+        0.0,
+        2.314677840222504e-05
+      ],
+      "note": ""
+    },
+    {
+      "name": "D61 pron regex_baseline 1-2 digit non-identifier masked (any)",
+      "k": 0,
+      "n": 147979,
+      "rate": 0.0,
+      "wilson95": [
+        0.0,
+        2.5958812405714557e-05
+      ],
+      "note": ""
+    },
+    {
+      "name": "D61 pron korean_num_norm_regex identifier-like dual pairs residual",
+      "k": 2694,
+      "n": 4287,
+      "rate": 0.6284114765570329,
+      "wilson95": [
+        0.6138373296894674,
+        0.6427556977076813
+      ],
+      "note": ""
+    },
+    {
+      "name": "D61 pron korean_num_norm_regex bracketed digit runs residual",
+      "k": 1278,
+      "n": 2313,
+      "rate": 0.5525291828793775,
+      "wilson95": [
+        0.5321949354905533,
+        0.572689237345205
+      ],
+      "note": ""
+    },
+    {
+      "name": "D61 pron korean_num_norm_regex business-like masked (any)",
+      "k": 108868,
+      "n": 165957,
+      "rate": 0.6560012533367077,
+      "wilson95": [
+        0.6537121668385804,
+        0.6582831179819519
+      ],
+      "note": ""
+    },
+    {
+      "name": "D61 pron korean_num_norm_regex 1-2 digit non-identifier masked (any)",
+      "k": 65979,
+      "n": 147979,
+      "rate": 0.44586731901148136,
+      "wilson95": [
+        0.4433362083394217,
+        0.44840124012376253
+      ],
+      "note": ""
+    },
+    {
+      "name": "D61 pron korean_num_norm_regex_raw identifier-like dual pairs residual",
+      "k": 2662,
+      "n": 4287,
+      "rate": 0.6209470492185678,
+      "wilson95": [
+        0.6063221271407795,
+        0.6353554109253816
+      ],
+      "note": ""
+    },
+    {
+      "name": "D61 pron korean_num_norm_regex_raw bracketed digit runs residual",
+      "k": 320,
+      "n": 2313,
+      "rate": 0.13834846519671423,
+      "wilson95": [
+        0.12487637089072372,
+        0.15301983835115457
+      ],
+      "note": ""
+    },
+    {
+      "name": "D61 pron korean_num_norm_regex_raw business-like masked (any)",
+      "k": 136579,
+      "n": 165957,
+      "rate": 0.8229782413516754,
+      "wilson95": [
+        0.8211344115617079,
+        0.8248071193300803
+      ],
+      "note": ""
+    },
+    {
+      "name": "D61 pron korean_num_norm_regex_raw 1-2 digit non-identifier masked (any)",
+      "k": 108697,
+      "n": 147979,
+      "rate": 0.7345434149440123,
+      "wilson95": [
+        0.7322874975987048,
+        0.7367871553523007
+      ],
+      "note": ""
+    }
+  ],
+  "tests": [
+    {
+      "name": "TM Korean-numeral identifiers: regex vs normalizer (exact McNemar)",
+      "discordant_regex_only_residual": 167,
+      "discordant_other": 0,
+      "p_two_sided": 1.0691058840368783e-50,
+      "log10_p_two_sided": -49.97097928022088
+    },
+    {
+      "name": "D61 pron identifier_like: regex vs normalizer (exact McNemar)",
+      "discordant_regex_only_residual": 1593,
+      "discordant_other": 0,
+      "p_two_sided": 0.0,
+      "log10_p_two_sided": -479.2397530970581
+    },
+    {
+      "name": "D61 pron bracket_digit_runs: regex vs normalizer (exact McNemar)",
+      "discordant_regex_only_residual": 1035,
+      "discordant_other": 0,
+      "p_two_sided": 5.43230922487e-312,
+      "log10_p_two_sided": -311.26501551655656
+    }
+  ]
+}
