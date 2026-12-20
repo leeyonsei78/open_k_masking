@@ -274,6 +274,17 @@ def split_of(path: Path) -> str:
     return "unknown"
 
 
+def dialog_entries(record: Mapping[str, Any]) -> list | None:
+    """The utterance list: ``dataSet.dialogs`` (real release) or top-level ``dialogs``."""
+
+    data_set = record.get("dataSet")
+    if isinstance(data_set, Mapping) and isinstance(data_set.get("dialogs"), list):
+        return data_set["dialogs"]
+    if isinstance(record.get("dialogs"), list):
+        return record["dialogs"]
+    return None
+
+
 def dialog_category(record: Mapping[str, Any]) -> str | None:
     data_set = record.get("dataSet")
     if not isinstance(data_set, Mapping):
@@ -296,25 +307,42 @@ class TextPathResolver:
     """Resolve a JSON ``textPath`` to a file under the data root.
 
     The path written in the JSON may be absolute, relative to the JSON file,
-    relative to the dataset root, or carry folders that the release renamed.
-    The resolver tries the stored path with leading folders dropped one at a
-    time against the JSON's folder and the data root, remembers which rule
-    worked, and falls back to a file-name index built once over the data root.
+    relative to any folder between the JSON file and the data root (the real
+    release keeps ``D61/...`` paths relative to its ``[라벨]..._label_N``
+    folder), or carry folders that the release renamed.  The resolver tries
+    the stored path, with leading folders dropped one at a time, against the
+    JSON's folder and each of its ancestors up to the data root.  It remembers
+    the rule that worked, and falls back to a file-name index built once over
+    the data root.
     """
 
     def __init__(self, data_root: Path) -> None:
         self.data_root = data_root
-        self._rule: tuple[str, int] | None = None
+        self._root_resolved = data_root.resolve()
+        self._rule: tuple[int, int] | None = None
         self._index: dict[str, list[Path]] | None = None
         self.methods: Counter[str] = Counter()
+        self._bases_for: tuple[Path, list[Path]] | None = None
 
-    def _base(self, kind: str, json_path: Path) -> Path:
-        return json_path.parent if kind == "json_dir" else self.data_root
+    def _bases(self, json_path: Path) -> list[Path]:
+        # Utterances of one dialog share the JSON, so compute its folders once.
+        if self._bases_for is not None and self._bases_for[0] == json_path:
+            return self._bases_for[1]
+        bases = [json_path.parent]
+        for parent in json_path.parent.parents:
+            try:
+                parent.resolve().relative_to(self._root_resolved)
+            except ValueError:
+                break
+            bases.append(parent)
+        self._bases_for = (json_path, bases)
+        return bases
 
-    def _candidate(self, kind: str, drop: int, parts: Sequence[str], json_path: Path) -> Path | None:
-        if drop >= len(parts):
+    @staticmethod
+    def _candidate(bases: Sequence[Path], up: int, drop: int, parts: Sequence[str]) -> Path | None:
+        if up >= len(bases) or drop >= len(parts):
             return None
-        return self._base(kind, json_path).joinpath(*parts[drop:])
+        return bases[up].joinpath(*parts[drop:])
 
     def resolve(self, text_path: str, json_path: Path) -> Path | None:
         normalized = str(text_path).replace("\\", "/").strip()
@@ -328,21 +356,22 @@ class TextPathResolver:
         parts = [p for p in PurePosixPath(normalized).parts if p not in ("/", ".", "")]
         if parts and re.fullmatch(r"[A-Za-z]:", parts[0]):
             parts = parts[1:]
-        if self._rule is not None:
-            candidate = self._candidate(self._rule[0], self._rule[1], parts, json_path)
-            if candidate is not None and candidate.is_file():
-                self.methods[f"{self._rule[0]}:drop{self._rule[1]}"] += 1
-                return candidate
-        for drop in range(len(parts)):
-            for kind in ("json_dir", "data_root"):
-                candidate = self._candidate(kind, drop, parts, json_path)
-                if candidate is not None and candidate.is_file():
-                    self._rule = (kind, drop)
-                    self.methods[f"{kind}:drop{drop}"] += 1
-                    return candidate
         if not parts:
             self.methods["unresolved"] += 1
             return None
+        bases = self._bases(json_path)
+        if self._rule is not None:
+            candidate = self._candidate(bases, *self._rule, parts)
+            if candidate is not None and candidate.is_file():
+                self.methods[f"up{self._rule[0]}:drop{self._rule[1]}"] += 1
+                return candidate
+        for drop in range(len(parts)):
+            for up in range(len(bases)):
+                candidate = self._candidate(bases, up, drop, parts)
+                if candidate is not None and candidate.is_file():
+                    self._rule = (up, drop)
+                    self.methods[f"up{up}:drop{drop}"] += 1
+                    return candidate
         if self._index is None:
             self._index = {}
             for path in self.data_root.rglob("*.txt"):
@@ -365,8 +394,14 @@ class TextPathResolver:
         return best
 
 
-def iter_label_json(data_root: Path) -> Iterator[Path]:
-    yield from sorted(data_root.rglob("*.json"))
+def iter_label_json(data_root: Path, path_filter: str | None = None) -> Iterator[Path]:
+    """Every ``.json`` under the root; with ``path_filter`` only those with a
+    folder of exactly that name (e.g. ``D61``) between the root and the file."""
+
+    for path in sorted(data_root.rglob("*.json")):
+        if path_filter and path_filter not in path.relative_to(data_root).parts[:-1]:
+            continue
+        yield path
 
 
 @dataclass
@@ -381,9 +416,10 @@ def discover_dialogs(
     data_root: Path,
     category: str,
     stats: Counter[str],
+    path_filter: str | None = None,
 ) -> list[DialogRef]:
     found: list[DialogRef] = []
-    for json_path in iter_label_json(data_root):
+    for json_path in iter_label_json(data_root, path_filter):
         stats["json_files_seen"] += 1
         try:
             text, encoding = read_text_file(json_path)
@@ -393,9 +429,11 @@ def discover_dialogs(
             continue
         if encoding != "utf-8-sig":
             stats[f"json_encoding_{encoding}"] += 1
-        if not isinstance(record, dict) or not isinstance(record.get("dialogs"), list):
+        if not isinstance(record, dict) or dialog_entries(record) is None:
             stats["json_not_dialog"] += 1
             continue
+        stats["json_dialogs_nested" if isinstance(record.get("dataSet"), Mapping)
+              and isinstance(record["dataSet"].get("dialogs"), list) else "json_dialogs_top_level"] += 1
         if not matches_category(record, json_path, category):
             stats["json_other_category"] += 1
             continue
@@ -428,8 +466,16 @@ def sample_dialogs(dialogs: Sequence[DialogRef], per_split: int, seed: int) -> l
 
 
 def speaker_types(record: Mapping[str, Any]) -> dict[str, str]:
+    """Speaker id -> type, from ``dataSet.typeInfo.speakers`` or ``dataSet.speakers``."""
+
     data_set = record.get("dataSet")
-    speakers = data_set.get("speakers") if isinstance(data_set, Mapping) else None
+    speakers = None
+    if isinstance(data_set, Mapping):
+        type_info = data_set.get("typeInfo")
+        if isinstance(type_info, Mapping) and isinstance(type_info.get("speakers"), list):
+            speakers = type_info["speakers"]
+        elif isinstance(data_set.get("speakers"), list):
+            speakers = data_set["speakers"]
     result: dict[str, str] = {}
     if isinstance(speakers, list):
         for speaker in speakers:

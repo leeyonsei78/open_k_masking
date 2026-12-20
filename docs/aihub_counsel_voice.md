@@ -81,11 +81,20 @@ LLM은 TM 실험의 `TmCascadeDetector` 프롬프트(목적 P1, 기본 `llm_only
 
 ## 4. PC 실행 방법 (PowerShell)
 
-라벨 JSON이 압축 해제된 폴더를 `--data-root`로 준다. 폴더 이름을 코드에
-박아 두지 않았다. 변환기가 그 아래 모든 JSON을 읽고 `dataSet.typeInfo.category`가
-`금융`인 대화만 고른다(`--category D61`처럼 폴더 이름으로도 고를 수 있다).
-`C:\vm_originals\AI_Hub_data` 전체를 줘도 되지만, `25.금융분야 고객상담 데이터`의
-JSON 15만여 개까지 읽게 되어 느리다. 상담 음성 폴더를 직접 주는 편이 빠르다.
+라벨 JSON이 압축 해제된 폴더를 `--data-root`로 준다. 실제 배포본의 D61 위치(2026-12-20 PC 확인):
+
+- `상담 음성\Training\[라벨]KtelSpeech_train_D61_label_0\D61` (그리고 `..._label_1\D61` 등)
+- `상담 음성\Validation\[라벨]KtelSpeech_valid_D61_label_0\D61`
+
+변환기는 `--data-root` 아래를 모두 내려가며 JSON을 찾으므로 `label_0`, `label_1` …
+폴더를 따로 적을 필요가 없다. `--path-filter D61`을 주면 `D61` 폴더 아래 JSON만 읽어
+D60·D62의 JSON(합쳐서 수만 개)을 건너뛴다. 대화는 `dataSet.typeInfo.category`가
+`금융`인 것만 고른다.
+
+JSON 구조: 실제 배포본은 `dataSet.dialogs`, `dataSet.typeInfo.speakers`처럼 모든 것이
+`dataSet` 아래에 있다. 변환기는 이 모양과 최상위 `dialogs` 모양을 모두 읽는다.
+`textPath`(예: `D61/J91/.../x.txt` 꼴)는 JSON 폴더와 그 위 폴더들(`[라벨]..._label_N`까지)
+을 차례로 기준으로 삼아 찾는다. 어떤 규칙으로 찾았는지는 `text_path_resolution`에 남는다.
 
 ```powershell
 cd C:\work\open_k_masking
@@ -99,9 +108,9 @@ $env:PYTHONIOENCODING = "utf-8"
 
 ```powershell
 python scripts/convert_aihub_counsel.py `
-  --data-root "C:\vm_originals\AI_Hub_data\상담 음성" `
+  --data-root "C:\vm_originals\AI_Hub_data\상담 음성" --path-filter D61 `
   --out-dir "C:\vm_originals\aihub_counsel_out\d61_smoke" `
-  --sample-per-split 50 --tag d61_smoke --show-placeholder-labels
+  --sample-per-split 50 --tag d61_smoke
 ```
 
 확인할 것: 마지막 줄의 대화·발화·쌍 개수가 0이 아닌지,
@@ -112,7 +121,7 @@ python scripts/convert_aihub_counsel.py `
 
 ```powershell
 python scripts/convert_aihub_counsel.py `
-  --data-root "C:\vm_originals\AI_Hub_data\상담 음성" `
+  --data-root "C:\vm_originals\AI_Hub_data\상담 음성" --path-filter D61 `
   --out-dir "C:\vm_originals\aihub_counsel_out\d61" `
   --tag d61 --show-placeholder-labels
 ```
@@ -122,7 +131,8 @@ python scripts/convert_aihub_counsel.py `
 `second_paren_zero_word` 12,321, `digit_bucket` 147,969 / 25,785 / 42,729 / 5,219,
 발화 554,248. 다르면 실행을 멈추고 차이를 알려 준다.
 `--show-placeholder-labels`는 20회 이상 나온 `[...]` 표기를 화면에만 보여 준다
-(파일에는 해시만 남는다).
+(파일에는 해시만 남는다). OpenCode 같은 도구 안에서 돌리면 도구가 이 출력을 가리거나
+AI에게 넘길 수 있으므로, 이 단계는 PowerShell 창에서 직접 돌리고 화면을 사람이 읽는다.
 
 ### 4.3 규칙 탐지기 평가
 

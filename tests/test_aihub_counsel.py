@@ -48,8 +48,16 @@ FINANCE_DIALOG_B = [
 EDUCATION_DIALOG = [("1", "수업은 (3)/(세) 시간이에요")]
 
 
+SPEAKERS = [
+    {"id": "1", "gender": "F", "type": "상담사", "age": "30", "residence": "x"},
+    {"id": "2", "gender": "M", "type": "고객", "age": "40", "residence": "x"},
+]
+
+
 def _write_dialog(root: Path, split_dir: str, domain: str, category: str, dialog_id: str,
                   lines, *, encoding: str = "utf-8") -> Path:
+    """Flat shape: top-level ``dialogs``, speakers under ``dataSet``."""
+
     folder = root / split_dir / "라벨링데이터" / domain / dialog_id
     folder.mkdir(parents=True, exist_ok=True)
     dialogs = []
@@ -68,10 +76,7 @@ def _write_dialog(root: Path, split_dir: str, domain: str, category: str, dialog
             "version": "1.0",
             "date": "20210101",
             "typeInfo": {"category": category, "subcategory": "x", "place": "x"},
-            "speakers": [
-                {"id": "1", "gender": "F", "type": "상담사", "age": "30", "residence": "x"},
-                {"id": "2", "gender": "M", "type": "고객", "age": "40", "residence": "x"},
-            ],
+            "speakers": SPEAKERS,
             "inputType": "x",
         },
         "dialogs": dialogs,
@@ -79,6 +84,54 @@ def _write_dialog(root: Path, split_dir: str, domain: str, category: str, dialog
     path = folder / f"{dialog_id}.json"
     path.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
     return path
+
+
+def _write_nested_dialog(root: Path, split: str, label_folder: str, domain: str, category: str,
+                         dialog_id: str, lines) -> Path:
+    """Shape of the real release: everything under ``dataSet``, speakers under
+    ``typeInfo``, and ``textPath`` relative to the ``[라벨]..._label_N`` folder."""
+
+    label_root = root / split / label_folder
+    relative = Path(domain) / "J91" / dialog_id
+    folder = label_root / relative
+    folder.mkdir(parents=True, exist_ok=True)
+    dialogs = []
+    for index, (speaker, text) in enumerate(lines):
+        name = f"{dialog_id}_{index:04d}.txt"
+        (folder / name).write_text(text, encoding="utf-8")
+        dialogs.append(
+            {
+                "speaker": speaker,
+                "audioPath": (relative / name.replace(".txt", ".wav")).as_posix(),
+                "textPath": (relative / name).as_posix(),
+            }
+        )
+    record = {
+        "dataSet": {
+            "version": "1.0",
+            "date": "20210101",
+            "typeInfo": {"category": category, "subcategory": "x", "place": "x",
+                         "speakers": SPEAKERS, "inputType": "x"},
+            "dialogs": dialogs,
+        }
+    }
+    path = folder / f"{dialog_id}.json"
+    path.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+@pytest.fixture()
+def nested_root(tmp_path: Path) -> Path:
+    root = tmp_path / "상담 음성"
+    _write_nested_dialog(root, "Training", "[라벨]KtelSpeech_train_D61_label_0", "D61", "금융",
+                         "S0000001", FINANCE_DIALOG_A)
+    _write_nested_dialog(root, "Training", "[라벨]KtelSpeech_train_D61_label_1", "D61", "금융",
+                         "S0000002", FINANCE_DIALOG_A[:2])
+    _write_nested_dialog(root, "Validation", "[라벨]KtelSpeech_valid_D61_label_0", "D61", "금융",
+                         "S0000003", FINANCE_DIALOG_B)
+    _write_nested_dialog(root, "Training", "[라벨]KtelSpeech_train_D60_label_0", "D60", "교육",
+                         "S0000004", EDUCATION_DIALOG)
+    return root
 
 
 @pytest.fixture()
@@ -282,3 +335,33 @@ def test_evaluate_ollama_checkpoint_and_resume(data_root: Path, tmp_path: Path, 
     assert len(calls) == 2  # everything came from the checkpoint
     results = json.loads((tmp_path / "e.json").read_text(encoding="utf-8"))
     assert results["ollama"]["runs"]["fake:1b|pronunciation"]["calls"]["resumed"] == 2
+
+
+def test_converter_reads_nested_release_shape(nested_root: Path, tmp_path: Path):
+    out_dir, artifact_dir = _convert(nested_root, tmp_path)
+    records = [json.loads(line) for line in (out_dir / "views.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert {record["dialog_id"] for record in records} == {"S0000001", "S0000002", "S0000003"}
+    assert {record["split"] for record in records} == {"train", "valid"}
+    assert records[0]["speaker_type"] == "상담사"
+    stats = json.loads((artifact_dir / "convert_stats_d61.json").read_text(encoding="utf-8"))
+    assert stats["dialogs_used"] == 3
+    assert stats["discovery"]["json_other_category"] == 1
+    assert stats["discovery"]["json_dialogs_nested"] == 4
+    assert stats["conversion"].get("text_file_missing", 0) == 0
+    assert stats["conversion"]["utterances"] == 4 + 2 + 2
+    # textPath "D61/J91/<id>/<file>.txt" resolves against the [라벨]..._label_N folder.
+    assert set(stats["text_path_resolution"]) == {"up3:drop0"}
+    assert stats["pairs"]["dual_pairs_with_digits"] == 4 + 2 + 1
+
+
+def test_converter_path_filter_skips_other_domains(nested_root: Path, tmp_path: Path):
+    _, artifact_dir = _convert(nested_root, tmp_path, "--path-filter", "D61")
+    stats = json.loads((artifact_dir / "convert_stats_d61.json").read_text(encoding="utf-8"))
+    assert stats["discovery"]["json_files_seen"] == 3
+    assert stats["dialogs_used"] == 3
+
+
+def test_converter_reports_zero_match(nested_root: Path, tmp_path: Path):
+    with pytest.raises(SystemExit) as error:
+        _convert(nested_root, tmp_path, "--category", "보험")
+    assert "json_other_category" in str(error.value)

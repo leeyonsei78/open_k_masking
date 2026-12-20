@@ -39,6 +39,7 @@ from pseudonym_lab.aihub_counsel import (  # noqa: E402
     add_utterance_stats,
     build_views,
     decode_bytes,
+    dialog_entries,
     discover_dialogs,
     empty_pair_stats,
     finalize_pair_stats,
@@ -94,11 +95,11 @@ def convert(args: argparse.Namespace) -> dict:
 
     started = time.perf_counter()
     discovery = Counter()
-    dialogs = discover_dialogs(data_root, args.category, discovery)
+    dialogs = discover_dialogs(data_root, args.category, discovery, args.path_filter or None)
     if not dialogs:
         raise SystemExit(
             f"No dialog JSON with category {args.category!r} under {data_root}. "
-            "Check --data-root and --category."
+            f"Check --data-root, --category and --path-filter. Discovery counts: {dict(discovery)}"
         )
     chosen = sample_dialogs(dialogs, args.sample_per_split, args.seed)
 
@@ -120,7 +121,7 @@ def convert(args: argparse.Namespace) -> dict:
             roles = speaker_types(dialog.record)
             text_hashes: list[str] = []
             utterances = 0
-            for index, entry in enumerate(dialog.record.get("dialogs", [])):
+            for index, entry in enumerate(dialog_entries(dialog.record) or []):
                 if not isinstance(entry, dict):
                     counts["dialog_entry_not_object"] += 1
                     continue
@@ -184,6 +185,7 @@ def convert(args: argparse.Namespace) -> dict:
     stats = {
         "dataset": "AI Hub 상담 음성 (dataSetSn 100), label files only",
         "category": args.category,
+        "path_filter": args.path_filter or None,
         "sample_per_split": args.sample_per_split,
         "seed": args.seed,
         "discovery": dict(sorted(discovery.items())),
@@ -242,6 +244,8 @@ def build_parser() -> argparse.ArgumentParser:
                         help="views.jsonl을 쓸 로컬 폴더(저장소 밖이어야 함)")
     parser.add_argument("--category", default="금융",
                         help="dataSet.typeInfo.category 값 또는 경로의 폴더 이름(예: D61)")
+    parser.add_argument("--path-filter", default="",
+                        help="이 이름의 폴더 아래 JSON만 읽음(예: D61). 비우면 전부 읽음")
     parser.add_argument("--sample-per-split", type=int, default=0,
                         help="split별 대화 수 표본(0 = 전부)")
     parser.add_argument("--seed", type=int, default=20261220)
