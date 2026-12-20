@@ -8,7 +8,11 @@
     "utterances_evaluated": 554248,
     "seed": 20261220,
     "limit_dialogs": 0,
-    "bracket_mode": "protected"
+    "bracket_mode": "protected",
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 20261220,
+    "mask_labels": "all",
+    "masked_label_set": "all detected"
   },
   "bracket_digit_runs": null,
   "definitions": {
@@ -27,7 +31,7 @@
       "status": "ok",
       "dialogs": 16315,
       "error_types": {},
-      "elapsed_seconds": 14.86,
+      "elapsed_seconds": 13.52,
       "views": {
         "pronunciation": {
           "utterances": 554248,
@@ -520,6 +524,82 @@
             "labels_on_gold": {},
             "labels_outside_gold": {
               "PHONE": 4
+            }
+          },
+          "ci": {
+            "identifier_like_residual": {
+              "estimate": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "numerator": 4287.0,
+              "denominator": 4287.0,
+              "clusters_with_data": 2967,
+              "undefined_replicates": 0,
+              "exact_cluster_bound": {
+                "lower": 0.9987574697650515,
+                "upper": 1.0,
+                "n_clusters": 2967
+              }
+            },
+            "bracket_digit_runs_residual": {
+              "estimate": null,
+              "lower": null,
+              "upper": null,
+              "numerator": 0.0,
+              "denominator": 0.0,
+              "clusters_with_data": 0,
+              "undefined_replicates": 2000
+            },
+            "identifier_like_with_bracket_runs_residual": {
+              "estimate": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "numerator": 4287.0,
+              "denominator": 4287.0,
+              "clusters_with_data": 2967,
+              "undefined_replicates": 0,
+              "exact_cluster_bound": {
+                "lower": 0.9987574697650515,
+                "upper": 1.0,
+                "n_clusters": 2967
+              }
+            },
+            "business_like_masked_any": {
+              "estimate": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "numerator": 0.0,
+              "denominator": 165957.0,
+              "clusters_with_data": 15559,
+              "undefined_replicates": 0,
+              "exact_cluster_bound": {
+                "lower": 0.0,
+                "upper": 0.00023706164862224988,
+                "n_clusters": 15559
+              }
+            },
+            "short_1_2_digits_masked_any": {
+              "estimate": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "numerator": 0.0,
+              "denominator": 147979.0,
+              "clusters_with_data": 15599,
+              "undefined_replicates": 0,
+              "exact_cluster_bound": {
+                "lower": 0.0,
+                "upper": 0.0002364538311484532,
+                "n_clusters": 15599
+              }
+            },
+            "outside_gold_per_1k_utterances": {
+              "estimate": 0.007216985898009555,
+              "lower": 0.001799480634083506,
+              "upper": 0.01449058402634075,
+              "numerator": 4.0,
+              "denominator": 554248.0,
+              "clusters_with_data": 16315,
+              "undefined_replicates": 0
             }
           }
         },
@@ -1053,6 +1133,67 @@
             "labels_outside_gold": {
               "PHONE": 4
             }
+          },
+          "ci": {
+            "identifier_like_residual": {
+              "estimate": 0.768136225798927,
+              "lower": 0.7541837101090112,
+              "upper": 0.7820572492205778,
+              "numerator": 3293.0,
+              "denominator": 4287.0,
+              "clusters_with_data": 2967,
+              "undefined_replicates": 0
+            },
+            "bracket_digit_runs_residual": {
+              "estimate": null,
+              "lower": null,
+              "upper": null,
+              "numerator": 0.0,
+              "denominator": 0.0,
+              "clusters_with_data": 0,
+              "undefined_replicates": 2000
+            },
+            "identifier_like_with_bracket_runs_residual": {
+              "estimate": 0.768136225798927,
+              "lower": 0.7541837101090112,
+              "upper": 0.7820572492205778,
+              "numerator": 3293.0,
+              "denominator": 4287.0,
+              "clusters_with_data": 2967,
+              "undefined_replicates": 0
+            },
+            "business_like_masked_any": {
+              "estimate": 0.0005784630958621811,
+              "lower": 0.00046613147091919876,
+              "upper": 0.000689289160897369,
+              "numerator": 96.0,
+              "denominator": 165957.0,
+              "clusters_with_data": 15559,
+              "undefined_replicates": 0
+            },
+            "short_1_2_digits_masked_any": {
+              "estimate": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "numerator": 0.0,
+              "denominator": 147979.0,
+              "clusters_with_data": 15599,
+              "undefined_replicates": 0,
+              "exact_cluster_bound": {
+                "lower": 0.0,
+                "upper": 0.0002364538311484532,
+                "n_clusters": 15599
+              }
+            },
+            "outside_gold_per_1k_utterances": {
+              "estimate": 0.007216985898009555,
+              "lower": 0.001799480634083506,
+              "upper": 0.01449058402634075,
+              "numerator": 4.0,
+              "denominator": 554248.0,
+              "clusters_with_data": 16315,
+              "undefined_replicates": 0
+            }
           }
         }
       }
@@ -1061,7 +1202,7 @@
       "status": "ok",
       "dialogs": 16315,
       "error_types": {},
-      "elapsed_seconds": 48.47,
+      "elapsed_seconds": 42.94,
       "views": {
         "pronunciation": {
           "utterances": 554248,
@@ -1785,6 +1926,62 @@
               "RESIDENT_ID": 5,
               "TERM_YEARS": 286
             }
+          },
+          "ci": {
+            "identifier_like_residual": {
+              "estimate": 0.6284114765570329,
+              "lower": 0.6107824009821715,
+              "upper": 0.6458401699992377,
+              "numerator": 2694.0,
+              "denominator": 4287.0,
+              "clusters_with_data": 2967,
+              "undefined_replicates": 0
+            },
+            "bracket_digit_runs_residual": {
+              "estimate": null,
+              "lower": null,
+              "upper": null,
+              "numerator": 0.0,
+              "denominator": 0.0,
+              "clusters_with_data": 0,
+              "undefined_replicates": 2000
+            },
+            "identifier_like_with_bracket_runs_residual": {
+              "estimate": 0.6284114765570329,
+              "lower": 0.6107824009821715,
+              "upper": 0.6458401699992377,
+              "numerator": 2694.0,
+              "denominator": 4287.0,
+              "clusters_with_data": 2967,
+              "undefined_replicates": 0
+            },
+            "business_like_masked_any": {
+              "estimate": 0.6560012533367077,
+              "lower": 0.652191614720009,
+              "upper": 0.6592301132005596,
+              "numerator": 108868.0,
+              "denominator": 165957.0,
+              "clusters_with_data": 15559,
+              "undefined_replicates": 0
+            },
+            "short_1_2_digits_masked_any": {
+              "estimate": 0.44586731901148136,
+              "lower": 0.4414492481459829,
+              "upper": 0.45003356809580264,
+              "numerator": 65979.0,
+              "denominator": 147979.0,
+              "clusters_with_data": 15599,
+              "undefined_replicates": 0
+            },
+            "outside_gold_per_1k_utterances": {
+              "estimate": 26.57113782999668,
+              "lower": 25.907412261939307,
+              "upper": 27.23189310435123,
+              "numerator": 14727.0,
+              "denominator": 554248.0,
+              "clusters_with_data": 16315,
+              "undefined_replicates": 0
+            }
           }
         },
         "spelling": {
@@ -2452,6 +2649,62 @@
               "RESIDENT_ID": 5,
               "TERM_YEARS": 286
             }
+          },
+          "ci": {
+            "identifier_like_residual": {
+              "estimate": 0.7077210170282249,
+              "lower": 0.6917095172181591,
+              "upper": 0.7236087102866121,
+              "numerator": 3034.0,
+              "denominator": 4287.0,
+              "clusters_with_data": 2967,
+              "undefined_replicates": 0
+            },
+            "bracket_digit_runs_residual": {
+              "estimate": null,
+              "lower": null,
+              "upper": null,
+              "numerator": 0.0,
+              "denominator": 0.0,
+              "clusters_with_data": 0,
+              "undefined_replicates": 2000
+            },
+            "identifier_like_with_bracket_runs_residual": {
+              "estimate": 0.7077210170282249,
+              "lower": 0.6917095172181591,
+              "upper": 0.7236087102866121,
+              "numerator": 3034.0,
+              "denominator": 4287.0,
+              "clusters_with_data": 2967,
+              "undefined_replicates": 0
+            },
+            "business_like_masked_any": {
+              "estimate": 0.5184535753237285,
+              "lower": 0.5141839737079483,
+              "upper": 0.5226442802097931,
+              "numerator": 86041.0,
+              "denominator": 165957.0,
+              "clusters_with_data": 15559,
+              "undefined_replicates": 0
+            },
+            "short_1_2_digits_masked_any": {
+              "estimate": 0.28256712101041365,
+              "lower": 0.27846141407239383,
+              "upper": 0.28665557151082577,
+              "numerator": 41814.0,
+              "denominator": 147979.0,
+              "clusters_with_data": 15599,
+              "undefined_replicates": 0
+            },
+            "outside_gold_per_1k_utterances": {
+              "estimate": 27.10519478644939,
+              "lower": 26.413824553568134,
+              "upper": 27.787389381408705,
+              "numerator": 15023.0,
+              "denominator": 554248.0,
+              "clusters_with_data": 16315,
+              "undefined_replicates": 0
+            }
           }
         }
       }
@@ -2460,7 +2713,7 @@
       "status": "ok",
       "dialogs": 16315,
       "error_types": {},
-      "elapsed_seconds": 50.53,
+      "elapsed_seconds": 41.9,
       "views": {
         "pronunciation": {
           "utterances": 554248,
@@ -3184,6 +3437,62 @@
               "RESIDENT_ID": 5,
               "TERM_YEARS": 286
             }
+          },
+          "ci": {
+            "identifier_like_residual": {
+              "estimate": 0.6209470492185678,
+              "lower": 0.6037419053160801,
+              "upper": 0.6385544974495092,
+              "numerator": 2662.0,
+              "denominator": 4287.0,
+              "clusters_with_data": 2967,
+              "undefined_replicates": 0
+            },
+            "bracket_digit_runs_residual": {
+              "estimate": null,
+              "lower": null,
+              "upper": null,
+              "numerator": 0.0,
+              "denominator": 0.0,
+              "clusters_with_data": 0,
+              "undefined_replicates": 2000
+            },
+            "identifier_like_with_bracket_runs_residual": {
+              "estimate": 0.6209470492185678,
+              "lower": 0.6037419053160801,
+              "upper": 0.6385544974495092,
+              "numerator": 2662.0,
+              "denominator": 4287.0,
+              "clusters_with_data": 2967,
+              "undefined_replicates": 0
+            },
+            "business_like_masked_any": {
+              "estimate": 0.8229782413516754,
+              "lower": 0.8199706582638552,
+              "upper": 0.8258024691616918,
+              "numerator": 136579.0,
+              "denominator": 165957.0,
+              "clusters_with_data": 15559,
+              "undefined_replicates": 0
+            },
+            "short_1_2_digits_masked_any": {
+              "estimate": 0.7345434149440123,
+              "lower": 0.7302617160848414,
+              "upper": 0.7384589945452579,
+              "numerator": 108697.0,
+              "denominator": 147979.0,
+              "clusters_with_data": 15599,
+              "undefined_replicates": 0
+            },
+            "outside_gold_per_1k_utterances": {
+              "estimate": 83.63764957203274,
+              "lower": 82.43364508718625,
+              "upper": 84.79762000329401,
+              "numerator": 46356.0,
+              "denominator": 554248.0,
+              "clusters_with_data": 16315,
+              "undefined_replicates": 0
+            }
           }
         },
         "spelling": {
@@ -3851,6 +4160,62 @@
               "RESIDENT_ID": 5,
               "TERM_YEARS": 286
             }
+          },
+          "ci": {
+            "identifier_like_residual": {
+              "estimate": 0.7077210170282249,
+              "lower": 0.6917095172181591,
+              "upper": 0.7236087102866121,
+              "numerator": 3034.0,
+              "denominator": 4287.0,
+              "clusters_with_data": 2967,
+              "undefined_replicates": 0
+            },
+            "bracket_digit_runs_residual": {
+              "estimate": null,
+              "lower": null,
+              "upper": null,
+              "numerator": 0.0,
+              "denominator": 0.0,
+              "clusters_with_data": 0,
+              "undefined_replicates": 2000
+            },
+            "identifier_like_with_bracket_runs_residual": {
+              "estimate": 0.7077210170282249,
+              "lower": 0.6917095172181591,
+              "upper": 0.7236087102866121,
+              "numerator": 3034.0,
+              "denominator": 4287.0,
+              "clusters_with_data": 2967,
+              "undefined_replicates": 0
+            },
+            "business_like_masked_any": {
+              "estimate": 0.5180799845743175,
+              "lower": 0.5138518263625826,
+              "upper": 0.5222766919741049,
+              "numerator": 85979.0,
+              "denominator": 165957.0,
+              "clusters_with_data": 15559,
+              "undefined_replicates": 0
+            },
+            "short_1_2_digits_masked_any": {
+              "estimate": 0.28243196669797743,
+              "lower": 0.278286008040938,
+              "upper": 0.2865609148989538,
+              "numerator": 41794.0,
+              "denominator": 147979.0,
+              "clusters_with_data": 15599,
+              "undefined_replicates": 0
+            },
+            "outside_gold_per_1k_utterances": {
+              "estimate": 86.7066728251613,
+              "lower": 85.47715191320327,
+              "upper": 87.85833871262408,
+              "numerator": 48057.0,
+              "denominator": 554248.0,
+              "clusters_with_data": 16315,
+              "undefined_replicates": 0
+            }
           }
         }
       }
@@ -3860,6 +4225,141 @@
       "reason": "needs a gold value dictionary; this dataset only has dual transcriptions"
     }
   },
+  "bootstrap": {
+    "method": "dialogue-cluster percentile bootstrap",
+    "confidence": 0.95,
+    "replicates": 2000,
+    "seed": 20261220,
+    "dialogues": 16315,
+    "contrasts": {
+      "identifier_like_residual: regex_baseline/pronunciation - korean_num_norm_regex/pronunciation": {
+        "a": "regex_baseline|pronunciation|identifier_like_residual",
+        "b": "korean_num_norm_regex|pronunciation|identifier_like_residual",
+        "estimate": 0.3715885234429671,
+        "lower": 0.3541598300007623,
+        "upper": 0.3892175990178285,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "bracket_digit_runs_residual: regex_baseline/pronunciation - korean_num_norm_regex/pronunciation": {
+        "a": "regex_baseline|pronunciation|bracket_digit_runs_residual",
+        "b": "korean_num_norm_regex|pronunciation|bracket_digit_runs_residual",
+        "estimate": null,
+        "lower": null,
+        "upper": null,
+        "undefined_replicates": 2000,
+        "excludes_zero": false
+      },
+      "bracket_digit_runs_residual: korean_num_norm_regex/pronunciation - korean_num_norm_regex_raw/pronunciation": {
+        "a": "korean_num_norm_regex|pronunciation|bracket_digit_runs_residual",
+        "b": "korean_num_norm_regex_raw|pronunciation|bracket_digit_runs_residual",
+        "estimate": null,
+        "lower": null,
+        "upper": null,
+        "undefined_replicates": 2000,
+        "excludes_zero": false
+      },
+      "business_like_masked_any: korean_num_norm_regex_raw/pronunciation - korean_num_norm_regex/pronunciation": {
+        "a": "korean_num_norm_regex_raw|pronunciation|business_like_masked_any",
+        "b": "korean_num_norm_regex|pronunciation|business_like_masked_any",
+        "estimate": 0.16697698801496774,
+        "lower": 0.16439186292371294,
+        "upper": 0.1697179167334153,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "short_1_2_digits_masked_any: korean_num_norm_regex_raw/pronunciation - korean_num_norm_regex/pronunciation": {
+        "a": "korean_num_norm_regex_raw|pronunciation|short_1_2_digits_masked_any",
+        "b": "korean_num_norm_regex|pronunciation|short_1_2_digits_masked_any",
+        "estimate": 0.28867609593253096,
+        "lower": 0.28535389033101355,
+        "upper": 0.2920534395588411,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "outside_gold_per_1k_utterances: korean_num_norm_regex_raw/pronunciation - korean_num_norm_regex/pronunciation": {
+        "a": "korean_num_norm_regex_raw|pronunciation|outside_gold_per_1k_utterances",
+        "b": "korean_num_norm_regex|pronunciation|outside_gold_per_1k_utterances",
+        "estimate": 57.06651174203606,
+        "lower": 56.23761158938105,
+        "upper": 57.930040243433375,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "identifier_like_residual: regex_baseline/spelling - korean_num_norm_regex/spelling": {
+        "a": "regex_baseline|spelling|identifier_like_residual",
+        "b": "korean_num_norm_regex|spelling|identifier_like_residual",
+        "estimate": 0.06041520877070217,
+        "lower": 0.05247140195835709,
+        "upper": 0.06762544268942444,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "bracket_digit_runs_residual: regex_baseline/spelling - korean_num_norm_regex/spelling": {
+        "a": "regex_baseline|spelling|bracket_digit_runs_residual",
+        "b": "korean_num_norm_regex|spelling|bracket_digit_runs_residual",
+        "estimate": null,
+        "lower": null,
+        "upper": null,
+        "undefined_replicates": 2000,
+        "excludes_zero": false
+      },
+      "bracket_digit_runs_residual: korean_num_norm_regex/spelling - korean_num_norm_regex_raw/spelling": {
+        "a": "korean_num_norm_regex|spelling|bracket_digit_runs_residual",
+        "b": "korean_num_norm_regex_raw|spelling|bracket_digit_runs_residual",
+        "estimate": null,
+        "lower": null,
+        "upper": null,
+        "undefined_replicates": 2000,
+        "excludes_zero": false
+      },
+      "business_like_masked_any: korean_num_norm_regex_raw/spelling - korean_num_norm_regex/spelling": {
+        "a": "korean_num_norm_regex_raw|spelling|business_like_masked_any",
+        "b": "korean_num_norm_regex|spelling|business_like_masked_any",
+        "estimate": -0.00037359074941101245,
+        "lower": -0.000615167469186137,
+        "upper": -0.00012728781111853994,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "short_1_2_digits_masked_any: korean_num_norm_regex_raw/spelling - korean_num_norm_regex/spelling": {
+        "a": "korean_num_norm_regex_raw|spelling|short_1_2_digits_masked_any",
+        "b": "korean_num_norm_regex|spelling|short_1_2_digits_masked_any",
+        "estimate": -0.00013515431243621423,
+        "lower": -0.0004304570623408735,
+        "upper": 0.00017583633579892064,
+        "undefined_replicates": 0,
+        "excludes_zero": false
+      },
+      "outside_gold_per_1k_utterances: korean_num_norm_regex_raw/spelling - korean_num_norm_regex/spelling": {
+        "a": "korean_num_norm_regex_raw|spelling|outside_gold_per_1k_utterances",
+        "b": "korean_num_norm_regex|spelling|outside_gold_per_1k_utterances",
+        "estimate": 59.60147803871192,
+        "lower": 58.75269123667632,
+        "upper": 60.48827385455599,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "identifier_like_residual: regex_baseline/pronunciation - regex_baseline/spelling": {
+        "a": "regex_baseline|pronunciation|identifier_like_residual",
+        "b": "regex_baseline|spelling|identifier_like_residual",
+        "estimate": 0.23186377420107296,
+        "lower": 0.2179427507794221,
+        "upper": 0.24581628989098886,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "identifier_like_residual: korean_num_norm_regex/pronunciation - korean_num_norm_regex/spelling": {
+        "a": "korean_num_norm_regex|pronunciation|identifier_like_residual",
+        "b": "korean_num_norm_regex|spelling|identifier_like_residual",
+        "estimate": -0.07930954047119199,
+        "lower": -0.10246048038411136,
+        "upper": -0.056129164210074106,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      }
+    }
+  },
   "ollama": null,
-  "elapsed_seconds": 120.5
+  "elapsed_seconds": 105.6
 }

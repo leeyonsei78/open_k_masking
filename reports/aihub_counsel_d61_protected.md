@@ -5,6 +5,7 @@
 - views sha256: `e89d8f79727b8552cfa834e7108effbe698ebf1d45838a02c2d83de6e7ca1c96`
 - 대화 16315개, 발화 554248개
 - 괄호 숫자 처리: `protected`
+- 가린 라벨: `all` (all detected)
 - 잔존(residual): 정답 숫자 구간의 공백 아닌 글자가 하나라도 가려지지 않은 비율
 - 미처리(untouched): 정답 구간에 마스크가 전혀 닿지 않은 비율
 - 마스킹률(masked any): 조금이라도 가린 비율. 짧은 숫자·업무 숫자에서는 과잉 마스킹 지표
@@ -19,6 +20,35 @@
 | korean_num_norm_regex | spelling | 4287 | 0.708 | 0 | - | 0.518 | 0.283 | 27.105 |
 | korean_num_norm_regex_raw | pronunciation | 4287 | 0.621 | 0 | - | 0.823 | 0.735 | 83.638 |
 | korean_num_norm_regex_raw | spelling | 4287 | 0.708 | 0 | - | 0.518 | 0.282 | 86.707 |
+
+## 95% 신뢰구간 (대화 단위 부트스트랩)
+
+- 대화를 복원추출해 분자 합/분모 합을 다시 계산한 퍼센타일 구간. 반복 2000회, seed 20261220. 외부·LLM 방법은 각자 실행한 대화 묶음에서 따로 계산.
+- `†`: 추정치가 정확히 0 또는 1이라 구간 폭이 0인 경우, 대화 1개를 관측 1개로 본 보수적 정확 구간.
+
+| 방법 | 보기 | 식별자형 잔존 | 괄호 숫자 잔존 | 식별자형+괄호 잔존 | 업무형 마스킹률 | 1-2자리 마스킹률 | 정답 밖 마스크/1천 발화 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| regex_baseline | pronunciation | 1.000 [0.999, 1.000]† | - | 1.000 [0.999, 1.000]† | 0.000 [0.000, 0.000]† | 0.000 [0.000, 0.000]† | 0.0 [0.0, 0.0] |
+| regex_baseline | spelling | 0.768 [0.754, 0.782] | - | 0.768 [0.754, 0.782] | 0.001 [0.000, 0.001] | 0.000 [0.000, 0.000]† | 0.0 [0.0, 0.0] |
+| korean_num_norm_regex | pronunciation | 0.628 [0.611, 0.646] | - | 0.628 [0.611, 0.646] | 0.656 [0.652, 0.659] | 0.446 [0.441, 0.450] | 26.6 [25.9, 27.2] |
+| korean_num_norm_regex | spelling | 0.708 [0.692, 0.724] | - | 0.708 [0.692, 0.724] | 0.518 [0.514, 0.523] | 0.283 [0.278, 0.287] | 27.1 [26.4, 27.8] |
+| korean_num_norm_regex_raw | pronunciation | 0.621 [0.604, 0.639] | - | 0.621 [0.604, 0.639] | 0.823 [0.820, 0.826] | 0.735 [0.730, 0.738] | 83.6 [82.4, 84.8] |
+| korean_num_norm_regex_raw | spelling | 0.708 [0.692, 0.724] | - | 0.708 [0.692, 0.724] | 0.518 [0.514, 0.522] | 0.282 [0.278, 0.287] | 86.7 [85.5, 87.9] |
+
+### 짝지은 차이 (같은 재표집 대화에서 A - B)
+
+| 비교 | 차이 | 95% CI |
+|---|---:|---|
+| identifier_like_residual: regex_baseline/pronunciation - korean_num_norm_regex/pronunciation | 0.372 | [0.354, 0.389] |
+| business_like_masked_any: korean_num_norm_regex_raw/pronunciation - korean_num_norm_regex/pronunciation | 0.167 | [0.164, 0.170] |
+| short_1_2_digits_masked_any: korean_num_norm_regex_raw/pronunciation - korean_num_norm_regex/pronunciation | 0.289 | [0.285, 0.292] |
+| outside_gold_per_1k_utterances: korean_num_norm_regex_raw/pronunciation - korean_num_norm_regex/pronunciation | 57.067 | [56.238, 57.930] |
+| identifier_like_residual: regex_baseline/spelling - korean_num_norm_regex/spelling | 0.060 | [0.052, 0.068] |
+| business_like_masked_any: korean_num_norm_regex_raw/spelling - korean_num_norm_regex/spelling | -0.000 | [-0.001, -0.000] |
+| short_1_2_digits_masked_any: korean_num_norm_regex_raw/spelling - korean_num_norm_regex/spelling | -0.000 | [-0.000, 0.000] |
+| outside_gold_per_1k_utterances: korean_num_norm_regex_raw/spelling - korean_num_norm_regex/spelling | 59.601 | [58.753, 60.488] |
+| identifier_like_residual: regex_baseline/pronunciation - regex_baseline/spelling | 0.232 | [0.218, 0.246] |
+| identifier_like_residual: korean_num_norm_regex/pronunciation - korean_num_norm_regex/spelling | -0.079 | [-0.102, -0.056] |
 
 ## 자릿수별 잔존
 
