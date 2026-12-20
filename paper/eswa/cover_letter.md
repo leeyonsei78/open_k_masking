@@ -1,6 +1,6 @@
 <!-- Draft. Fill the [..] fields and check every statement before sending. -->
 
-[DATE]
+20 December 2026
 
 The Editor-in-Chief
 *Expert Systems with Applications*
@@ -28,4 +28,4 @@ Yours sincerely,
 Jongjae Lee
 Independent Researcher, Seoul, Republic of Korea
 ORCID 0009-0001-2693-1482
-[CORRESPONDING_EMAIL]
+privat@naver.com

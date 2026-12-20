@@ -319,5 +319,5 @@ Cells marked "Not reported" must be re-checked against the full papers before su
 - **G3 (experiment):** external baselines on D61 (`--external spacy,hf,presidio`,
   200 dialogues).
 - **G4 — done:** cluster bootstrap CIs (customer, subject, dialogue) in PR #6.
-- **G5 (text/admin):** anonymized repository mirror, LICENSE file (none in repo),
+- **G5 (text/admin):** anonymized repository mirror, LICENSE file (MIT, added at main f0c8999),
   verify all citations against full papers, ethics statement choice.

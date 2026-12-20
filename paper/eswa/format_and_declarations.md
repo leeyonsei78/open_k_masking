@@ -100,8 +100,9 @@ transcripts; Named entity recognition; Re-identification risk; Large language mo
       cited with. aihub.or.kr was not reachable from this workspace (HTTP 403), so the
       dataset page's own terms were not read; check them once before submission.
 - [ ] Title page: add the colleague rater's name to the acknowledgements (author will do this later).
-- [ ] Add a LICENSE file to the repository (none at main 9ea9337) so the data-
-      availability statement can name the licence.
+- [x] MIT LICENSE added at main f0c8999 (code and author-generated files; AI Hub data
+      excluded). Data availability names the MIT licence. The anonymous mirror must drop
+      or blank the copyright line in LICENSE, because it carries the author's name.
 - [ ] Blinded manuscript: no name, affiliation, acknowledgements, self-identifying
       phrases ("our previous work"), file metadata (Word *Inspect Document*).
 - [ ] Title page carries name, ORCID, affiliation, email, declarations.
