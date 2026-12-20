@@ -22,7 +22,7 @@ from pseudonym_lab.aihub_counsel import (
     join_dialog,
     split_dialog_spans,
 )
-from pseudonym_lab.schema import DetectedSpan
+from pseudonym_lab.schema import DetectedSpan, Document
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -365,3 +365,128 @@ def test_converter_reports_zero_match(nested_root: Path, tmp_path: Path):
     with pytest.raises(SystemExit) as error:
         _convert(nested_root, tmp_path, "--category", "보험")
     assert "json_other_category" in str(error.value)
+
+
+# --- bracketed digit words -------------------------------------------------
+
+from pseudonym_lab.aihub_counsel import (  # noqa: E402
+    digit_bracket_runs,
+    finalize_bracket_stats,
+    prepare_record,
+    utterance_record,
+)
+from collections import Counter  # noqa: E402
+
+BRACKET_LINE = "번호는 공일공 [일][이][삼][사] [오]-[육] 이고 [이름] 님, (3만 원)/(삼만 원) 그리고 [쓰리]"
+
+
+def _record(raw: str) -> dict:
+    views = build_views(raw)
+    return json.loads(json.dumps(utterance_record(
+        dialog_id="d", split="train", index=0, speaker="1", speaker_type="", views=views
+    ), ensure_ascii=False))
+
+
+def test_digit_bracket_runs_group_adjacent_tokens():
+    runs = digit_bracket_runs(BRACKET_LINE)
+    assert [(count, separator) for _, _, count, separator in runs] == [(6, "mixed"), (1, "single")]
+    start, end, _, _ = runs[0]
+    assert BRACKET_LINE[start:end] == "[일][이][삼][사] [오]-[육]"
+    assert digit_bracket_runs("[일] 그리고 [이]") == [(0, 3, 1, "single"), (8, 11, 1, "single")]
+
+
+def test_prepare_record_gold_strips_brackets_and_remaps():
+    stats = Counter()
+    record = prepare_record(_record(BRACKET_LINE), "gold", stats)
+    for view in ("pronunciation", "spelling"):
+        text = record[view]
+        assert "[일]" not in text and "[이름]" in text
+        spans = [text[s:e] for s, e, _ in record["bracket_gold"][view]]
+        assert spans == ["일이삼사 오-육", "쓰리"]
+        (ps, pe), = record[f"protected_{view}"]
+        assert text[ps:pe] == "[이름]"
+    pair = record["pairs"][0]
+    assert record["pronunciation"][pair["pron_start"]:pair["pron_end"]] == "삼만 원"
+    assert record["spelling"][pair["spell_start"]:pair["spell_end"]] == "3만 원"
+    summary = finalize_bracket_stats(stats)
+    assert summary["runs"] == 2 and summary["digit_tokens"] == 7
+    assert summary["run_length"] == {"1": 1, "6": 1}
+    assert summary["other_bracket_tokens"] == 1
+    assert summary["runs_with_digit_word_before"] == 1
+    assert summary["labels"]["쓰리"] == 1
+
+
+def test_prepare_record_keep_brackets_and_protected():
+    raw = _record(BRACKET_LINE)
+    kept = prepare_record(raw, "gold_keep_brackets")
+    assert kept["pronunciation"] == raw["pronunciation"]
+    assert [kept["pronunciation"][s:e] for s, e, _ in kept["bracket_gold"]["pronunciation"]] == [
+        "[일][이][삼][사] [오]-[육]", "[쓰리]"]
+    old = prepare_record(raw, "protected")
+    assert old == raw and "bracket_gold" not in old
+
+
+def test_bracket_run_inside_dual_pair_is_not_double_counted():
+    stats = Counter()
+    record = prepare_record(_record("(010-1234)/(공일공 [일][이][삼][사]) 입니다"), "gold", stats)
+    assert record["bracket_gold"]["pronunciation"] == []
+    assert stats["runs_inside_dual_pair"] == 1
+    pair = record["pairs"][0]
+    assert record["pronunciation"][pair["pron_start"]:pair["pron_end"]] == "공일공 일이삼사"
+
+
+def test_numeral_detector_finds_unbracketed_runs():
+    from pseudonym_lab.tm_detectors import TmBaselineDetector, TmNumeralDetector
+
+    record = prepare_record(_record("제 번호는 [공][일][공] [일][이][삼][사] [오][육][칠][팔] 이에요"), "gold")
+    gold = record["bracket_gold"]["pronunciation"]
+    assert [count for _, _, count in gold] == [11]
+    document = Document(doc_id="x", subject_id="x", note_type="t", text=record["pronunciation"], entities=())
+    numeral = ViewScorer()
+    numeral.add(record, "pronunciation", TmNumeralDetector().detect(document))
+    baseline = ViewScorer()
+    baseline.add(record, "pronunciation", TmBaselineDetector().detect(document))
+    assert numeral.result()["summary"]["bracket_digit_runs"]["residual_rate"] == 0.0
+    assert baseline.result()["summary"]["bracket_digit_runs"]["residual_rate"] == 1.0
+    old = prepare_record(_record("제 번호는 [공][일][공] 이에요"), "protected")
+    scorer = ViewScorer()
+    scorer.add(old, "pronunciation", ())
+    assert scorer.result()["summary"]["bracket_digit_runs"]["n"] == 0
+
+
+def test_evaluate_bracket_modes(tmp_path: Path):
+    views = tmp_path / "out" / "views.jsonl"
+    views.parent.mkdir()
+    lines = [_record("제 번호는 [공][일][공] [일][이][삼][사] 이에요"), _record(BRACKET_LINE)]
+    views.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in lines) + "\n", encoding="utf-8")
+    evaluate = _load_script("evaluate_aihub_counsel")
+    for mode in ("gold", "protected"):
+        output = tmp_path / f"{mode}.json"
+        evaluate.main(["--views", str(views), "--output", str(output),
+                       "--report", str(tmp_path / f"{mode}.md"), "--bracket-mode", mode])
+        results = json.loads(output.read_text(encoding="utf-8"))
+        summary = results["methods"]["korean_num_norm_regex"]["views"]["pronunciation"]["summary"]
+        if mode == "gold":
+            assert summary["bracket_digit_runs"]["n"] == 3
+            assert results["bracket_digit_runs"]["runs"] == 3
+        else:
+            assert summary["bracket_digit_runs"]["n"] == 0
+            assert results["bracket_digit_runs"] is None
+        text = output.read_text(encoding="utf-8") + (tmp_path / f"{mode}.md").read_text(encoding="utf-8")
+        assert "번호는" not in text and "이름" not in text
+
+
+def test_resolver_rejects_ambiguous_name_matches(tmp_path: Path):
+    root = tmp_path / "root"
+    for folder in ("a", "b"):
+        (root / folder).mkdir(parents=True)
+        (root / folder / "0001.txt").write_text("x", encoding="utf-8")
+    (root / "c").mkdir()
+    (root / "c" / "only.txt").write_text("x", encoding="utf-8")
+    json_path = root / "j" / "d.json"
+    json_path.parent.mkdir()
+    resolver = TextPathResolver(root)
+    assert resolver.resolve("missing/dir/0001.txt", json_path) is None
+    assert resolver.resolve("missing/dir/only.txt", json_path).name == "only.txt"
+    assert resolver.methods["name_index_ambiguous_rejected"] == 1
+    assert resolver.methods["name_index"] == 1

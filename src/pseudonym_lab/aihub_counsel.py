@@ -313,7 +313,7 @@ class TextPathResolver:
     the stored path, with leading folders dropped one at a time, against the
     JSON's folder and each of its ancestors up to the data root.  It remembers
     the rule that worked, and falls back to a file-name index built once over
-    the data root.
+    the data root, used only when exactly one file has that name.
     """
 
     def __init__(self, data_root: Path) -> None:
@@ -380,18 +380,15 @@ class TextPathResolver:
         if not options:
             self.methods["unresolved"] += 1
             return None
-
-        def score(path: Path) -> int:
-            tail = 0
-            for left, right in zip(reversed(path.parts), reversed(parts)):
-                if left != right:
-                    break
-                tail += 1
-            return tail
-
-        best = max(options, key=lambda path: (score(path), -len(str(path))))
-        self.methods["name_index" if len(options) == 1 else "name_index_ambiguous"] += 1
-        return best
+        if len(options) > 1:
+            # The file named in the JSON is missing and several other files
+            # share its name.  Taking any of them would read another
+            # utterance twice (this added 20 duplicate utterances to the
+            # first full D61 run), so the entry counts as missing.
+            self.methods["name_index_ambiguous_rejected"] += 1
+            return None
+        self.methods["name_index"] += 1
+        return options[0]
 
 
 def iter_label_json(data_root: Path, path_filter: str | None = None) -> Iterator[Path]:
@@ -607,21 +604,39 @@ def _overlaps(start: int, end: int, ranges: Iterable[tuple[int, int]]) -> bool:
     return any(start < other_end and other_start < end for other_start, other_end in ranges)
 
 
-def coverage(text: str, start: int, end: int, spans: Sequence[DetectedSpan]) -> str:
-    """'full', 'partial' or 'none' masking of the non-space characters in range."""
+def coverage_detail(
+    text: str, start: int, end: int, spans: Sequence[DetectedSpan]
+) -> tuple[str, str]:
+    """Masking status of the non-space characters in range, and for a partial
+    mask where the unmasked characters sit: ``head``, ``tail``, ``both_ends``
+    or ``middle``."""
 
     positions = [index for index in range(start, end) if not text[index].isspace()]
     if not positions:
-        return "empty"
-    covered = 0
-    for index in positions:
-        if any(span.start <= index < span.end for span in spans):
-            covered += 1
-    if covered == len(positions):
-        return "full"
-    if covered:
-        return "partial"
-    return "none"
+        return "empty", ""
+    flags = [any(span.start <= index < span.end for span in spans) for index in positions]
+    covered = sum(flags)
+    if covered == len(flags):
+        return "full", ""
+    if not covered:
+        return "none", ""
+    head = not flags[0]
+    tail = not flags[-1]
+    if head and tail:
+        where = "both_ends"
+    elif head:
+        where = "head"
+    elif tail:
+        where = "tail"
+    else:
+        where = "middle"
+    return "partial", where
+
+
+def coverage(text: str, start: int, end: int, spans: Sequence[DetectedSpan]) -> str:
+    """'full', 'partial' or 'none' masking of the non-space characters in range."""
+
+    return coverage_detail(text, start, end, spans)[0]
 
 
 def _rate(numerator: int, denominator: int) -> float | None:
@@ -636,6 +651,7 @@ class ViewScorer:
         self.by_type: dict[str, Counter[str]] = {name: Counter() for name in TYPE_GUESSES}
         self.by_bucket_type: dict[str, Counter[str]] = {}
         self.non_numeric = Counter()
+        self.bracket_by_bucket: dict[str, Counter[str]] = {bucket: Counter() for bucket in DIGIT_BUCKETS}
         self.detections = Counter()
         self.detection_labels_outside = Counter()
         self.detection_labels_on_gold = Counter()
@@ -650,7 +666,7 @@ class ViewScorer:
         for pair in record.get("pairs", []):
             start, end = gold_range(pair, view)
             gold.append((start, end))
-            status = coverage(text, start, end, spans)
+            status, where = coverage_detail(text, start, end, spans)
             if status == "empty":
                 continue
             if int(pair["digit_count"]) <= 0:
@@ -668,9 +684,22 @@ class ViewScorer:
             ):
                 counter["n"] += 1
                 counter[status] += 1
+                if where:
+                    counter[f"partial_{where}"] += 1
                 if pair.get("has_zero_word"):
                     counter["zero_word_n"] += 1
                     counter[f"zero_word_{status}"] += 1
+        for start, end, tokens in record.get("bracket_gold", {}).get(view, []):
+            start, end = int(start), int(end)
+            gold.append((start, end))
+            status, where = coverage_detail(text, start, end, spans)
+            if status == "empty":
+                continue
+            counter = self.bracket_by_bucket.setdefault(digit_bucket(int(tokens)), Counter())
+            counter["n"] += 1
+            counter[status] += 1
+            if where:
+                counter[f"partial_{where}"] += 1
         protected = protected_ranges(record, view)
         for span in spans:
             self.detections["total"] += 1
@@ -701,6 +730,13 @@ class ViewScorer:
             "untouched_rate": _rate(none, n),
             "masked_any_rate": _rate(full + partial, n),
         }
+        where = {
+            key[len("partial_"):]: value
+            for key, value in counter.items()
+            if key.startswith("partial_") and key != "partial"
+        }
+        if where:
+            result["partial_unmasked_at"] = dict(sorted(where.items()))
         zero_n = counter.get("zero_word_n", 0)
         if zero_n:
             result["zero_word_n"] = zero_n
@@ -722,12 +758,19 @@ class ViewScorer:
             bucket, type_guess = key.split("|", 1)
             if bucket == "1-2" and type_guess not in IDENTIFIER_LIKE_TYPES:
                 short.update(counter)
+        bracket = Counter()
+        for counter in self.bracket_by_bucket.values():
+            bracket.update(counter)
+        combined = Counter(identifier)
+        combined.update(bracket)
         per_1k = 1000 / self.utterances if self.utterances else 0.0
         return {
             "utterances": self.utterances,
             "detector_errors": self.errors,
             "summary": {
                 "identifier_like": self._summarize(identifier),
+                "bracket_digit_runs": self._summarize(bracket),
+                "identifier_like_with_bracket_runs": self._summarize(combined),
                 "business_like": self._summarize(business),
                 "short_1_2_digits_non_identifier": self._summarize(short),
                 "detections_outside_gold": self.detections.get("outside_gold", 0),
@@ -741,6 +784,9 @@ class ViewScorer:
                 key: self._summarize(value) for key, value in sorted(self.by_bucket_type.items())
             },
             "non_numeric_pairs": self._summarize(self.non_numeric),
+            "bracket_runs_by_length": {
+                key: self._summarize(value) for key, value in self.bracket_by_bucket.items()
+            },
             "detections": {
                 "total": self.detections.get("total", 0),
                 "on_gold": self.detections.get("on_gold", 0),
@@ -793,3 +839,226 @@ def join_dialog(texts: Sequence[str]) -> tuple[str, list[tuple[int, int]]]:
         offsets.append((position, position + len(text)))
         position += len(text) + 1
     return "\n".join(texts), offsets
+
+
+# ---------------------------------------------------------------------------
+# Bracketed digit words ([일], [공], [쓰리] ...)
+# ---------------------------------------------------------------------------
+#
+# On the full D61 run (2026-12-20) the 16 bracket values seen 20+ times were
+# all single digit words (sino, native and English readings).  They mark
+# digits read one at a time, most likely identifiers the dataset altered.
+# Treating them as opaque placeholders threw away exactly the Korean-numeral
+# identifier readings this study is about, so by default a run of adjacent
+# bracketed digit words now becomes a gold identifier span.
+
+#: Single-digit readings that may appear inside brackets.
+DIGIT_WORDS: frozenset[str] = frozenset(
+    {
+        # Sino-Korean
+        "공", "영", "일", "이", "삼", "사", "오", "육", "륙", "칠", "팔", "구",
+        # Native Korean, full and reduced forms
+        "빵", "하나", "한", "둘", "두", "셋", "세", "석", "넷", "네", "넉",
+        "다섯", "여섯", "일곱", "여덟", "아홉",
+        # English readings
+        "제로", "원", "투", "쓰리", "포", "파이브", "식스", "세븐", "에잇", "나인",
+    }
+)
+BRACKET_TOKEN_RE = re.compile(r"\[([^\[\]\n]{1,40})\]")
+#: What may sit between two bracketed digits of one run.
+RUN_GAP_RE = re.compile(r"[ \t\-.,·]{0,3}")
+#: A whole word made only of sino digit syllables (공일공, 삼사).
+_SINO_DIGIT_WORD = re.compile(r"[공영일이삼사오육칠팔구]+")
+
+BRACKET_MODES: tuple[str, ...] = ("gold", "gold_keep_brackets", "protected")
+
+
+def run_length_bucket(tokens: int) -> str:
+    return digit_bucket(tokens)
+
+
+def digit_bracket_runs(text: str) -> list[tuple[int, int, int, str]]:
+    """Runs of bracketed digit words: (start, end, token count, separator kind).
+
+    ``start``/``end`` cover the brackets.  Separator kind is ``none`` when the
+    tokens touch (``[공][일]``), ``space``, ``hyphen`` or ``mixed``.
+    """
+
+    tokens = [
+        match for match in BRACKET_TOKEN_RE.finditer(text) if match.group(1).strip() in DIGIT_WORDS
+    ]
+    runs: list[tuple[int, int, int, str]] = []
+    index = 0
+    while index < len(tokens):
+        first = tokens[index]
+        last = first
+        gaps: set[str] = set()
+        index += 1
+        while index < len(tokens):
+            gap = text[last.end() : tokens[index].start()]
+            if not RUN_GAP_RE.fullmatch(gap):
+                break
+            if not gap:
+                gaps.add("none")
+            elif gap.strip() == "":
+                gaps.add("space")
+            elif set(gap.replace(" ", "")) == {"-"}:
+                gaps.add("hyphen")
+            else:
+                gaps.add("mixed")
+            last = tokens[index]
+            index += 1
+        count = 1 + sum(1 for token in tokens if first.start() < token.start() <= last.start())
+        if not gaps:
+            separator = "single"
+        elif len(gaps) == 1:
+            separator = next(iter(gaps))
+        else:
+            separator = "mixed"
+        runs.append((first.start(), last.end(), count, separator))
+    return runs
+
+
+def _neighbour_word(text: str, position: int, direction: int) -> str:
+    """The whitespace-delimited word right before (-1) or after (+1) ``position``."""
+
+    if direction < 0:
+        left = text[:position].rstrip()
+        match = re.search(r"(\S+)$", left)
+    else:
+        right = text[position:].lstrip()
+        match = re.match(r"(\S+)", right)
+    return match.group(1) if match else ""
+
+
+class _OffsetMap:
+    """Old -> new character offsets after deleting a sorted set of positions."""
+
+    def __init__(self, removed: Sequence[int]) -> None:
+        self.removed = sorted(removed)
+
+    def __call__(self, position: int) -> int:
+        # Number of removed characters strictly before ``position``.
+        low, high = 0, len(self.removed)
+        while low < high:
+            middle = (low + high) // 2
+            if self.removed[middle] < position:
+                low = middle + 1
+            else:
+                high = middle
+        return position - low
+
+
+def prepare_record(
+    record: Mapping[str, Any],
+    mode: str = "gold",
+    stats: Counter[str] | None = None,
+) -> dict[str, Any]:
+    """Apply the bracket mode to one view record (from ``views.jsonl``).
+
+    * ``protected`` - the original behaviour: every ``[...]`` stays an opaque
+      placeholder, excluded from the metrics.
+    * ``gold`` - bracketed digit words lose their bracket characters (so a
+      detector sees ``공 일 공`` as an STT engine would write it) and every
+      run of them becomes a gold identifier span in ``bracket_gold``.  Other
+      brackets stay protected.  Pair offsets are remapped.
+    * ``gold_keep_brackets`` - the same gold spans, text left unchanged.
+
+    ``stats`` (optional) collects aggregate counts about the runs; it never
+    holds text other than the digit-word labels.
+    """
+
+    if mode not in BRACKET_MODES:
+        raise ValueError(f"unknown bracket mode: {mode}")
+    if mode == "protected":
+        return dict(record)
+    result = dict(record)
+    bracket_gold: dict[str, list[list[int]]] = {}
+    new_pairs = [dict(pair) for pair in record.get("pairs", [])]
+    for view in VIEWS:
+        text = record[view]
+        runs = digit_bracket_runs(text)
+        protected = [
+            (start, end)
+            for start, end in protected_ranges(record, view)
+            if not (
+                text[start:end].startswith("[")
+                and text[start + 1 : end - 1].strip() in DIGIT_WORDS
+            )
+        ]
+        pair_ranges = [gold_range(pair, view) for pair in record.get("pairs", [])]
+        kept_runs: list[tuple[int, int, int]] = []
+        for start, end, count, separator in runs:
+            inside = any(p_start <= start and end <= p_end for p_start, p_end in pair_ranges)
+            crossing = not inside and _overlaps(start, end, pair_ranges)
+            if stats is not None and view == "pronunciation":
+                stats["runs"] += 1
+                stats["tokens"] += count
+                stats[f"run_length|{count if count < 16 else '16+'}"] += 1
+                stats[f"run_bucket|{run_length_bucket(count)}"] += 1
+                stats[f"separator|{separator}"] += 1
+                if inside:
+                    stats["runs_inside_dual_pair"] += 1
+                if crossing:
+                    stats["runs_crossing_dual_pair"] += 1
+                if _SINO_DIGIT_WORD.fullmatch(_neighbour_word(text, start, -1).strip("[]")):
+                    stats["runs_with_digit_word_before"] += 1
+                if _SINO_DIGIT_WORD.fullmatch(_neighbour_word(text, end, +1).strip("[]")):
+                    stats["runs_with_digit_word_after"] += 1
+            if inside or crossing:
+                continue  # the dual pair is already gold for these digits
+            kept_runs.append((start, end, count))
+        if stats is not None and view == "pronunciation":
+            for match in BRACKET_TOKEN_RE.finditer(text):
+                inner = match.group(1).strip()
+                if inner in DIGIT_WORDS:
+                    stats[f"label|{inner}"] += 1
+                else:
+                    stats["other_bracket_tokens"] += 1
+
+        if mode == "gold_keep_brackets":
+            bracket_gold[view] = [[s, e, c] for s, e, c in kept_runs]
+            result[f"protected_{view}"] = [list(item) for item in protected]
+            continue
+
+        removed: list[int] = []
+        for match in BRACKET_TOKEN_RE.finditer(text):
+            if match.group(1).strip() in DIGIT_WORDS:
+                removed.extend((match.start(), match.end() - 1))
+        mapping = _OffsetMap(removed)
+        removed_set = set(removed)
+        result[view] = "".join(ch for i, ch in enumerate(text) if i not in removed_set)
+        bracket_gold[view] = [[mapping(s), mapping(e), c] for s, e, c in kept_runs]
+        result[f"protected_{view}"] = [[mapping(s), mapping(e)] for s, e in protected]
+        start_key, end_key = ("spell_start", "spell_end") if view == "spelling" else ("pron_start", "pron_end")
+        for pair in new_pairs:
+            pair[start_key] = mapping(int(pair[start_key]))
+            pair[end_key] = mapping(int(pair[end_key]))
+    result["pairs"] = new_pairs
+    result["bracket_gold"] = bracket_gold
+    return result
+
+
+def finalize_bracket_stats(stats: Mapping[str, int]) -> dict[str, Any]:
+    def group(prefix: str) -> dict[str, int]:
+        return {
+            key.split("|", 1)[1]: value
+            for key, value in stats.items()
+            if key.startswith(prefix + "|")
+        }
+
+    lengths = group("run_length")
+    order = [str(n) for n in range(1, 16)] + ["16+"]
+    return {
+        "runs": stats.get("runs", 0),
+        "digit_tokens": stats.get("tokens", 0),
+        "other_bracket_tokens": stats.get("other_bracket_tokens", 0),
+        "run_length": {key: lengths[key] for key in order if key in lengths},
+        "run_bucket": {bucket: group("run_bucket").get(bucket, 0) for bucket in DIGIT_BUCKETS},
+        "separator": group("separator"),
+        "labels": dict(sorted(group("label").items(), key=lambda item: -item[1])),
+        "runs_inside_dual_pair": stats.get("runs_inside_dual_pair", 0),
+        "runs_crossing_dual_pair": stats.get("runs_crossing_dual_pair", 0),
+        "runs_with_digit_word_before": stats.get("runs_with_digit_word_before", 0),
+        "runs_with_digit_word_after": stats.get("runs_with_digit_word_after", 0),
+    }

@@ -41,11 +41,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from pseudonym_lab.aihub_counsel import (  # noqa: E402
+    BRACKET_MODES,
     DIGIT_BUCKETS,
     TYPE_GUESSES,
     VIEWS,
     ViewScorer,
+    finalize_bracket_stats,
     join_dialog,
+    prepare_record,
     split_dialog_spans,
 )
 from pseudonym_lab.schema import DetectedSpan, Document  # noqa: E402
@@ -67,14 +70,18 @@ def _inside(path: Path, parent: Path) -> bool:
         return False
 
 
-def load_dialogs(views_path: Path) -> dict[str, list[dict]]:
+def load_dialogs(
+    views_path: Path,
+    bracket_mode: str = "gold",
+    bracket_stats: Counter | None = None,
+) -> dict[str, list[dict]]:
     dialogs: dict[str, list[dict]] = {}
     with views_path.open(encoding="utf-8") as handle:
         for line in handle:
             line = line.strip()
             if not line:
                 continue
-            record = json.loads(line)
+            record = prepare_record(json.loads(line), bracket_mode, bracket_stats)
             dialogs.setdefault(record["dialog_id"], []).append(record)
     for records in dialogs.values():
         records.sort(key=lambda item: int(item["utt_index"]))
@@ -345,20 +352,23 @@ def render_report(results: dict) -> str:
         "",
         f"- views sha256: `{results['input']['views_sha256']}`",
         f"- 대화 {results['input']['dialogs_evaluated']}개, 발화 {results['input']['utterances_evaluated']}개",
+        f"- 괄호 숫자 처리: `{results['input'].get('bracket_mode', 'protected')}`",
         "- 잔존(residual): 정답 숫자 구간의 공백 아닌 글자가 하나라도 가려지지 않은 비율",
         "- 미처리(untouched): 정답 구간에 마스크가 전혀 닿지 않은 비율",
         "- 마스킹률(masked any): 조금이라도 가린 비율. 짧은 숫자·업무 숫자에서는 과잉 마스킹 지표",
         "",
         "## 요약",
         "",
-        "| 방법 | 보기 | 식별자형 n | 식별자형 잔존 | 업무형 마스킹률 | 1-2자리 마스킹률 | 정답 밖 마스크/1천 발화 |",
-        "|---|---|---:|---:|---:|---:|---:|",
+        "| 방법 | 보기 | 식별자형 n | 식별자형 잔존 | 괄호 숫자 n | 괄호 숫자 잔존 | 업무형 마스킹률 | 1-2자리 마스킹률 | 정답 밖 마스크/1천 발화 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for method, view, result in _method_views(results):
         summary = result["summary"]
         lines.append(
             f"| {method} | {view} | {summary['identifier_like']['n']} | "
             f"{_fmt(summary['identifier_like']['residual_rate'])} | "
+            f"{summary['bracket_digit_runs']['n']} | "
+            f"{_fmt(summary['bracket_digit_runs']['residual_rate'])} | "
             f"{_fmt(summary['business_like']['masked_any_rate'])} | "
             f"{_fmt(summary['short_1_2_digits_non_identifier']['masked_any_rate'])} | "
             f"{_fmt(summary['detections_outside_gold_per_1k_utterances'])} |"
@@ -372,6 +382,23 @@ def render_report(results: dict) -> str:
             item = result["by_digit_bucket"].get(bucket, {})
             cells.append(f"{_fmt(item.get('residual_rate'))} ({item.get('n', 0)})")
         lines.append(f"| {method} | {view} | " + " | ".join(cells) + " |")
+    lines += ["", "## 괄호 숫자 연속 길이별 잔존", "",
+              "| 방법 | 보기 | " + " | ".join(f"{b} (n)" for b in DIGIT_BUCKETS) + " |",
+              "|---|---|" + "---:|" * len(DIGIT_BUCKETS)]
+    for method, view, result in _method_views(results):
+        cells = []
+        for bucket in DIGIT_BUCKETS:
+            item = result.get("bracket_runs_by_length", {}).get(bucket, {})
+            cells.append(f"{_fmt(item.get('residual_rate'))} ({item.get('n', 0)})")
+        lines.append(f"| {method} | {view} | " + " | ".join(cells) + " |")
+    runs = results.get("bracket_digit_runs")
+    if runs:
+        lines += ["", "## 괄호 숫자 분포 (발음 보기 기준)", "",
+                  f"- 연속 구간 {runs['runs']}개, 숫자 토큰 {runs['digit_tokens']}개, 그 밖의 괄호 {runs['other_bracket_tokens']}개",
+                  f"- 연속 길이: {runs['run_length']}",
+                  f"- 구분 방식: {runs['separator']}",
+                  f"- 이중 전사 쌍 안: {runs['runs_inside_dual_pair']}, 쌍에 걸침: {runs['runs_crossing_dual_pair']}",
+                  f"- 바로 앞/뒤 단어가 괄호 없는 한자어 숫자: {runs['runs_with_digit_word_before']} / {runs['runs_with_digit_word_after']}"]
     lines += ["", "## 유형 추정별 마스킹률", "",
               "| 방법 | 보기 | " + " | ".join(TYPE_GUESSES) + " |",
               "|---|---|" + "---:|" * len(TYPE_GUESSES)]
@@ -392,8 +419,10 @@ def render_report(results: dict) -> str:
         "## 해석 메모",
         "",
         "- 유형 추정은 철자 괄호의 모양과 바로 뒤 단어로만 정한 거친 분류다. 정답 라벨이 아니다.",
-        "- 이 데이터의 실제 개인정보는 이미 `[...]` 표기로 바뀌어 있다. 숫자 쌍은 대부분 금액·날짜·횟수이고,",
-        "  9자리 이상·전화형은 식별자일 가능성이 있는 숫자로만 본다.",
+        "- 괄호 숫자(`[일][공]...`)는 데이터셋이 한 자리씩 읽은 숫자를 표시한 것으로 보고, 기본값에서는",
+        "  괄호를 떼고 연속 구간을 식별자 정답으로 쓴다. `--bracket-mode protected`가 예전 동작이다.",
+        "- 이중 전사 숫자 쌍은 대부분 금액·날짜·횟수이고, 9자리 이상·전화형은 식별자일 가능성이 있는",
+        "  숫자로만 본다. 식별자 잔존의 주 근거는 괄호 숫자 연속 구간이다.",
         "- 정답 밖 마스크에는 이중 전사되지 않은 한글 숫자(예: 원래 한글로 적힌 수)도 들어가므로,",
         "  모두 오탐이라는 뜻은 아니다.",
         "",
@@ -410,6 +439,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--seed", type=int, default=20261220)
     parser.add_argument("--limit-dialogs", type=int, default=0, help="규칙 탐지기 대화 수(0 = 전부)")
     parser.add_argument("--split", default="all", help="train, valid 또는 all")
+    parser.add_argument("--bracket-mode", choices=BRACKET_MODES, default="gold",
+                        help="[일][공] 같은 괄호 숫자: gold(괄호 떼고 정답), gold_keep_brackets, "
+                             "protected(예전 동작: 제외)")
     parser.add_argument("--external", default="", help="쉼표로: spacy,hf,presidio")
     parser.add_argument("--external-limit-dialogs", type=int, default=200)
     parser.add_argument("--use-ollama", action="store_true")
@@ -444,7 +476,8 @@ def main(argv: list[str] | None = None) -> int:
     args.llm_views = [v.strip() for v in args.llm_views.split(",") if v.strip() in VIEWS]
 
     started = time.perf_counter()
-    dialogs = load_dialogs(args.views)
+    bracket_stats: Counter = Counter()
+    dialogs = load_dialogs(args.views, args.bracket_mode, bracket_stats)
     if args.split != "all":
         dialogs = {key: value for key, value in dialogs.items() if value and value[0]["split"] == args.split}
     rule_ids = choose(list(dialogs), args.limit_dialogs, args.seed)
@@ -461,7 +494,11 @@ def main(argv: list[str] | None = None) -> int:
             "utterances_evaluated": utterances,
             "seed": args.seed,
             "limit_dialogs": args.limit_dialogs,
+            "bracket_mode": args.bracket_mode,
         },
+        "bracket_digit_runs": (
+            finalize_bracket_stats(bracket_stats) if args.bracket_mode != "protected" else None
+        ),
         "definitions": {
             "residual_rate": "gold numeric pair with any non-space character left unmasked",
             "untouched_rate": "gold numeric pair with no masked character",
@@ -469,7 +506,12 @@ def main(argv: list[str] | None = None) -> int:
             "identifier_like": "type guess phone_like or long_number (9+ digits)",
             "business_like": "type guess money, percent, age, date_time or count",
             "short_1_2_digits_non_identifier": "1-2 digit pairs that are not identifier-like",
-            "outside_gold": "detected spans overlapping no gold pair and no dataset placeholder",
+            "outside_gold": "detected spans overlapping no gold span and no dataset placeholder",
+            "bracket_digit_runs": (
+                "runs of adjacent bracketed single-digit words ([일][이] ...) outside dual pairs; "
+                "gold identifier spans unless --bracket-mode protected"
+            ),
+            "identifier_like_with_bracket_runs": "identifier_like pairs plus bracket digit runs",
         },
         "methods": {},
     }
