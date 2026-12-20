@@ -305,6 +305,13 @@ Cells marked "Not reported" must be re-checked against the full papers before su
 
 ## 8. Gaps before submission (ranked)
 
+- **G0 (experiment, PC, ~2 min, most important):** the D61 evaluator masks every span the
+  normalizer returns, whatever its label, so D61 over-masking (0.656) describes a
+  numeric-all policy. 12,723 of 128,503 detections on gold carry identifier labels.
+  Rerun with identifier-only masking (`uniform_direct`) to show the policy effect on real
+  data (an option in `scripts/evaluate_aihub_counsel.py` is needed; the CI branch edits
+  the same script).
+
 - **G1 (method, experiment):** tail-group misses (1,736/1,836 partial) and business
   over-masking (0.656) on real data. Fix with Training-split development and
   Validation-split testing; otherwise state clearly as limitation.

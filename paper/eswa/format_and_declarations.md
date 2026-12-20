@@ -87,6 +87,10 @@ transcripts; Named entity recognition; Re-identification risk; Large language mo
 - [ ] Replace [ANONYMIZED_REPO_URL] with an anonymous mirror (e.g. anonymous.4open.science).
       The public GitHub URL contains the author's username and the git history shows the
       author name; reviewers must not get that link.
+- [ ] Build the anonymous mirror from a branch or folder **without `paper/`** (the title
+      page and cover letter there name the author), and check the mirror's file list.
+- [ ] Check AI Hub's required acknowledgement sentence for this dataset (title page has a
+      draft) and whether it may appear in the blinded manuscript.
 - [ ] Add a LICENSE file to the repository (none at main 9ea9337) so the data-
       availability statement can name the licence.
 - [ ] Blinded manuscript: no name, affiliation, acknowledgements, self-identifying

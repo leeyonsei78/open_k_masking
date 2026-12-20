@@ -14,6 +14,11 @@ journal folder (like `paper/eswa/`) is added.
 | `eswa/highlights.md` | Highlights |
 | `eswa/cover_letter.md` | Cover letter draft |
 | `eswa/build_docx.py` | Builds the Word files in `eswa/out/` |
+| `eswa/make_figures.py`, `eswa/figures/` | Figures (PNG, 300 dpi) |
+| `eswa/analysis/compute_intervals.py`, `intervals.md` | Wilson 95% CIs and exact McNemar tests from aggregates |
+| `eswa/analysis/check_numbers.py` | Checks 55 headline numbers in the manuscript against artifacts |
+| `eswa/review_v1.md` | Pre-submission review with must-fix list |
+| `eswa/out/` | Built Word files (manuscript_blinded, title_page, highlights, cover_letter) |
 | `outline_summary_ko.md` | Korean summary for the author |
 
 No AI Hub text appears anywhere in `paper/`; only aggregates from `artifacts/` and

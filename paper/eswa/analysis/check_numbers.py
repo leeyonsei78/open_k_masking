@@ -94,6 +94,13 @@ raw = ev["korean_num_norm_regex_raw"]["views"]["pronunciation"]["summary"]
 expect("d61 raw runs", raw["bracket_digit_runs"]["residual_rate"])
 expect("d61 raw business", raw["business_like"]["masked_any_rate"])
 expect("d61 raw offgold", raw["detections_outside_gold_per_1k_utterances"], "{:.1f}")
+det = p["detections"]["labels_on_gold"]
+ident = sum(det.get(k, 0) for k in ("ACCOUNT_NUMBER", "PHONE", "RESIDENT_ID", "CARD_NUMBER", "BIRTH_DATE"))
+expect("d61 identifier-labelled detections", ident, "{:,}")
+expect("d61 detections on gold", p["detections"]["on_gold"], "{:,}")
+expect("d61 identifier share %", 100 * ident / p["detections"]["on_gold"], "{:.1f}%")
+expect("d61 untouched id", p["summary"]["identifier_like"]["untouched_rate"])
+expect("d61 untouched runs", p["summary"]["bracket_digit_runs"]["untouched_rate"])
 sp = ev["regex_baseline"]["views"]["spelling"]["summary"]
 expect("d61 spelling regex", sp["identifier_like"]["residual_rate"])
 # rater

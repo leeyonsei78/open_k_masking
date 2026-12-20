@@ -1,0 +1,144 @@
+# Pre-submission review of manuscript v1 (ESWA, double-blind)
+
+Reviewer stance: skeptical senior reviewer / associate editor, using the
+academic-paper-reviewer-v4 framework (original four-part structure plus the AI
+pseudonymization and AI/LLM specialist modules). Material reviewed:
+`paper/eswa/manuscript.md` at the commit that adds this file, repository artifacts,
+`paper/eswa/analysis/intervals.md`, `paper/eswa/analysis/check_numbers.py` (55 headline
+numbers matched to artifacts). Not reviewed: the official ESWA guide (HTTP 403 from this
+workspace), the full text of most cited papers (metadata only).
+
+**Simulated verdict:** Major revision if it passes the desk; desk-reject risk about
+40–50 %. This is an editorial judgement, not a measured probability.
+
+**Strongest defensible contribution:** an evaluation of a Korean pseudonymization system
+showing that (i) closed-vocabulary evaluation hides linkage risk (0.025 → 0.994), and
+(ii) spoken numerals defeat digit rules and public Korean detectors, while numeral
+normalization that is perfect on synthetic transcripts leaves 62.8 % of identifier-like
+numbers partly readable on 554,248 real utterances.
+
+## Part 1. Three-punch
+
+| Stage | Current evidence | Gap | Verdict |
+|---|---|---|---|
+| 1 Validation | Staged synthetic: regex/dictionary/gold behave as expected; direct masking does not stop linkage (0.977), context masking does (0.025) | None material | Adequate |
+| 2 Extension | Open vocabulary collapses the dictionary; numeral normalizer removes all 167 synthetic numeral identifiers; purpose policies keep business numbers | Open-vocabulary collapse is partly true by construction (stated now) | Adequate |
+| 3 Knockout | Synthetic-to-real gap on D61 (0.0 % vs 62.8 %) | D61 run masks every detected number, so the policy part of the story is not yet shown on real data; no learned/LLM detector on D61 | **Incomplete** |
+| Robustness | 3 synthetic realizations with cluster CIs; Wilson CIs and McNemar for TM and D61 | Wilson ignores clustering; LLM rows lack CIs | Partial |
+
+## Part 2. Weaknesses (A = could cause desk reject or major revision)
+
+**A1 Novelty perception.** *Referee:* "The detectors are regular expressions, a
+dictionary, a hand-written normalizer and off-the-shelf models. What is the expert-system
+contribution beyond a benchmark?" *Why it matters:* ESWA stresses "genuine innovation".
+*Fix (text, done):* lead with the detector–vault–policy system and its measured effects
+(policy alone 0.977 → 0.025; LLM prompt policy 0.229 vs 0.980), the open-vocabulary
+finding and the synthetic-to-real gap; deployment rules in §8.2. *Fix (experiment,
+recommended):* G1 below, which would add a method improvement evaluated on held-out real
+data. *Done when:* the introduction states one method contribution with a held-out real-
+data result.
+
+**A2 Policy claim not shown on real data.** The D61 evaluator masks every span the
+normalizer returns; 90.1 % of detections on gold carry business labels. Over-masking
+0.656 therefore describes numeric-all masking. *Fix (text, done):* §6.2, §7.6, Table 8
+caption, §8.1 and limitations now say so; the 12,723 / 128,503 identifier-labelled
+detections are reported. *Fix (experiment, required):* G0 identifier-only rerun on the PC
+(~80 s). *Done when:* Table 8 has a `uniform_direct` column and §7.6 replaces the
+[D61_DIRECT] marker.
+
+**A3 Real data are pre-de-identified and identifier types are heuristic.** *Referee:*
+"Residual of what? The identifiers were already replaced." *Fix (text, done):* §5.4 and
+§9 say D61 measures detection and over-masking of numeric spans, not leakage of real
+identifiers; types are shape-based guesses; untouched rates added (0.200 / 0.545).
+
+**A4 Circularity of synthetic tracks.** Generator, policies and one rater are the
+author's. *Fix (text, done):* §9. *Optional:* a third independent rater.
+
+**B1 Statistics.** Synthetic tables have cluster CIs; TM/D61 use Wilson (independence
+assumed). The customer-level bootstrap on branch `claude/add-confidence-intervals-vvpkzm`
+gives similar TM intervals (e.g. direct residual 0.944 [0.917, 0.969] vs Wilson
+[0.914, 0.964]). *Fix:* when that branch is merged, swap TM intervals to the bootstrap
+and remove [CI] markers; D61 dialogue bootstrap needs the PC rerun.
+
+**B2 LLM comparisons are confounded** (different models, prompts, thinking settings and
+tracks). Text avoids ranking claims; keep it that way. Add CIs to Table 7 from the
+bootstrap branch when merged.
+
+**B3 Linkage attacker** is exact-match with gold-derived profiles; P3 has 27 queries.
+Stated as a lower bound in §3.2 and §9.
+
+**B4 Utility** is proxy-only (retention, note type, business numbers, human Q3). No
+downstream task. Stated; optional future work.
+
+**B5 Shotgun risk.** Seven result blocks. Mitigated by RQ mapping; consider moving the
+external-baseline detail (Table 5 rows) to supplementary if a reviewer asks to shorten.
+
+**C1 Presentation.** Abstract 247 words (≤250 assumed). Tables numbered in citation
+order. Korean examples are invented, not dataset text. Check the reference style against
+the live guide.
+
+## Part 3. Flow and introduction (nine questions)
+
+Context ✓ (reuse of transcripts, PIPA/GDPR) · Problem ✓ (two blind spots) · So what ✓
+(over-masking cost, legal duty to show residual risk) · Approach ✓ · RQs ✓ (RQ1–RQ5) ·
+Positioning ✓ (Table 1, ESWA precedent) · Results ✓ (numbers in contributions) ·
+Contributions ✓ (six, each tied to a result) · Roadmap ✓. Funnel: wide → literature →
+"however" → narrow, present. Implications (§8.2) are derived from specific results
+(derivation test passed); rule 2 and rule 6 rely on D61, rule 4 on synthetic TM.
+
+## Part 4. Line editing
+
+No typos found in the final pass by the reviewer; Word should still run a spell check.
+Terminology: "residual", "untouched", "masked" are defined once in §6.1 and used
+consistently. British spelling ("organisation", "anonymisation" in a cited title) is
+consistent except in quoted titles, which keep the original spelling.
+
+## Revision roadmap
+
+| Priority | ID | Action | Type | Done when |
+|---|---|---|---|---|
+| 1 | G0 | D61 identifier-only (`uniform_direct`) evaluation | PC rerun, ~2 min after script option is added | Table 8 has the column; [D61_DIRECT] removed |
+| 2 | G1 | Fix tail-group continuation and add a business-number guard; tune on D61 Training split, report on Validation | New experiment | Validation residual and over-masking vs current normalizer with CIs |
+| 3 | G2 | LLM (gemma4) on open-vocabulary stage 3 and on a D61 sample | New experiment (GPU) | Rows in Tables 5 and 8 |
+| 4 | G3 | spaCy/HF/Presidio on 200 D61 dialogues | PC run (`--external`) | Rows in Table 8 |
+| 5 | B1 | Customer- and dialogue-level bootstrap CIs | Merge CI branch + PC rerun | [CI] markers removed |
+| 6 | G5 | Anonymized repository mirror without `paper/`, LICENSE file, AI Hub acknowledgement wording, reference check | Admin | Checklist in `format_and_declarations.md` ticked |
+
+## Specialist evidence matrix (AI pseudonymization module)
+
+| Claim | Threat / assumption | Baseline | Metric | Evidence | Limitation | Severity | Fix | Acceptance |
+|---|---|---|---|---|---|---|---|---|
+| Closed vocabulary overstates protection | QI values shared train/test | Same detector, open pools | Linkage top-1, TRIR | Table 5 | Expected by construction for dictionary | B | Stated | — |
+| Normalizer removes spoken identifiers | Synthetic regularity | Digit regex | Numeral residual | Table 6 | Synthetic only | B | D61 shows gap | — |
+| Real transcripts leave residual | Pre-de-identified data, heuristic types | Digit regex | Residual, untouched | Table 8 | Numeric-all masking | A | G0 | Identifier-only column |
+| Policies preserve utility | Author-designed policies | uniform policies | Business deletion, linkage | Table 6, Table 9 | Synthetic; 30-item review | B | G0 for real data | — |
+| LLMs are components, not solutions | Confounded settings | Rules | F1, residual, retention, failures | Table 7 | One model per track | B | G2 | — |
+
+Pseudonymization is never equated with anonymization; no legal adequacy is claimed.
+
+## Coverage ledger (original framework)
+
+| Criterion | Status | Where |
+|---|---|---|
+| Methodology classification | Applied: predictive/design-science system evaluation | Verdict |
+| Three-punch | Applied | Part 1 |
+| 1 Identification/internal validity | Applied (leakage, splits, by-construction) | A2, A3 |
+| 2 Contribution clarity | Applied | A1 |
+| 3 Theory/hypotheses | N/A: RQ-driven system paper; RQs stated | Part 3 |
+| 4 Design integrity | Applied | A3, A4, B3 |
+| 5 Journal fit | Applied | A1 |
+| 6 Robustness | Applied | B1 |
+| 7 Mechanism | Applied: tail-group and short-run error analysis in §7.6 | Part 1 |
+| 8 Heterogeneity | Applied: by digit length and type | §7.6 |
+| 9 Literature | Applied; metadata-level citation checks only | Table 1 |
+| 10 Generalizability | Applied | §9 |
+| 11 Over-promising | Applied; D61 policy claim corrected | A2 |
+| 12 Shotgun | Applied | B5 |
+| 13 Abstract | Applied (247 words) | C1 |
+| 14 Introduction | Applied | Part 3 |
+| 15 Results interpretation | Applied | Part 1 |
+| 16 Tables/figures | Applied; rendered and checked in PDF | C1 |
+| 17 Discussion | Applied (derivation test) | Part 3 |
+| 18 Statement types | Applied; speculative causes removed (consistency/collision) | Part 4 |
+| Managerial implications tests | Applied | §8.2 |
+| Ethics / AI disclosure | Applied; IRB not sought, stated without claiming exemption | Declarations |
