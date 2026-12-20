@@ -89,11 +89,11 @@ masking is unaffected by vocabulary.
 
 ## Not run here
 
-- External baselines (spaCy ko_core_news_lg, HF vmaca123/korean-pii-ner-v3,
-  Presidio) were not run in this condition: their packages are not
-  installed in this environment. They use no train dictionary, so the
-  closed-vocabulary problem does not apply to them in the same way, but
-  their scores on the held-out surface values are still unmeasured.
+- External baselines are in `reports/open_vocab_external.md`
+  (`scripts/run_open_vocab_external.py`, seed 20261205). spaCy ran there;
+  HF vmaca123/korean-pii-ner-v3 and Presidio (which uses the same HF model)
+  could not be run in the cloud workspace because huggingface.co was not
+  reachable; the script runs them where the model can be downloaded.
 - Local LLM detectors were not run (CPU-only, no Ollama).
 - The TM track's Korean-numeral detector is rule-based and fits no
   vocabulary on training data, so the closed-vocabulary issue does not

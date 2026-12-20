@@ -121,3 +121,20 @@ def test_reproducibility_manifest_hashes_are_current():
         # would otherwise differ without any content change).
         data = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
         assert hashlib.sha256(data).hexdigest() == digest, path
+
+
+def test_open_vocab_external_rules_only_small_run():
+    module = _load_script("run_open_vocab_external")
+    closed = module.run_stage(vocabulary="closed", subjects=40, docs_per_subject=4,
+                              seed=20261205, split_seed=20261205, stage=3, detectors={})
+    opened = module.run_stage(vocabulary="open", subjects=40, docs_per_subject=4,
+                              seed=20261205, split_seed=20261205, stage=3, detectors={})
+    dc = closed["results"]["rule_train_dictionary_direct"]["summary"]
+    do = opened["results"]["rule_train_dictionary_direct"]["summary"]
+    rc = closed["results"]["rule_regex_direct"]["summary"]
+    ro = opened["results"]["rule_regex_direct"]["summary"]
+    assert do["mapped_recall"] < dc["mapped_recall"]
+    # Regex uses no vocabulary: its recall is the same in both conditions, and
+    # in the open condition the dictionary adds nothing on top of it.
+    assert ro["mapped_recall"] == rc["mapped_recall"] == do["mapped_recall"]
+    assert all(v == 0.0 for v in do["profile_label_recall"].values())
