@@ -648,6 +648,20 @@ def _rate(numerator: int, denominator: int) -> float | None:
     return round(numerator / denominator, 6) if denominator else None
 
 
+DIALOG_COUNT_KEYS: tuple[str, ...] = (
+    "utterances",
+    "identifier_n",
+    "identifier_residual",
+    "bracket_n",
+    "bracket_residual",
+    "business_n",
+    "business_masked",
+    "short_n",
+    "short_masked",
+    "outside_gold",
+)
+
+
 class ViewScorer:
     """Accumulates numeric-span residual and over-masking counts for one run."""
 
@@ -663,10 +677,15 @@ class ViewScorer:
         self.chars_masked_outside = 0
         self.utterances = 0
         self.errors = 0
+        #: Per-dialogue counts behind the summary rates (for a dialogue-cluster
+        #: bootstrap).  Keys: see :data:`DIALOG_COUNT_KEYS`.
+        self.by_dialog: dict[str, Counter[str]] = {}
 
     def add(self, record: Mapping[str, Any], view: str, spans: Sequence[DetectedSpan]) -> None:
         text = record[view]
         self.utterances += 1
+        dialog = self.by_dialog.setdefault(str(record.get("dialog_id", "")), Counter())
+        dialog["utterances"] += 1
         gold: list[tuple[int, int]] = []
         for pair in record.get("pairs", []):
             start, end = gold_range(pair, view)
@@ -680,6 +699,16 @@ class ViewScorer:
                 continue
             bucket = pair["bucket"]
             type_guess = pair["type_guess"]
+            residual = status in ("partial", "none")
+            if type_guess in IDENTIFIER_LIKE_TYPES:
+                dialog["identifier_n"] += 1
+                dialog["identifier_residual"] += int(residual)
+            elif type_guess in BUSINESS_LIKE_TYPES:
+                dialog["business_n"] += 1
+                dialog["business_masked"] += int(status in ("full", "partial"))
+            if bucket == "1-2" and type_guess not in IDENTIFIER_LIKE_TYPES:
+                dialog["short_n"] += 1
+                dialog["short_masked"] += int(status in ("full", "partial"))
             self.by_bucket.setdefault(bucket, Counter())
             self.by_type.setdefault(type_guess, Counter())
             for counter in (
@@ -700,6 +729,8 @@ class ViewScorer:
             status, where = coverage_detail(text, start, end, spans)
             if status == "empty":
                 continue
+            dialog["bracket_n"] += 1
+            dialog["bracket_residual"] += int(status in ("partial", "none"))
             counter = self.bracket_by_bucket.setdefault(digit_bucket(int(tokens)), Counter())
             counter["n"] += 1
             counter[status] += 1
@@ -715,6 +746,7 @@ class ViewScorer:
                 self.detections["on_placeholder"] += 1
             else:
                 self.detections["outside_gold"] += 1
+                dialog["outside_gold"] += 1
                 self.detection_labels_outside[span.label] += 1
                 self.chars_masked_outside += sum(
                     1 for character in text[span.start : span.end] if not character.isspace()

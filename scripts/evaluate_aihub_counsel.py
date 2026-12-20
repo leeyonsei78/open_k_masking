@@ -10,7 +10,11 @@ detector and view the script reports, as aggregates only:
 * over-masking - share of short (1-2 digit) and amount/date-like numbers that
   a detector masked at all;
 * masks outside every gold span (the dataset's own ``[...]``/``&...&``
-  placeholders are counted separately and excluded).
+  placeholders are counted separately and excluded);
+* dialogue-cluster percentile bootstrap 95% CIs for the summary rates
+  (identifier-like residual, bracket-run residual, business-like and 1-2 digit
+  masking, outside-gold masks per 1k utterances) and paired method/view
+  differences.  On by default; ``--bootstrap-replicates 0`` turns it off.
 
 Detectors: the repository's digit-only regex, the Korean-numeral detector
 and its raw ablation always run.  External baselines (spaCy, HF, Presidio)
@@ -42,6 +46,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from pseudonym_lab.aihub_counsel import (  # noqa: E402
     BRACKET_MODES,
+    DIALOG_COUNT_KEYS,
     DIGIT_BUCKETS,
     TYPE_GUESSES,
     VIEWS,
@@ -50,6 +55,14 @@ from pseudonym_lab.aihub_counsel import (  # noqa: E402
     join_dialog,
     prepare_record,
     split_dialog_spans,
+)
+from pseudonym_lab.cluster_bootstrap import (  # noqa: E402
+    DEFAULT_SEED,
+    RatioSpec,
+    cluster_bootstrap,
+    format_ci,
+    per_thousand,
+    rate,
 )
 from pseudonym_lab.schema import DetectedSpan, Document  # noqa: E402
 from pseudonym_lab.tm_detectors import (  # noqa: E402
@@ -103,14 +116,108 @@ def _document(doc_id: str, text: str) -> Document:
     return Document(doc_id=doc_id, subject_id=doc_id, note_type="aihub_counsel", text=text, entities=())
 
 
+# ---------------------------------------------------------------------------
+# Dialogue-cluster bootstrap
+# ---------------------------------------------------------------------------
+
+#: Summary rate -> (numerator, denominator) of the per-dialogue counts.
+CI_METRICS: dict[str, RatioSpec] = {
+    "identifier_like_residual": rate("identifier_residual", "identifier_n"),
+    "bracket_digit_runs_residual": rate("bracket_residual", "bracket_n"),
+    "identifier_like_with_bracket_runs_residual": RatioSpec(
+        {"identifier_residual": 1.0, "bracket_residual": 1.0},
+        {"identifier_n": 1.0, "bracket_n": 1.0},
+    ),
+    "business_like_masked_any": rate("business_masked", "business_n"),
+    "short_1_2_digits_masked_any": rate("short_masked", "short_n"),
+    "outside_gold_per_1k_utterances": per_thousand("outside_gold", "utterances"),
+}
+
+#: Paired contrasts on the same resampled dialogues: (metric, method A, view A, method B, view B).
+RULE_CONTRASTS: tuple[tuple[str, str, str, str, str], ...] = tuple(
+    item
+    for view in VIEWS
+    for item in (
+        ("identifier_like_residual", "regex_baseline", view, "korean_num_norm_regex", view),
+        ("bracket_digit_runs_residual", "regex_baseline", view, "korean_num_norm_regex", view),
+        ("bracket_digit_runs_residual", "korean_num_norm_regex", view, "korean_num_norm_regex_raw", view),
+        ("business_like_masked_any", "korean_num_norm_regex_raw", view, "korean_num_norm_regex", view),
+        ("short_1_2_digits_masked_any", "korean_num_norm_regex_raw", view, "korean_num_norm_regex", view),
+        ("outside_gold_per_1k_utterances", "korean_num_norm_regex_raw", view, "korean_num_norm_regex", view),
+    )
+) + (
+    ("identifier_like_residual", "regex_baseline", "pronunciation", "regex_baseline", "spelling"),
+    ("identifier_like_residual", "korean_num_norm_regex", "pronunciation", "korean_num_norm_regex", "spelling"),
+)
+
+
+def dialog_bootstrap(
+    scorers: dict[tuple[str, str], ViewScorer],
+    *,
+    replicates: int,
+    seed: int,
+    contrasts: Sequence[tuple[str, str, str, str, str]] = (),
+) -> dict:
+    """Joint dialogue-cluster bootstrap for several (method, view) scorers.
+
+    All scorers must cover the same dialogues, so every metric and contrast
+    uses the same resampled dialogues (paired).  Only counts are used.
+    """
+
+    clusters: dict[str, dict[str, float]] = {}
+    specs: dict[str, RatioSpec] = {}
+    for (method, view), scorer in scorers.items():
+        prefix = f"{method}|{view}|"
+        for dialog_id, counts in scorer.by_dialog.items():
+            target = clusters.setdefault(dialog_id, {})
+            for key in DIALOG_COUNT_KEYS:
+                target[prefix + key] = float(counts.get(key, 0))
+        for name, spec in CI_METRICS.items():
+            specs[prefix + name] = RatioSpec(
+                {prefix + col: coef for col, coef in spec.numerator.items()},
+                {prefix + col: coef for col, coef in spec.denominator.items()},
+                scale=spec.scale,
+                proportion=spec.proportion,
+            )
+    pairs = []
+    for metric, method_a, view_a, method_b, view_b in contrasts:
+        a, b = f"{method_a}|{view_a}|{metric}", f"{method_b}|{view_b}|{metric}"
+        if a in specs and b in specs:
+            pairs.append((f"{metric}: {method_a}/{view_a} - {method_b}/{view_b}", a, b))
+    return cluster_bootstrap(clusters, specs, contrasts=pairs, replicates=replicates, seed=seed)
+
+
+def split_ci(boot: dict, method: str, view: str) -> dict:
+    prefix = f"{method}|{view}|"
+    return {
+        name[len(prefix):]: entry
+        for name, entry in boot["metrics"].items()
+        if name.startswith(prefix)
+    }
+
+
+def ci_settings(boot: dict) -> dict:
+    return {
+        "method": "dialogue-cluster percentile bootstrap",
+        "confidence": boot["confidence"],
+        "replicates": boot["replicates"],
+        "seed": boot["seed"],
+        "dialogues": boot["clusters"],
+    }
+
+
 def run_utterance_detector(
     name: str,
     detect: Callable[[Document], Sequence[DetectedSpan]],
     dialogs: dict[str, list[dict]],
     dialog_ids: Sequence[str],
     views: Sequence[str],
+    scorers_out: dict[tuple[str, str], ViewScorer] | None = None,
 ) -> dict:
     scorers = {view: ViewScorer() for view in views}
+    if scorers_out is not None:
+        for view, scorer in scorers.items():
+            scorers_out[(name, view)] = scorer
     errors = Counter()
     started = time.perf_counter()
     for number, dialog_id in enumerate(dialog_ids, start=1):
@@ -307,6 +414,15 @@ def run_ollama(
                 for record, local in zip(records, split_dialog_spans(offsets, spans, texts)):
                     scorer.add(record, view, local)
                 print(f"[ollama {model} {view}] {number}/{len(dialog_ids)}", flush=True)
+            result = scorer.result()
+            if args.bootstrap_replicates > 0 and scorer.by_dialog:
+                boot = dialog_bootstrap(
+                    {(model, view): scorer},
+                    replicates=args.bootstrap_replicates,
+                    seed=args.bootstrap_seed,
+                )
+                result["ci"] = split_ci(boot, model, view)
+                result["ci_settings"] = ci_settings(boot)
             output["runs"][f"{model}|{view}"] = {
                 "model": model,
                 "view": view,
@@ -314,7 +430,7 @@ def run_ollama(
                 "mean_seconds_per_dialog": (
                     round(sum(elapsed_calls) / len(elapsed_calls), 2) if elapsed_calls else None
                 ),
-                "result": scorer.result(),
+                "result": result,
             }
     return output
 
@@ -342,6 +458,52 @@ def _method_views(results: dict) -> Iterator[tuple[str, str, dict]]:
     for key, run in (llm.get("runs") or {}).items():
         if "result" in run:
             yield f"ollama:{run['model']}", run["view"], run["result"]
+
+
+CI_COLUMNS = (
+    ("identifier_like_residual", "식별자형 잔존"),
+    ("bracket_digit_runs_residual", "괄호 숫자 잔존"),
+    ("identifier_like_with_bracket_runs_residual", "식별자형+괄호 잔존"),
+    ("business_like_masked_any", "업무형 마스킹률"),
+    ("short_1_2_digits_masked_any", "1-2자리 마스킹률"),
+    ("outside_gold_per_1k_utterances", "정답 밖 마스크/1천 발화"),
+)
+
+
+def _fmt_ci(entry: dict | None, name: str) -> str:
+    if name == "outside_gold_per_1k_utterances" and entry and entry.get("estimate") is not None:
+        return f"{entry['estimate']:.1f} [{entry['lower']:.1f}, {entry['upper']:.1f}]"
+    return format_ci(entry)
+
+
+def render_ci_section(results: dict) -> list[str]:
+    rows = [(m, v, r) for m, v, r in _method_views(results) if r.get("ci")]
+    if not rows:
+        return ["", "## 95% 신뢰구간", "", "- 계산하지 않음(`--bootstrap-replicates 0`)"]
+    settings = results.get("bootstrap") or {}
+    lines = [
+        "",
+        "## 95% 신뢰구간 (대화 단위 부트스트랩)",
+        "",
+        f"- 대화를 복원추출해 분자 합/분모 합을 다시 계산한 퍼센타일 구간. 반복 "
+        f"{settings.get('replicates', '-')}회, seed {settings.get('seed', '-')}. 외부·LLM 방법은 각자 실행한 대화 묶음에서 따로 계산.",
+        "- `†`: 추정치가 정확히 0 또는 1이라 구간 폭이 0인 경우, 대화 1개를 관측 1개로 본 보수적 정확 구간.",
+        "",
+        "| 방법 | 보기 | " + " | ".join(label for _, label in CI_COLUMNS) + " |",
+        "|---|---|" + "---:|" * len(CI_COLUMNS),
+    ]
+    for method, view, result in rows:
+        cells = [_fmt_ci(result["ci"].get(name), name) for name, _ in CI_COLUMNS]
+        lines.append(f"| {method} | {view} | " + " | ".join(cells) + " |")
+    contrasts = settings.get("contrasts") or {}
+    if contrasts:
+        lines += ["", "### 짝지은 차이 (같은 재표집 대화에서 A - B)", "",
+                  "| 비교 | 차이 | 95% CI |", "|---|---:|---|"]
+        for name, entry in contrasts.items():
+            if entry.get("estimate") is None or entry.get("lower") is None:
+                continue
+            lines.append(f"| {name} | {entry['estimate']:.3f} | [{entry['lower']:.3f}, {entry['upper']:.3f}] |")
+    return lines
 
 
 def render_report(results: dict) -> str:
@@ -373,6 +535,7 @@ def render_report(results: dict) -> str:
             f"{_fmt(summary['short_1_2_digits_non_identifier']['masked_any_rate'])} | "
             f"{_fmt(summary['detections_outside_gold_per_1k_utterances'])} |"
         )
+    lines += render_ci_section(results)
     lines += ["", "## 자릿수별 잔존", "",
               "| 방법 | 보기 | " + " | ".join(f"{b} (n)" for b in DIGIT_BUCKETS) + " |",
               "|---|---|" + "---:|" * len(DIGIT_BUCKETS)]
@@ -442,6 +605,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--bracket-mode", choices=BRACKET_MODES, default="gold",
                         help="[일][공] 같은 괄호 숫자: gold(괄호 떼고 정답), gold_keep_brackets, "
                              "protected(예전 동작: 제외)")
+    parser.add_argument("--bootstrap-replicates", type=int, default=2000,
+                        help="대화 단위 부트스트랩 반복 수(0 = 신뢰구간 끔)")
+    parser.add_argument("--bootstrap-seed", type=int, default=DEFAULT_SEED)
     parser.add_argument("--external", default="", help="쉼표로: spacy,hf,presidio")
     parser.add_argument("--external-limit-dialogs", type=int, default=200)
     parser.add_argument("--use-ollama", action="store_true")
@@ -495,6 +661,8 @@ def main(argv: list[str] | None = None) -> int:
             "seed": args.seed,
             "limit_dialogs": args.limit_dialogs,
             "bracket_mode": args.bracket_mode,
+            "bootstrap_replicates": args.bootstrap_replicates,
+            "bootstrap_seed": args.bootstrap_seed,
         },
         "bracket_digit_runs": (
             finalize_bracket_stats(bracket_stats) if args.bracket_mode != "protected" else None
@@ -521,9 +689,25 @@ def main(argv: list[str] | None = None) -> int:
         "korean_num_norm_regex": TmNumeralDetector(),
         "korean_num_norm_regex_raw": TmNumeralDetector(min_digit_run=1, name="korean_num_norm_regex_raw"),
     }
+    rule_scorers: dict[tuple[str, str], ViewScorer] = {}
     for name, detector in rule_detectors.items():
         print(f"[eval] {name}", flush=True)
-        results["methods"][name] = run_utterance_detector(name, detector.detect, dialogs, rule_ids, VIEWS)
+        results["methods"][name] = run_utterance_detector(
+            name, detector.detect, dialogs, rule_ids, VIEWS, rule_scorers
+        )
+    results["bootstrap"] = None
+    if args.bootstrap_replicates > 0:
+        print(f"[eval] bootstrap {args.bootstrap_replicates} replicates over {len(rule_ids)} dialogues", flush=True)
+        boot = dialog_bootstrap(
+            rule_scorers,
+            replicates=args.bootstrap_replicates,
+            seed=args.bootstrap_seed,
+            contrasts=RULE_CONTRASTS,
+        )
+        for (name, view) in rule_scorers:
+            results["methods"][name]["views"][view]["ci"] = split_ci(boot, name, view)
+        results["bootstrap"] = ci_settings(boot) | {"contrasts": boot["contrasts"]}
+    del rule_scorers
     results["methods"]["dictionary_rule"] = {
         "status": "not_applicable",
         "reason": "needs a gold value dictionary; this dataset only has dual transcriptions",
@@ -542,7 +726,15 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"[eval] {key} unavailable: {type(error).__name__}", flush=True)
                 continue
             print(f"[eval] {key} on {len(external_ids)} dialogs", flush=True)
-            entry = run_utterance_detector(key, detector.detect, dialogs, external_ids, VIEWS)
+            external_scorers: dict[tuple[str, str], ViewScorer] = {}
+            entry = run_utterance_detector(key, detector.detect, dialogs, external_ids, VIEWS, external_scorers)
+            if args.bootstrap_replicates > 0:
+                boot = dialog_bootstrap(
+                    external_scorers, replicates=args.bootstrap_replicates, seed=args.bootstrap_seed
+                )
+                for view in VIEWS:
+                    entry["views"][view]["ci"] = split_ci(boot, key, view)
+                entry["ci_settings"] = ci_settings(boot)
             entry["unmapped_label_counts"] = dict(getattr(detector, "unmapped_counts", {}))
             results["methods"][key] = entry
 

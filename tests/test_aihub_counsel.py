@@ -496,3 +496,93 @@ def test_spaced_slash_pairs_are_counted():
     views = build_views("(3)/(삼) 번과 (4) / (사) 번")
     assert len(views.pairs) == 2
     assert views.counts["dual_pairs_spaced_slash"] == 1
+
+
+CI_LINES = [
+    "연락처는 (010-1234-5678)/(공일공 일이삼사 오육칠팔) 입니다",
+    "월 (3만 원)/(삼만 원) 이고 (2)/(두) 번 내요",
+    "번호는 [공][일][공] [일][이][삼][사] 이에요",
+    "계좌는 (110-123-456789)/(일일공 일이삼 사오육칠팔구) 이고 오늘 일곱 시에 전화했어요",
+    "그냥 네 알겠습니다",
+]
+
+
+def _ci_views(tmp_path: Path, dialogs: int = 12) -> Path:
+    from pseudonym_lab.aihub_counsel import utterance_record
+
+    views = tmp_path / "ci_out" / "views.jsonl"
+    views.parent.mkdir()
+    rows = []
+    for number in range(dialogs):
+        for index, raw in enumerate(CI_LINES[: 2 + number % 4]):
+            rows.append(utterance_record(
+                dialog_id=f"dlg{number:03d}", split="train", index=index, speaker="1",
+                speaker_type="", views=build_views(raw),
+            ))
+    views.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n", encoding="utf-8")
+    return views
+
+
+def test_evaluate_dialogue_bootstrap_ci(tmp_path: Path):
+    pytest.importorskip("numpy")
+    views = _ci_views(tmp_path)
+    evaluate = _load_script("evaluate_aihub_counsel")
+    output, report = tmp_path / "ci.json", tmp_path / "ci.md"
+    evaluate.main(["--views", str(views), "--output", str(output), "--report", str(report),
+                   "--bootstrap-replicates", "300"])
+    results = json.loads(output.read_text(encoding="utf-8"))
+    assert results["bootstrap"]["dialogues"] == 12
+    assert results["bootstrap"]["replicates"] == 300
+    assert results["input"]["bootstrap_replicates"] == 300
+    for method in ("regex_baseline", "korean_num_norm_regex", "korean_num_norm_regex_raw"):
+        for view in ("spelling", "pronunciation"):
+            view_result = results["methods"][method]["views"][view]
+            summary, ci = view_result["summary"], view_result["ci"]
+            pairs = {
+                "identifier_like_residual": summary["identifier_like"]["residual_rate"],
+                "bracket_digit_runs_residual": summary["bracket_digit_runs"]["residual_rate"],
+                "identifier_like_with_bracket_runs_residual":
+                    summary["identifier_like_with_bracket_runs"]["residual_rate"],
+                "business_like_masked_any": summary["business_like"]["masked_any_rate"],
+                "short_1_2_digits_masked_any": summary["short_1_2_digits_non_identifier"]["masked_any_rate"],
+                "outside_gold_per_1k_utterances": summary["detections_outside_gold_per_1k_utterances"],
+            }
+            for name, stored in pairs.items():
+                entry = ci[name]
+                if stored is None:
+                    assert entry["estimate"] is None
+                    continue
+                assert entry["estimate"] == pytest.approx(stored, abs=1e-3)
+                assert entry["lower"] <= entry["estimate"] + 1e-9 <= entry["upper"] + 2e-9
+    pron = results["methods"]["regex_baseline"]["views"]["pronunciation"]["ci"]
+    assert pron["identifier_like_residual"]["estimate"] == 1.0
+    assert "exact_cluster_bound" in pron["identifier_like_residual"]
+    contrasts = results["bootstrap"]["contrasts"]
+    key = "identifier_like_residual: regex_baseline/pronunciation - korean_num_norm_regex/pronunciation"
+    assert contrasts[key]["estimate"] > 0
+    text = report.read_text(encoding="utf-8")
+    assert "95% 신뢰구간" in text and "짝지은 차이" in text
+    full = output.read_text(encoding="utf-8") + text
+    assert "dlg001" not in full  # cluster ids are not written out
+    for raw in CI_LINES:
+        assert raw not in full
+    assert "공일공" not in full
+
+
+def test_evaluate_bootstrap_off_and_protected_mode(tmp_path: Path):
+    pytest.importorskip("numpy")
+    views = _ci_views(tmp_path, dialogs=5)
+    evaluate = _load_script("evaluate_aihub_counsel")
+    off = tmp_path / "off.json"
+    evaluate.main(["--views", str(views), "--output", str(off), "--report", str(tmp_path / "off.md"),
+                   "--bootstrap-replicates", "0"])
+    results = json.loads(off.read_text(encoding="utf-8"))
+    assert results["bootstrap"] is None
+    assert "ci" not in results["methods"]["regex_baseline"]["views"]["pronunciation"]
+    protected = tmp_path / "protected.json"
+    evaluate.main(["--views", str(views), "--output", str(protected), "--report", str(tmp_path / "p.md"),
+                   "--bracket-mode", "protected", "--bootstrap-replicates", "100"])
+    results = json.loads(protected.read_text(encoding="utf-8"))
+    ci = results["methods"]["korean_num_norm_regex"]["views"]["pronunciation"]["ci"]
+    assert ci["bracket_digit_runs_residual"]["estimate"] is None
+    assert ci["identifier_like_residual"]["estimate"] is not None

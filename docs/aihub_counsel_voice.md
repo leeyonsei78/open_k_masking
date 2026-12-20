@@ -90,6 +90,14 @@ PC 집계(2026-12-20, Paul): 이중 전사 쌍 294,754개, 그중 앞 괄호에 
   `both_ends`, `middle`). 탐지기가 번호 끝자리를 놓치는지 볼 때 쓴다.
 - `outside_gold`: 어떤 정답 구간과도, 데이터셋 표기와도 겹치지 않는 마스크 수.
   원래 한글로 적힌 수(이중 전사 안 된 수)도 여기에 들어가므로 모두 오탐은 아니다.
+- `ci`(보기마다): 요약 지표 6개(식별자형 잔존, 괄호 숫자 잔존, 둘을 합친 잔존,
+  업무형 마스킹률, 1-2자리 마스킹률, 정답 밖 마스크/1천 발화)의 95% 신뢰구간.
+  대화를 복원추출하는 대화 단위 클러스터 부트스트랩(퍼센타일, 기본 2,000회, seed
+  20261220)으로, 재표집한 대화들의 분자 합/분모 합을 다시 계산한다. 같은 대화에서
+  여러 발화·숫자가 나오므로 발화 단위로 세는 것보다 넓다. 추정치가 정확히 0 또는 1이면
+  구간 폭이 0이 되므로 `exact_cluster_bound`(대화 1개를 관측 1개로 본 보수적
+  Clopper-Pearson 구간)를 함께 둔다. 규칙 탐지기 사이, 보기 사이의 짝지은 차이는
+  최상위 `bootstrap.contrasts`에 있다. `--bootstrap-replicates 0`이면 끈다.
 
 탐지기:
 
@@ -193,6 +201,7 @@ python scripts/evaluate_aihub_counsel.py `
 ```
 
 결과: `artifacts\aihub_counsel\eval_d61.json`, `reports\aihub_counsel_d61.md`.
+신뢰구간은 기본으로 함께 계산한다(대화 단위 부트스트랩 2,000회, 수십 초 추가).
 기본은 `--bracket-mode gold`다. v1과 같은 계산은 `--bracket-mode protected --tag d61_protected`로
 따로 남길 수 있다.
 
