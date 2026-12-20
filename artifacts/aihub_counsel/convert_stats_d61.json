@@ -13,9 +13,9 @@
   "by_split": {
     "train": {
       "dialogs": 16084,
-      "utterances": 547217,
-      "dual_pairs": 291729,
-      "dual_pairs_with_digits": 219169
+      "utterances": 547197,
+      "dual_pairs": 291717,
+      "dual_pairs_with_digits": 219161
     },
     "valid": {
       "dialogs": 231,
@@ -26,58 +26,59 @@
   },
   "conversion": {
     "empty_utterances": 1,
-    "utterances": 554268
+    "text_file_missing": 20,
+    "utterances": 554248
   },
   "text_encodings": {
-    "utf-8-sig": 554269
+    "utf-8-sig": 554249
   },
   "text_path_resolution": {
-    "name_index_ambiguous": 20,
+    "name_index_ambiguous_rejected": 20,
     "up3:drop1": 554249
   },
   "pairs": {
-    "dual_pairs": 294780,
-    "dual_pairs_with_digits": 221722,
-    "dual_pairs_without_digits": 73058,
+    "dual_pairs": 294768,
+    "dual_pairs_with_digits": 221714,
+    "dual_pairs_without_digits": 73054,
     "second_paren_class": {
-      "hangul_only": 84324,
-      "hangul_space": 209433,
+      "hangul_only": 84321,
+      "hangul_space": 209424,
       "has_digits": 49,
       "other": 974
     },
     "second_paren_zero_word": 12322,
     "digit_bucket": {
-      "1-2": 147985,
-      "3-4": 25786,
-      "5-8": 42732,
+      "1-2": 147979,
+      "3-4": 25785,
+      "5-8": 42731,
       "9+": 5219
     },
     "type_guess": {
       "phone_like": 1193,
       "long_number": 3094,
-      "money": 48484,
+      "money": 48482,
       "percent": 24051,
       "age": 3053,
-      "date_time": 67125,
-      "count": 23252,
+      "date_time": 67122,
+      "count": 23249,
       "other": 51470
     },
     "bucket_by_type": {
       "1-2|age": 2864,
-      "1-2|count": 21994,
-      "1-2|date_time": 64624,
+      "1-2|count": 21991,
+      "1-2|date_time": 64621,
       "1-2|money": 3889,
       "1-2|other": 32787,
       "1-2|percent": 21827,
       "3-4|age": 189,
       "3-4|count": 973,
       "3-4|date_time": 2396,
-      "3-4|money": 5780,
+      "3-4|money": 5779,
       "3-4|other": 14227,
       "3-4|percent": 2221,
       "5-8|count": 208,
       "5-8|date_time": 62,
-      "5-8|money": 38005,
+      "5-8|money": 38004,
       "5-8|other": 4456,
       "5-8|percent": 1,
       "9+|count": 77,
@@ -89,7 +90,7 @@
     },
     "single_paren_groups": 777,
     "unbalanced_paren_chars": 178,
-    "noise_markers": 396453,
+    "noise_markers": 396444,
     "placeholders": {
       "ampersand": 17,
       "bracket": 6299
@@ -103,8 +104,8 @@
     }
   },
   "manifest_file": "manifest_d61.tsv.gz",
-  "manifest_sha256": "29b9278ed9214a9338d405d3f030185931caeb3b70de15722369e80ccf617f74",
-  "views_sha256": "a12ea4c8857e3914858a1a674320f4b07c631364e5f0000cde50da53619b48ec",
+  "manifest_sha256": "43a1b3481547bb45fbbb13a91350d37c3ebfddd3dd00e76211274bf295a87d6e",
+  "views_sha256": "e89d8f79727b8552cfa834e7108effbe698ebf1d45838a02c2d83de6e7ca1c96",
   "views_note": "views.jsonl stays on the PC; only its sha256 is recorded here.",
-  "elapsed_seconds": 2072.9
+  "elapsed_seconds": 2668.1
 }
