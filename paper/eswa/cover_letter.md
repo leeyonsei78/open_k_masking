@@ -13,7 +13,7 @@ Organisations increasingly reuse call transcripts and free-text notes for analyt
 
 The paper makes three findings that I believe are useful to readers who build or deploy intelligent privacy systems:
 
-1. Speech-to-text output writes identifiers as Korean number words. Digit-only rules and public Korean NER and PII tools leave them readable; numeral normalization removes them on synthetic transcripts but still leaves 62.8% of identifier-like numbers partly readable on real transcripts, and masking every number it detects also removes 65.6% of business numbers.
+1. Speech-to-text output writes identifiers as Korean number words. Digit-only rules and public Korean NER and PII tools leave them readable; numeral normalization removes them on synthetic transcripts but still leaves 62.8% of identifier-like numbers partly readable on real transcripts. Masking only numbers labelled as identifiers keeps business numbers (4.2% masked instead of 65.6%) and shows that classifying what a spoken number is, rather than finding it, is the weak point.
 2. A train-fitted dictionary that appears to be the strongest rule detector falls to the regular-expression level when test quasi-identifier values are unseen, and linkage accuracy rises from 0.025 to 0.994.
 3. Purpose-specific policies, rather than detector choice, decide how many business numbers survive and how easily a customer can be linked across calls.
 

@@ -1,6 +1,7 @@
 """Draw the manuscript figures (PNG, 300 dpi) into paper/eswa/figures/.
 
-TM and D61 values are read from repository artifacts; the open-vocabulary values are
+TM values are read from repository artifacts and D61 values from the PR #6 branch
+(see CI_REF); the open-vocabulary values are
 copied from reports/open_vocab.md (dictionary, mean of 3 seeds) and
 reports/open_vocab_external.md (external tools, seed 20261205), stage 3.
 Run from the repository root: python paper/eswa/make_figures.py
@@ -120,26 +121,44 @@ def fig3() -> None:
     plt.close(fig)
 
 
+CI_REF = "origin/claude/add-confidence-intervals-vvpkzm"  # PR #6; D61 rerun with dialogue CIs
+
+
+def load_eval(tag: str) -> dict:
+    """Read eval_<tag>.json from the working tree if present, else from CI_REF."""
+    path = ROOT / f"artifacts/aihub_counsel/eval_{tag}.json"
+    import subprocess
+    try:
+        text = subprocess.run(["git", "-C", str(ROOT), "show", f"{CI_REF}:artifacts/aihub_counsel/eval_{tag}.json"],
+                              check=True, capture_output=True, text=True).stdout
+    except subprocess.CalledProcessError:
+        text = path.read_text(encoding="utf-8")
+    return json.loads(text)
+
+
 def fig4() -> None:
-    ev = json.loads((ROOT / "artifacts/aihub_counsel/eval_d61.json").read_text(encoding="utf-8"))
-    fig, ax = plt.subplots(figsize=(5.2, 3.4))
-    labels = {"regex_baseline": "Digit regex", "korean_num_norm_regex": "Normalizer",
-              "korean_num_norm_regex_raw": "Normalizer, guard off"}
-    for method, label in labels.items():
-        s = ev["methods"][method]["views"]["pronunciation"]["summary"]
+    allm = load_eval("d61")["methods"]
+    direct = load_eval("d61_direct")["methods"]
+    fig, ax = plt.subplots(figsize=(5.6, 3.6))
+    points = [
+        ("Digit regex", allm["regex_baseline"], (6, -12)),
+        ("Normalizer, numeric-all", allm["korean_num_norm_regex"], (6, -12)),
+        ("Guard off, numeric-all", allm["korean_num_norm_regex_raw"], (-95, -14)),
+        ("Normalizer, identifier-only", direct["korean_num_norm_regex"], (8, 4)),
+    ]
+    for label, method, offset in points:
+        s = method["views"]["pronunciation"]["summary"]
         bx = s["business_like"]["masked_any_rate"]
         ax.scatter(bx, s["identifier_like"]["residual_rate"], marker="o", s=45,
                    color="#4c72b0", edgecolor="black", lw=0.4)
         ax.scatter(bx, s["bracket_digit_runs"]["residual_rate"], marker="s", s=45,
                    color="#dd8452", edgecolor="black", lw=0.4)
-        offset = (-90, -14) if method.endswith("_raw") else (6, -12)
         ax.annotate(label, (bx, s["bracket_digit_runs"]["residual_rate"]),
                     textcoords="offset points", xytext=offset, fontsize=7)
     ax.scatter([], [], marker="o", color="#4c72b0", label="Identifier-like pairs (n=4,287)")
     ax.scatter([], [], marker="s", color="#dd8452", label="Bracketed digit runs (n=2,313)")
     ax.set_xlabel("Business-like numbers masked (n=165,957)")
     ax.set_ylabel("Residual (any digit readable)")
-    ax.text(0.02, 0.93, "regex: both groups at 1.000", fontsize=6.5, color="#555555")
     ax.set_xlim(-0.05, 1.0)
     ax.set_ylim(0, 1.05)
     ax.grid(lw=0.3)

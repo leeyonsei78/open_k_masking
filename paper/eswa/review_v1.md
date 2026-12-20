@@ -9,7 +9,7 @@ numbers matched to artifacts). Not reviewed: the official ESWA guide (HTTP 403 f
 workspace), the full text of most cited papers (metadata only).
 
 **Simulated verdict:** Major revision if it passes the desk; desk-reject risk about
-40–50 %. This is an editorial judgement, not a measured probability.
+35–45 % after the D61 identifier-only rerun (was 40–50 %). This is an editorial judgement, not a measured probability.
 
 **Strongest defensible contribution:** an evaluation of a Korean pseudonymization system
 showing that (i) closed-vocabulary evaluation hides linkage risk (0.025 → 0.994), and
@@ -23,8 +23,8 @@ numbers partly readable on 554,248 real utterances.
 |---|---|---|---|
 | 1 Validation | Staged synthetic: regex/dictionary/gold behave as expected; direct masking does not stop linkage (0.977), context masking does (0.025) | None material | Adequate |
 | 2 Extension | Open vocabulary collapses the dictionary; numeral normalizer removes all 167 synthetic numeral identifiers; purpose policies keep business numbers | Open-vocabulary collapse is partly true by construction (stated now) | Adequate |
-| 3 Knockout | Synthetic-to-real gap on D61 (0.0 % vs 62.8 %) | D61 run masks every detected number, so the policy part of the story is not yet shown on real data; no learned/LLM detector on D61 | **Incomplete** |
-| Robustness | 3 synthetic realizations with cluster CIs; Wilson CIs and McNemar for TM and D61 | Wilson ignores clustering; LLM rows lack CIs | Partial |
+| 3 Knockout | Synthetic-to-real gap on D61 (0.0 % vs 62.8 %); identifier-only policy keeps business numbers on real data (0.656 → 0.042) but exposes number typing as the weak point (bracketed-run residual 0.553 → 0.866) | No learned/LLM detector on D61 | Adequate, with a clear next step |
+| Robustness | 3 synthetic realizations with cluster CIs; customer-, subject- and dialogue-level bootstrap CIs (PR #6) | External detectors on TM lack CIs | Adequate |
 
 ## Part 2. Weaknesses (A = could cause desk reject or major revision)
 
@@ -38,13 +38,14 @@ recommended):* G1 below, which would add a method improvement evaluated on held-
 data. *Done when:* the introduction states one method contribution with a held-out real-
 data result.
 
-**A2 Policy claim not shown on real data.** The D61 evaluator masks every span the
+**A2 Policy claim not shown on real data — resolved 2026-12-20.** The D61 evaluator masks every span the
 normalizer returns; 90.1 % of detections on gold carry business labels. Over-masking
 0.656 therefore describes numeric-all masking. *Fix (text, done):* §6.2, §7.6, Table 8
 caption, §8.1 and limitations now say so; the 12,723 / 128,503 identifier-labelled
-detections are reported. *Fix (experiment, required):* G0 identifier-only rerun on the PC
-(~80 s). *Done when:* Table 8 has a `uniform_direct` column and §7.6 replaces the
-[D61_DIRECT] marker.
+detections are reported. *Fix (experiment, done):* identifier-only rerun (`eval_d61_direct.json`, PR #6 commit
+05ac1ff). Result: business masking 0.042, identifier-like residual 0.644, bracketed-run
+residual 0.866; Table 8 and §7.6 updated, and the result is reported as a limitation of
+rule-based number typing.
 
 **A3 Real data are pre-de-identified and identifier types are heuristic.** *Referee:*
 "Residual of what? The identifiers were already replaced." *Fix (text, done):* §5.4 and
@@ -54,11 +55,11 @@ identifiers; types are shape-based guesses; untouched rates added (0.200 / 0.545
 **A4 Circularity of synthetic tracks.** Generator, policies and one rater are the
 author's. *Fix (text, done):* §9. *Optional:* a third independent rater.
 
-**B1 Statistics.** Synthetic tables have cluster CIs; TM/D61 use Wilson (independence
-assumed). The customer-level bootstrap on branch `claude/add-confidence-intervals-vvpkzm`
-gives similar TM intervals (e.g. direct residual 0.944 [0.917, 0.969] vs Wilson
-[0.914, 0.964]). *Fix:* when that branch is merged, swap TM intervals to the bootstrap
-and remove [CI] markers; D61 dialogue bootstrap needs the PC rerun.
+**B1 Statistics — resolved.** TM (customer), synthetic full test (subject) and D61
+(dialogue) now use cluster bootstrap CIs from PR #6. Remaining: TM external detectors and
+synthetic external baselines have no intervals; zero-width TM intervals (e.g. P5 0.600)
+are stated as a limitation. PR #6 must be merged before the anonymous mirror is built,
+because the D61 and CI files the paper cites live there.
 
 **B2 LLM comparisons are confounded** (different models, prompts, thinking settings and
 tracks). Text avoids ranking claims; keep it that way. Add CIs to Table 7 from the
@@ -97,11 +98,11 @@ consistent except in quoted titles, which keep the original spelling.
 
 | Priority | ID | Action | Type | Done when |
 |---|---|---|---|---|
-| 1 | G0 | D61 identifier-only (`uniform_direct`) evaluation | PC rerun, ~2 min after script option is added | Table 8 has the column; [D61_DIRECT] removed |
+| 1 | G0 | D61 identifier-only evaluation | Done (PR #6, 05ac1ff) | Table 8 column filled |
 | 2 | G1 | Fix tail-group continuation and add a business-number guard; tune on D61 Training split, report on Validation | New experiment | Validation residual and over-masking vs current normalizer with CIs |
 | 3 | G2 | LLM (gemma4) on open-vocabulary stage 3 and on a D61 sample | New experiment (GPU) | Rows in Tables 5 and 8 |
 | 4 | G3 | spaCy/HF/Presidio on 200 D61 dialogues | PC run (`--external`) | Rows in Table 8 |
-| 5 | B1 | Customer- and dialogue-level bootstrap CIs | Merge CI branch + PC rerun | [CI] markers removed |
+| 5 | B1 | Customer- and dialogue-level bootstrap CIs | Done; merge PR #6 before release | [CI] markers removed |
 | 6 | G5 | Anonymized repository mirror without `paper/`, LICENSE file, AI Hub acknowledgement wording, reference check | Admin | Checklist in `format_and_declarations.md` ticked |
 
 ## Specialist evidence matrix (AI pseudonymization module)
@@ -110,8 +111,8 @@ consistent except in quoted titles, which keep the original spelling.
 |---|---|---|---|---|---|---|---|---|
 | Closed vocabulary overstates protection | QI values shared train/test | Same detector, open pools | Linkage top-1, TRIR | Table 5 | Expected by construction for dictionary | B | Stated | — |
 | Normalizer removes spoken identifiers | Synthetic regularity | Digit regex | Numeral residual | Table 6 | Synthetic only | B | D61 shows gap | — |
-| Real transcripts leave residual | Pre-de-identified data, heuristic types | Digit regex | Residual, untouched | Table 8 | Numeric-all masking | A | G0 | Identifier-only column |
-| Policies preserve utility | Author-designed policies | uniform policies | Business deletion, linkage | Table 6, Table 9 | Synthetic; 30-item review | B | G0 for real data | — |
+| Real transcripts leave residual | Pre-de-identified data, heuristic types, single bracketed digits treated as identifiers | Digit regex | Residual, untouched | Table 8 | Number typing by rule | B | G1, G2 | LLM-typed rows |
+| Policies preserve utility | Author-designed policies | uniform policies | Business deletion, linkage | Tables 6, 8, 9 | Real-data identifier protection depends on number typing | B | G1 | — |
 | LLMs are components, not solutions | Confounded settings | Rules | F1, residual, retention, failures | Table 7 | One model per track | B | G2 | — |
 
 Pseudonymization is never equated with anonymization; no legal adequacy is claimed.

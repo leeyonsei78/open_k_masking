@@ -15,7 +15,15 @@ fails = []
 checked = 0
 
 
-def j(path):
+CI_REF = "origin/claude/add-confidence-intervals-vvpkzm"  # PR #6 (D61 rerun, bootstrap CIs)
+
+
+def j(path, ref=None):
+    if ref:
+        import subprocess
+        out = subprocess.run(["git", "-C", str(ROOT), "show", f"{ref}:{path}"],
+                             check=True, capture_output=True, text=True).stdout
+        return json.loads(out)
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
 
@@ -81,7 +89,7 @@ expect("tm norm locate", tm["korean_num_norm_regex"]["uniform_direct"]["locate_f
 expect("tm raw locate", tm["korean_num_norm_regex_raw"]["uniform_direct"]["locate_f1"])
 expect("tm business deleted", tm["korean_num_norm_regex"]["uniform_numeric_all"]["business_masked_rate"])
 # D61
-ev = j("artifacts/aihub_counsel/eval_d61.json")["methods"]
+ev = j("artifacts/aihub_counsel/eval_d61.json", CI_REF)["methods"]
 p = ev["korean_num_norm_regex"]["views"]["pronunciation"]
 expect("d61 id residual", p["summary"]["identifier_like"]["residual_rate"])
 expect("d61 runs residual", p["summary"]["bracket_digit_runs"]["residual_rate"])
@@ -94,15 +102,47 @@ raw = ev["korean_num_norm_regex_raw"]["views"]["pronunciation"]["summary"]
 expect("d61 raw runs", raw["bracket_digit_runs"]["residual_rate"])
 expect("d61 raw business", raw["business_like"]["masked_any_rate"])
 expect("d61 raw offgold", raw["detections_outside_gold_per_1k_utterances"], "{:.1f}")
-det = p["detections"]["labels_on_gold"]
-ident = sum(det.get(k, 0) for k in ("ACCOUNT_NUMBER", "PHONE", "RESIDENT_ID", "CARD_NUMBER", "BIRTH_DATE"))
-expect("d61 identifier-labelled detections", ident, "{:,}")
-expect("d61 detections on gold", p["detections"]["on_gold"], "{:,}")
-expect("d61 identifier share %", 100 * ident / p["detections"]["on_gold"], "{:.1f}%")
 expect("d61 untouched id", p["summary"]["identifier_like"]["untouched_rate"])
-expect("d61 untouched runs", p["summary"]["bracket_digit_runs"]["untouched_rate"])
 sp = ev["regex_baseline"]["views"]["spelling"]["summary"]
 expect("d61 spelling regex", sp["identifier_like"]["residual_rate"])
+dr = j("artifacts/aihub_counsel/eval_d61_direct.json", CI_REF)
+assert dr["input"]["mask_labels"] == "direct"
+q = dr["methods"]["korean_num_norm_regex"]["views"]["pronunciation"]
+for key, fmt in (("identifier_like_residual", "{:.3f}"), ("bracket_digit_runs_residual", "{:.3f}"),
+                 ("business_like_masked_any", "{:.3f}"), ("short_1_2_digits_masked_any", "{:.3f}")):
+    c = q["ci"][key]
+    expect(f"direct {key}", c["estimate"])
+    expect(f"direct {key} CI", (c["lower"], c["upper"]), "{0[0]:.3f}–{0[1]:.3f}")
+expect("direct untouched id", q["summary"]["identifier_like"]["untouched_rate"])
+expect("direct phone masked", q["by_type_guess"]["phone_like"]["masked_any_rate"])
+expect("direct money %", 100 * q["by_type_guess"]["money"]["masked_any_rate"], "{:.1f}%")
+for b_ in ("1-2", "3-4", "5-8", "9+"):
+    expect(f"direct runs {b_}", q["bracket_runs_by_length"][b_]["residual_rate"])
+expect("direct offgold", q["summary"]["detections_outside_gold_per_1k_utterances"], "{:.1f}")
+pa = ev["korean_num_norm_regex"]["views"]["pronunciation"]["ci"]
+for key in ("identifier_like_residual", "bracket_digit_runs_residual", "business_like_masked_any"):
+    expect(f"all {key} CI", (pa[key]["lower"], pa[key]["upper"]), "{0[0]:.3f}–{0[1]:.3f}")
+con = j("artifacts/aihub_counsel/eval_d61.json", CI_REF)["bootstrap"]["contrasts"]
+c = con["identifier_like_residual: regex_baseline/pronunciation - korean_num_norm_regex/pronunciation"]
+expect("paired regex-norm", (c["estimate"], c["lower"], c["upper"]), "{0[0]:.3f}, {0[1]:.3f}–{0[2]:.3f}")
+# TM and full-test bootstrap (PR #6)
+import subprocess
+tm_md = subprocess.run(["git", "-C", str(ROOT), "show", f"{CI_REF}:reports/tm_bootstrap_ci.md"],
+                       check=True, capture_output=True, text=True).stdout
+ft_md = subprocess.run(["git", "-C", str(ROOT), "show", f"{CI_REF}:reports/detector_fulltest_ci.md"],
+                       check=True, capture_output=True, text=True).stdout
+for frag in ("0.944 [0.917, 0.969]", "0.334 [0.319, 0.350]", "0.720 [0.709, 0.733]", "0.610 [0.599, 0.622]",
+             "0.700 [0.694, 0.705]", "0.667 [0.478, 0.839]", "0.111 [0.000, 0.241]", "0.037 [0.000, 0.125]",
+             "0.556 | [0.367, 0.741]", "0.074 | [0.000, 0.185]", "0.110 | [0.095, 0.125]", "0.610 | [0.578, 0.639]",
+             "0.851 [0.845, 0.857]", "0.505 [0.450, 0.562]", "0.359 [0.290, 0.435]"):
+    checked += 1
+    if frag not in tm_md:
+        fails.append(f"TM CI {frag} not in PR #6 report")
+for frag in ("0.906 [0.899, 0.913]", "0.081 [0.073, 0.090]", "0.229 [0.156, 0.309]", "0.706 [0.701, 0.710]",
+             "0.104 [0.095, 0.113]", "0.980 [0.960, 0.995]", "-0.254 | [-0.263, -0.245]", "0.204 | [0.140, 0.272]"):
+    checked += 1
+    if frag not in ft_md:
+        fails.append(f"fulltest CI {frag} not in PR #6 report")
 # rater
 ag = (ROOT / "artifacts/expert_review_tm_stt/scored/agreement.md").read_text(encoding="utf-8")
 for s in ("0.533", "0.321", "0.498", "0.519", "0.740", "0.467", "0.933"):

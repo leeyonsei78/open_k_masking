@@ -84,6 +84,8 @@ transcripts; Named entity recognition; Re-identification risk; Large language mo
 
 ## 5. Anonymization checklist (before upload)
 
+- [ ] Merge PR #6 (D61 rerun and bootstrap CIs) into main first: the paper's D61 and CI
+      numbers come from that branch.
 - [ ] Replace [ANONYMIZED_REPO_URL] with an anonymous mirror (e.g. anonymous.4open.science).
       The public GitHub URL contains the author's username and the git history shows the
       author name; reviewers must not get that link.
@@ -99,7 +101,7 @@ transcripts; Named entity recognition; Re-identification risk; Large language mo
 
 ## 6. Desk-reject risk (honest estimate)
 
-Estimate for the manuscript as drafted from current results: **about 40–50 %**.
+Estimate for the manuscript as drafted from current results: **about 35–45 %** (was 40–50 % before the D61 identifier-only rerun and the cluster bootstrap CIs).
 
 Main reasons an editor could desk-reject:
 1. **Novelty perception** (highest): the detectors are rules, a dictionary, a rule-based
@@ -107,11 +109,11 @@ Main reasons an editor could desk-reject:
    existing tools", ESWA editors may say "insufficient methodological contribution".
    Mitigation in the text: lead with the system (decision layer + vault), the open-
    vocabulary finding, the real-data synthetic-to-real gap, and the deployment rules.
-2. **Real-data evidence is rule-only**: D61 has no LLM or external-tool results.
+2. **Real-data evidence is rule-only**: D61 has no LLM or external-tool results, and the identifier-only run shows that the rule detector's number typing misses most short digit-by-digit readings.
 3. **Heavy synthetic component**: two of three tracks are synthetic.
 4. **Scope wording**: must read as an intelligent system with application, not a pure
    NLP measurement study.
 
-What would lower the risk to about 25–35 %: G1 (fix tail-group misses and business-
-number over-masking with a Training/Validation split on D61), G2 (LLM on open
-vocabulary and on a D61 sample), G4 (CIs for TM and D61). See `paper/core/outline.md` §8.
+What would lower the risk to about 25–35 %: G1 (fix tail-group misses and number typing
+with a Training/Validation split on D61) and G2 (LLM on open vocabulary and an LLM typing
+stage on a D61 sample). CIs (G4) are done. See `paper/core/outline.md` §8.

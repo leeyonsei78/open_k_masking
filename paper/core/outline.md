@@ -305,7 +305,7 @@ Cells marked "Not reported" must be re-checked against the full papers before su
 
 ## 8. Gaps before submission (ranked)
 
-- **G0 (experiment, PC, ~2 min, most important):** the D61 evaluator masks every span the
+- **G0 — done 2026-12-20 (PR #6 05ac1ff):** identifier-only D61 run: business masked 0.042, identifier-like residual 0.644, bracketed-run residual 0.866 (number typing is the weak point). Original note: the D61 evaluator masks every span the
   normalizer returns, whatever its label, so D61 over-masking (0.656) describes a
   numeric-all policy. 12,723 of 128,503 detections on gold carry identifier labels.
   Rerun with identifier-only masking (`uniform_direct`) to show the policy effect on real
@@ -318,7 +318,6 @@ Cells marked "Not reported" must be re-checked against the full papers before su
 - **G2 (experiment):** LLM detectors on open vocabulary and on a D61 sample.
 - **G3 (experiment):** external baselines on D61 (`--external spacy,hf,presidio`,
   200 dialogues).
-- **G4 (analysis, cloud-doable):** Wilson 95% CIs for D61 rates; TM multi-seed CIs;
-  paired tests.
+- **G4 — done:** cluster bootstrap CIs (customer, subject, dialogue) in PR #6.
 - **G5 (text/admin):** anonymized repository mirror, LICENSE file (none in repo),
   verify all citations against full papers, ethics statement choice.
