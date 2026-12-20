@@ -27,38 +27,47 @@
   "methods_run": [
     "rule_regex_direct",
     "rule_train_dictionary_direct",
-    "spacy_ko_core_news_lg"
+    "spacy_ko_core_news_lg",
+    "hf_vmaca123_korean_pii_ner_v3",
+    "presidio_ko_hf"
   ],
-  "methods_not_run": {
-    "hf_vmaca123_korean_pii_ner_v3": "model download from huggingface.co blocked by this environment's network settings",
-    "presidio_ko_hf": "uses the same HF model as NER backend; blocked for the same reason"
-  },
+  "methods_not_run": {},
   "load_seconds": {
-    "spacy_ko_core_news_lg": 2.696740316000046
+    "spacy_ko_core_news_lg": 9.398800300012226,
+    "hf_vmaca123_korean_pii_ner_v3": 1.2866589999903226,
+    "presidio_ko_hf": 0.0013272999931359664
   },
   "closed_reference_check": {
     "available": true,
-    "path": "artifacts/external_baselines/external_baselines.json",
+    "path": "artifacts\\external_baselines\\external_baselines.json",
     "matches": {
       "0": {
         "rule_regex_direct": true,
         "rule_train_dictionary_direct": true,
-        "spacy_ko_core_news_lg": true
+        "spacy_ko_core_news_lg": true,
+        "hf_vmaca123_korean_pii_ner_v3": true,
+        "presidio_ko_hf": true
       },
       "1": {
         "rule_regex_direct": true,
         "rule_train_dictionary_direct": true,
-        "spacy_ko_core_news_lg": true
+        "spacy_ko_core_news_lg": true,
+        "hf_vmaca123_korean_pii_ner_v3": true,
+        "presidio_ko_hf": true
       },
       "2": {
         "rule_regex_direct": true,
         "rule_train_dictionary_direct": true,
-        "spacy_ko_core_news_lg": true
+        "spacy_ko_core_news_lg": true,
+        "hf_vmaca123_korean_pii_ner_v3": true,
+        "presidio_ko_hf": true
       },
       "3": {
         "rule_regex_direct": true,
         "rule_train_dictionary_direct": true,
-        "spacy_ko_core_news_lg": true
+        "spacy_ko_core_news_lg": true,
+        "hf_vmaca123_korean_pii_ner_v3": true,
+        "presidio_ko_hf": true
       }
     }
   },
@@ -119,7 +128,7 @@
                 "EVENT": 0.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.0007978167525000402
+              "mean_seconds_per_document": 0.00024390924998442641
             },
             "label_recall": {
               "PERSON": {
@@ -302,7 +311,7 @@
                 "EVENT": 1.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.0007978167525000402
+              "mean_seconds_per_document": 0.00024390924998442641
             },
             "label_recall": {
               "PERSON": {
@@ -485,7 +494,7 @@
                 "EVENT": 0.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.009802251642500011
+              "mean_seconds_per_document": 0.010570444499971927
             },
             "label_recall": {
               "PERSON": {
@@ -655,6 +664,372 @@
               "QT": 1890,
               "TI": 40
             }
+          },
+          "hf_vmaca123_korean_pii_ner_v3": {
+            "summary": {
+              "mapped_precision": 0.7426751592356687,
+              "mapped_recall": 0.22423076923076923,
+              "mapped_f1": 0.34446085672082716,
+              "span_only_f1": 0.46262924667651406,
+              "direct_residual": 0.759375,
+              "linkage_top1_direct_masking": 0.85,
+              "linkage_top1_context_masking": 0.605,
+              "subject_trir_context_masking": 0.975,
+              "profile_label_recall": {
+                "HOSPITAL": 1.0,
+                "LOCATION": 0.0,
+                "OCCUPATION": 0.0,
+                "DISEASE": 0.0,
+                "EVENT": 0.0
+              },
+              "failed_documents": 0,
+              "mean_seconds_per_document": 0.4403950797500147
+            },
+            "label_recall": {
+              "PERSON": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.915,
+                "supported_only_recall": 0.915
+              },
+              "ADDRESS": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "LOCATION": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "HOSPITAL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "OCCUPATION": {
+                "supported": false,
+                "gold_occurrences": 160,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DISEASE": {
+                "supported": false,
+                "gold_occurrences": 320,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EVENT": {
+                "supported": false,
+                "gold_occurrences": 320,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "BIRTH_DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PHONE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EMAIL": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "RESIDENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "ACCOUNT_NUMBER": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PATIENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              }
+            },
+            "span_direct": {
+              "micro_precision": 0.7426751592356687,
+              "micro_recall": 0.22423076923076923,
+              "micro_f1": 0.34446085672082716,
+              "true_positive": 1166.0,
+              "false_positive": 404.0,
+              "false_negative": 4034.0,
+              "ACCOUNT_NUMBER.precision": 0.0,
+              "ACCOUNT_NUMBER.recall": 0.0,
+              "ACCOUNT_NUMBER.f1": 0.0,
+              "ADDRESS.precision": 0.5,
+              "ADDRESS.recall": 1.0,
+              "ADDRESS.f1": 0.6666666666666666,
+              "BIRTH_DATE.precision": 0.0,
+              "BIRTH_DATE.recall": 0.0,
+              "BIRTH_DATE.f1": 0.0,
+              "DATE.precision": 0.0,
+              "DATE.recall": 0.0,
+              "DATE.f1": 0.0,
+              "DISEASE.precision": 0.0,
+              "DISEASE.recall": 0.0,
+              "DISEASE.f1": 0.0,
+              "EMAIL.precision": 0.0,
+              "EMAIL.recall": 0.0,
+              "EMAIL.f1": 0.0,
+              "EVENT.precision": 0.0,
+              "EVENT.recall": 0.0,
+              "EVENT.f1": 0.0,
+              "HOSPITAL.precision": 1.0,
+              "HOSPITAL.recall": 1.0,
+              "HOSPITAL.f1": 1.0,
+              "LOCATION.precision": 0.0,
+              "LOCATION.recall": 0.0,
+              "LOCATION.f1": 0.0,
+              "OCCUPATION.precision": 0.0,
+              "OCCUPATION.recall": 0.0,
+              "OCCUPATION.f1": 0.0,
+              "PATIENT_ID.precision": 0.0,
+              "PATIENT_ID.recall": 0.0,
+              "PATIENT_ID.f1": 0.0,
+              "PERSON.precision": 0.9891891891891892,
+              "PERSON.recall": 0.915,
+              "PERSON.f1": 0.9506493506493506,
+              "PHONE.precision": 0.0,
+              "PHONE.recall": 0.0,
+              "PHONE.f1": 0.0,
+              "RESIDENT_ID.precision": 0.0,
+              "RESIDENT_ID.recall": 0.0,
+              "RESIDENT_ID.f1": 0.0
+            },
+            "masking_direct": {
+              "direct_identifier_residual_rate": 0.759375,
+              "all_entity_removal_rate": 0.225,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "linkage_direct": {
+              "document_top1_accuracy": 0.85,
+              "document_topk_accuracy": 1.0,
+              "document_mrr": 0.9191666666666667,
+              "subject_trir": 1.0,
+              "candidate_subjects": 40.0
+            },
+            "linkage_context": {
+              "document_top1_accuracy": 0.605,
+              "document_topk_accuracy": 0.9725,
+              "document_mrr": 0.7628660714285713,
+              "subject_trir": 0.975,
+              "candidate_subjects": 40.0
+            },
+            "masking_context": {
+              "direct_identifier_residual_rate": 0.759375,
+              "all_entity_removal_rate": 0.3019230769230769,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "errors": [],
+            "unmapped_counts": {}
+          },
+          "presidio_ko_hf": {
+            "summary": {
+              "mapped_precision": 0.829535864978903,
+              "mapped_recall": 0.3780769230769231,
+              "mapped_f1": 0.5194187582562748,
+              "span_only_f1": 0.6250990752972259,
+              "direct_residual": 0.509375,
+              "linkage_top1_direct_masking": 0.85,
+              "linkage_top1_context_masking": 0.605,
+              "subject_trir_context_masking": 0.975,
+              "profile_label_recall": {
+                "HOSPITAL": 1.0,
+                "LOCATION": 0.0,
+                "OCCUPATION": 0.0,
+                "DISEASE": 0.0,
+                "EVENT": 0.0
+              },
+              "failed_documents": 0,
+              "mean_seconds_per_document": 0.41689742700000354
+            },
+            "label_recall": {
+              "PERSON": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.915,
+                "supported_only_recall": 0.915
+              },
+              "ADDRESS": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "LOCATION": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "HOSPITAL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "OCCUPATION": {
+                "supported": false,
+                "gold_occurrences": 160,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DISEASE": {
+                "supported": false,
+                "gold_occurrences": 320,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EVENT": {
+                "supported": false,
+                "gold_occurrences": 320,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "BIRTH_DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PHONE": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "EMAIL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "RESIDENT_ID": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.0,
+                "supported_only_recall": 0.0
+              },
+              "ACCOUNT_NUMBER": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PATIENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              }
+            },
+            "span_direct": {
+              "micro_precision": 0.829535864978903,
+              "micro_recall": 0.3780769230769231,
+              "micro_f1": 0.5194187582562748,
+              "true_positive": 1966.0,
+              "false_positive": 404.0,
+              "false_negative": 3234.0,
+              "ACCOUNT_NUMBER.precision": 0.0,
+              "ACCOUNT_NUMBER.recall": 0.0,
+              "ACCOUNT_NUMBER.f1": 0.0,
+              "ADDRESS.precision": 0.5,
+              "ADDRESS.recall": 1.0,
+              "ADDRESS.f1": 0.6666666666666666,
+              "BIRTH_DATE.precision": 0.0,
+              "BIRTH_DATE.recall": 0.0,
+              "BIRTH_DATE.f1": 0.0,
+              "DATE.precision": 0.0,
+              "DATE.recall": 0.0,
+              "DATE.f1": 0.0,
+              "DISEASE.precision": 0.0,
+              "DISEASE.recall": 0.0,
+              "DISEASE.f1": 0.0,
+              "EMAIL.precision": 1.0,
+              "EMAIL.recall": 1.0,
+              "EMAIL.f1": 1.0,
+              "EVENT.precision": 0.0,
+              "EVENT.recall": 0.0,
+              "EVENT.f1": 0.0,
+              "HOSPITAL.precision": 1.0,
+              "HOSPITAL.recall": 1.0,
+              "HOSPITAL.f1": 1.0,
+              "LOCATION.precision": 0.0,
+              "LOCATION.recall": 0.0,
+              "LOCATION.f1": 0.0,
+              "OCCUPATION.precision": 0.0,
+              "OCCUPATION.recall": 0.0,
+              "OCCUPATION.f1": 0.0,
+              "PATIENT_ID.precision": 0.0,
+              "PATIENT_ID.recall": 0.0,
+              "PATIENT_ID.f1": 0.0,
+              "PERSON.precision": 0.9891891891891892,
+              "PERSON.recall": 0.915,
+              "PERSON.f1": 0.9506493506493506,
+              "PHONE.precision": 1.0,
+              "PHONE.recall": 1.0,
+              "PHONE.f1": 1.0,
+              "RESIDENT_ID.precision": 0.0,
+              "RESIDENT_ID.recall": 0.0,
+              "RESIDENT_ID.f1": 0.0
+            },
+            "masking_direct": {
+              "direct_identifier_residual_rate": 0.509375,
+              "all_entity_removal_rate": 0.37884615384615383,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "linkage_direct": {
+              "document_top1_accuracy": 0.85,
+              "document_topk_accuracy": 1.0,
+              "document_mrr": 0.9191666666666667,
+              "subject_trir": 1.0,
+              "candidate_subjects": 40.0
+            },
+            "linkage_context": {
+              "document_top1_accuracy": 0.605,
+              "document_topk_accuracy": 0.9725,
+              "document_mrr": 0.7628660714285713,
+              "subject_trir": 0.975,
+              "candidate_subjects": 40.0
+            },
+            "masking_context": {
+              "direct_identifier_residual_rate": 0.509375,
+              "all_entity_removal_rate": 0.45576923076923076,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "errors": [],
+            "unmapped_counts": {}
           }
         }
       },
@@ -713,7 +1088,7 @@
                 "EVENT": 0.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.00020353350000007709
+              "mean_seconds_per_document": 0.0002618905000053928
             },
             "label_recall": {
               "PERSON": {
@@ -896,7 +1271,7 @@
                 "EVENT": 0.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.00020353350000007709
+              "mean_seconds_per_document": 0.0002618905000053928
             },
             "label_recall": {
               "PERSON": {
@@ -1079,7 +1454,7 @@
                 "EVENT": 0.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.009221025162499927
+              "mean_seconds_per_document": 0.011220142750025842
             },
             "label_recall": {
               "PERSON": {
@@ -1249,6 +1624,372 @@
               "QT": 1890,
               "TI": 40
             }
+          },
+          "hf_vmaca123_korean_pii_ner_v3": {
+            "summary": {
+              "mapped_precision": 0.7423469387755102,
+              "mapped_recall": 0.22384615384615383,
+              "mapped_f1": 0.3439716312056737,
+              "span_only_f1": 0.4621749408983452,
+              "direct_residual": 0.76,
+              "linkage_top1_direct_masking": 0.8975,
+              "linkage_top1_context_masking": 0.65,
+              "subject_trir_context_masking": 1.0,
+              "profile_label_recall": {
+                "HOSPITAL": 1.0,
+                "LOCATION": 0.0,
+                "OCCUPATION": 0.0,
+                "DISEASE": 0.0,
+                "EVENT": 0.0
+              },
+              "failed_documents": 0,
+              "mean_seconds_per_document": 0.4140575014999922
+            },
+            "label_recall": {
+              "PERSON": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.91,
+                "supported_only_recall": 0.91
+              },
+              "ADDRESS": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "LOCATION": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "HOSPITAL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "OCCUPATION": {
+                "supported": false,
+                "gold_occurrences": 160,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DISEASE": {
+                "supported": false,
+                "gold_occurrences": 320,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EVENT": {
+                "supported": false,
+                "gold_occurrences": 320,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "BIRTH_DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PHONE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EMAIL": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "RESIDENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "ACCOUNT_NUMBER": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PATIENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              }
+            },
+            "span_direct": {
+              "micro_precision": 0.7423469387755102,
+              "micro_recall": 0.22384615384615383,
+              "micro_f1": 0.3439716312056737,
+              "true_positive": 1164.0,
+              "false_positive": 404.0,
+              "false_negative": 4036.0,
+              "ACCOUNT_NUMBER.precision": 0.0,
+              "ACCOUNT_NUMBER.recall": 0.0,
+              "ACCOUNT_NUMBER.f1": 0.0,
+              "ADDRESS.precision": 0.5,
+              "ADDRESS.recall": 1.0,
+              "ADDRESS.f1": 0.6666666666666666,
+              "BIRTH_DATE.precision": 0.0,
+              "BIRTH_DATE.recall": 0.0,
+              "BIRTH_DATE.f1": 0.0,
+              "DATE.precision": 0.0,
+              "DATE.recall": 0.0,
+              "DATE.f1": 0.0,
+              "DISEASE.precision": 0.0,
+              "DISEASE.recall": 0.0,
+              "DISEASE.f1": 0.0,
+              "EMAIL.precision": 0.0,
+              "EMAIL.recall": 0.0,
+              "EMAIL.f1": 0.0,
+              "EVENT.precision": 0.0,
+              "EVENT.recall": 0.0,
+              "EVENT.f1": 0.0,
+              "HOSPITAL.precision": 1.0,
+              "HOSPITAL.recall": 1.0,
+              "HOSPITAL.f1": 1.0,
+              "LOCATION.precision": 0.0,
+              "LOCATION.recall": 0.0,
+              "LOCATION.f1": 0.0,
+              "OCCUPATION.precision": 0.0,
+              "OCCUPATION.recall": 0.0,
+              "OCCUPATION.f1": 0.0,
+              "PATIENT_ID.precision": 0.0,
+              "PATIENT_ID.recall": 0.0,
+              "PATIENT_ID.f1": 0.0,
+              "PERSON.precision": 0.9891304347826086,
+              "PERSON.recall": 0.91,
+              "PERSON.f1": 0.9479166666666667,
+              "PHONE.precision": 0.0,
+              "PHONE.recall": 0.0,
+              "PHONE.f1": 0.0,
+              "RESIDENT_ID.precision": 0.0,
+              "RESIDENT_ID.recall": 0.0,
+              "RESIDENT_ID.f1": 0.0
+            },
+            "masking_direct": {
+              "direct_identifier_residual_rate": 0.76,
+              "all_entity_removal_rate": 0.2246153846153846,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "linkage_direct": {
+              "document_top1_accuracy": 0.8975,
+              "document_topk_accuracy": 1.0,
+              "document_mrr": 0.9479166666666667,
+              "subject_trir": 1.0,
+              "candidate_subjects": 40.0
+            },
+            "linkage_context": {
+              "document_top1_accuracy": 0.65,
+              "document_topk_accuracy": 0.9825,
+              "document_mrr": 0.7891666666666667,
+              "subject_trir": 1.0,
+              "candidate_subjects": 40.0
+            },
+            "masking_context": {
+              "direct_identifier_residual_rate": 0.76,
+              "all_entity_removal_rate": 0.30153846153846153,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "errors": [],
+            "unmapped_counts": {}
+          },
+          "presidio_ko_hf": {
+            "summary": {
+              "mapped_precision": 0.8293918918918919,
+              "mapped_recall": 0.3776923076923077,
+              "mapped_f1": 0.5190274841437632,
+              "span_only_f1": 0.6247357293868923,
+              "direct_residual": 0.51,
+              "linkage_top1_direct_masking": 0.8975,
+              "linkage_top1_context_masking": 0.65,
+              "subject_trir_context_masking": 1.0,
+              "profile_label_recall": {
+                "HOSPITAL": 1.0,
+                "LOCATION": 0.0,
+                "OCCUPATION": 0.0,
+                "DISEASE": 0.0,
+                "EVENT": 0.0
+              },
+              "failed_documents": 0,
+              "mean_seconds_per_document": 0.36456162675000087
+            },
+            "label_recall": {
+              "PERSON": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.91,
+                "supported_only_recall": 0.91
+              },
+              "ADDRESS": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "LOCATION": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "HOSPITAL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "OCCUPATION": {
+                "supported": false,
+                "gold_occurrences": 160,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DISEASE": {
+                "supported": false,
+                "gold_occurrences": 320,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EVENT": {
+                "supported": false,
+                "gold_occurrences": 320,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "BIRTH_DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PHONE": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "EMAIL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "RESIDENT_ID": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.0,
+                "supported_only_recall": 0.0
+              },
+              "ACCOUNT_NUMBER": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PATIENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              }
+            },
+            "span_direct": {
+              "micro_precision": 0.8293918918918919,
+              "micro_recall": 0.3776923076923077,
+              "micro_f1": 0.5190274841437632,
+              "true_positive": 1964.0,
+              "false_positive": 404.0,
+              "false_negative": 3236.0,
+              "ACCOUNT_NUMBER.precision": 0.0,
+              "ACCOUNT_NUMBER.recall": 0.0,
+              "ACCOUNT_NUMBER.f1": 0.0,
+              "ADDRESS.precision": 0.5,
+              "ADDRESS.recall": 1.0,
+              "ADDRESS.f1": 0.6666666666666666,
+              "BIRTH_DATE.precision": 0.0,
+              "BIRTH_DATE.recall": 0.0,
+              "BIRTH_DATE.f1": 0.0,
+              "DATE.precision": 0.0,
+              "DATE.recall": 0.0,
+              "DATE.f1": 0.0,
+              "DISEASE.precision": 0.0,
+              "DISEASE.recall": 0.0,
+              "DISEASE.f1": 0.0,
+              "EMAIL.precision": 1.0,
+              "EMAIL.recall": 1.0,
+              "EMAIL.f1": 1.0,
+              "EVENT.precision": 0.0,
+              "EVENT.recall": 0.0,
+              "EVENT.f1": 0.0,
+              "HOSPITAL.precision": 1.0,
+              "HOSPITAL.recall": 1.0,
+              "HOSPITAL.f1": 1.0,
+              "LOCATION.precision": 0.0,
+              "LOCATION.recall": 0.0,
+              "LOCATION.f1": 0.0,
+              "OCCUPATION.precision": 0.0,
+              "OCCUPATION.recall": 0.0,
+              "OCCUPATION.f1": 0.0,
+              "PATIENT_ID.precision": 0.0,
+              "PATIENT_ID.recall": 0.0,
+              "PATIENT_ID.f1": 0.0,
+              "PERSON.precision": 0.9891304347826086,
+              "PERSON.recall": 0.91,
+              "PERSON.f1": 0.9479166666666667,
+              "PHONE.precision": 1.0,
+              "PHONE.recall": 1.0,
+              "PHONE.f1": 1.0,
+              "RESIDENT_ID.precision": 0.0,
+              "RESIDENT_ID.recall": 0.0,
+              "RESIDENT_ID.f1": 0.0
+            },
+            "masking_direct": {
+              "direct_identifier_residual_rate": 0.51,
+              "all_entity_removal_rate": 0.37846153846153846,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "linkage_direct": {
+              "document_top1_accuracy": 0.8975,
+              "document_topk_accuracy": 1.0,
+              "document_mrr": 0.9479166666666667,
+              "subject_trir": 1.0,
+              "candidate_subjects": 40.0
+            },
+            "linkage_context": {
+              "document_top1_accuracy": 0.65,
+              "document_topk_accuracy": 0.9825,
+              "document_mrr": 0.7891666666666667,
+              "subject_trir": 1.0,
+              "candidate_subjects": 40.0
+            },
+            "masking_context": {
+              "direct_identifier_residual_rate": 0.51,
+              "all_entity_removal_rate": 0.4553846153846154,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "errors": [],
+            "unmapped_counts": {}
           }
         }
       }
@@ -1309,7 +2050,7 @@
                 "EVENT": 0.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.0003270105999999373
+              "mean_seconds_per_document": 0.00032368899999710263
             },
             "label_recall": {
               "PERSON": {
@@ -1492,7 +2233,7 @@
                 "EVENT": 1.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.0003270105999999373
+              "mean_seconds_per_document": 0.00032368899999710263
             },
             "label_recall": {
               "PERSON": {
@@ -1675,7 +2416,7 @@
                 "EVENT": 0.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.008108444460000044
+              "mean_seconds_per_document": 0.009192838249982743
             },
             "label_recall": {
               "PERSON": {
@@ -1845,6 +2586,372 @@
               "QT": 1790,
               "TI": 45
             }
+          },
+          "hf_vmaca123_korean_pii_ner_v3": {
+            "summary": {
+              "mapped_precision": 0.7153605015673982,
+              "mapped_recall": 0.21959199384141648,
+              "mapped_f1": 0.33603298483286703,
+              "span_only_f1": 0.46119864526579296,
+              "direct_residual": 0.75875,
+              "linkage_top1_direct_masking": 0.8325,
+              "linkage_top1_context_masking": 0.6,
+              "subject_trir_context_masking": 0.975,
+              "profile_label_recall": {
+                "HOSPITAL": 0.935,
+                "LOCATION": 0.0,
+                "OCCUPATION": 0.0,
+                "DISEASE": 0.0,
+                "EVENT": 0.0
+              },
+              "failed_documents": 0,
+              "mean_seconds_per_document": 0.3302241560000039
+            },
+            "label_recall": {
+              "PERSON": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.9175,
+                "supported_only_recall": 0.9175
+              },
+              "ADDRESS": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "LOCATION": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "HOSPITAL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.935,
+                "supported_only_recall": 0.935
+              },
+              "OCCUPATION": {
+                "supported": false,
+                "gold_occurrences": 147,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DISEASE": {
+                "supported": false,
+                "gold_occurrences": 301,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EVENT": {
+                "supported": false,
+                "gold_occurrences": 348,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "BIRTH_DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PHONE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EMAIL": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "RESIDENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "ACCOUNT_NUMBER": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PATIENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              }
+            },
+            "span_direct": {
+              "micro_precision": 0.7153605015673982,
+              "micro_recall": 0.21959199384141648,
+              "micro_f1": 0.33603298483286703,
+              "true_positive": 1141.0,
+              "false_positive": 454.0,
+              "false_negative": 4055.0,
+              "ACCOUNT_NUMBER.precision": 0.0,
+              "ACCOUNT_NUMBER.recall": 0.0,
+              "ACCOUNT_NUMBER.f1": 0.0,
+              "ADDRESS.precision": 0.4767580452920143,
+              "ADDRESS.recall": 1.0,
+              "ADDRESS.f1": 0.645682001614205,
+              "BIRTH_DATE.precision": 0.0,
+              "BIRTH_DATE.recall": 0.0,
+              "BIRTH_DATE.f1": 0.0,
+              "DATE.precision": 0.0,
+              "DATE.recall": 0.0,
+              "DATE.f1": 0.0,
+              "DISEASE.precision": 0.0,
+              "DISEASE.recall": 0.0,
+              "DISEASE.f1": 0.0,
+              "EMAIL.precision": 0.0,
+              "EMAIL.recall": 0.0,
+              "EMAIL.f1": 0.0,
+              "EVENT.precision": 0.0,
+              "EVENT.recall": 0.0,
+              "EVENT.f1": 0.0,
+              "HOSPITAL.precision": 0.9689119170984456,
+              "HOSPITAL.recall": 0.935,
+              "HOSPITAL.f1": 0.9516539440203563,
+              "LOCATION.precision": 0.0,
+              "LOCATION.recall": 0.0,
+              "LOCATION.f1": 0.0,
+              "OCCUPATION.precision": 0.0,
+              "OCCUPATION.recall": 0.0,
+              "OCCUPATION.f1": 0.0,
+              "PATIENT_ID.precision": 0.0,
+              "PATIENT_ID.recall": 0.0,
+              "PATIENT_ID.f1": 0.0,
+              "PERSON.precision": 0.9918918918918919,
+              "PERSON.recall": 0.9175,
+              "PERSON.f1": 0.9532467532467533,
+              "PHONE.precision": 0.0,
+              "PHONE.recall": 0.0,
+              "PHONE.f1": 0.0,
+              "RESIDENT_ID.precision": 0.0,
+              "RESIDENT_ID.recall": 0.0,
+              "RESIDENT_ID.f1": 0.0
+            },
+            "masking_direct": {
+              "direct_identifier_residual_rate": 0.75875,
+              "all_entity_removal_rate": 0.2315242494226328,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "linkage_direct": {
+              "document_top1_accuracy": 0.8325,
+              "document_topk_accuracy": 0.9975,
+              "document_mrr": 0.9084166666666667,
+              "subject_trir": 1.0,
+              "candidate_subjects": 40.0
+            },
+            "linkage_context": {
+              "document_top1_accuracy": 0.6,
+              "document_topk_accuracy": 0.98,
+              "document_mrr": 0.766985119047619,
+              "subject_trir": 0.975,
+              "candidate_subjects": 40.0
+            },
+            "masking_context": {
+              "direct_identifier_residual_rate": 0.7584375,
+              "all_entity_removal_rate": 0.3027328714395689,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "errors": [],
+            "unmapped_counts": {}
+          },
+          "presidio_ko_hf": {
+            "summary": {
+              "mapped_precision": 0.8104384133611691,
+              "mapped_recall": 0.37355658198614317,
+              "mapped_f1": 0.5113950731128968,
+              "span_only_f1": 0.6233697800026348,
+              "direct_residual": 0.50875,
+              "linkage_top1_direct_masking": 0.8325,
+              "linkage_top1_context_masking": 0.6,
+              "subject_trir_context_masking": 0.975,
+              "profile_label_recall": {
+                "HOSPITAL": 0.935,
+                "LOCATION": 0.0,
+                "OCCUPATION": 0.0,
+                "DISEASE": 0.0,
+                "EVENT": 0.0
+              },
+              "failed_documents": 0,
+              "mean_seconds_per_document": 0.3182309162500314
+            },
+            "label_recall": {
+              "PERSON": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.9175,
+                "supported_only_recall": 0.9175
+              },
+              "ADDRESS": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "LOCATION": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "HOSPITAL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.935,
+                "supported_only_recall": 0.935
+              },
+              "OCCUPATION": {
+                "supported": false,
+                "gold_occurrences": 147,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DISEASE": {
+                "supported": false,
+                "gold_occurrences": 301,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EVENT": {
+                "supported": false,
+                "gold_occurrences": 348,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "BIRTH_DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PHONE": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "EMAIL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "RESIDENT_ID": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.0,
+                "supported_only_recall": 0.0
+              },
+              "ACCOUNT_NUMBER": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PATIENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              }
+            },
+            "span_direct": {
+              "micro_precision": 0.8104384133611691,
+              "micro_recall": 0.37355658198614317,
+              "micro_f1": 0.5113950731128968,
+              "true_positive": 1941.0,
+              "false_positive": 454.0,
+              "false_negative": 3255.0,
+              "ACCOUNT_NUMBER.precision": 0.0,
+              "ACCOUNT_NUMBER.recall": 0.0,
+              "ACCOUNT_NUMBER.f1": 0.0,
+              "ADDRESS.precision": 0.4767580452920143,
+              "ADDRESS.recall": 1.0,
+              "ADDRESS.f1": 0.645682001614205,
+              "BIRTH_DATE.precision": 0.0,
+              "BIRTH_DATE.recall": 0.0,
+              "BIRTH_DATE.f1": 0.0,
+              "DATE.precision": 0.0,
+              "DATE.recall": 0.0,
+              "DATE.f1": 0.0,
+              "DISEASE.precision": 0.0,
+              "DISEASE.recall": 0.0,
+              "DISEASE.f1": 0.0,
+              "EMAIL.precision": 1.0,
+              "EMAIL.recall": 1.0,
+              "EMAIL.f1": 1.0,
+              "EVENT.precision": 0.0,
+              "EVENT.recall": 0.0,
+              "EVENT.f1": 0.0,
+              "HOSPITAL.precision": 0.9689119170984456,
+              "HOSPITAL.recall": 0.935,
+              "HOSPITAL.f1": 0.9516539440203563,
+              "LOCATION.precision": 0.0,
+              "LOCATION.recall": 0.0,
+              "LOCATION.f1": 0.0,
+              "OCCUPATION.precision": 0.0,
+              "OCCUPATION.recall": 0.0,
+              "OCCUPATION.f1": 0.0,
+              "PATIENT_ID.precision": 0.0,
+              "PATIENT_ID.recall": 0.0,
+              "PATIENT_ID.f1": 0.0,
+              "PERSON.precision": 0.9918918918918919,
+              "PERSON.recall": 0.9175,
+              "PERSON.f1": 0.9532467532467533,
+              "PHONE.precision": 1.0,
+              "PHONE.recall": 1.0,
+              "PHONE.f1": 1.0,
+              "RESIDENT_ID.precision": 0.0,
+              "RESIDENT_ID.recall": 0.0,
+              "RESIDENT_ID.f1": 0.0
+            },
+            "masking_direct": {
+              "direct_identifier_residual_rate": 0.50875,
+              "all_entity_removal_rate": 0.3854888375673595,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "linkage_direct": {
+              "document_top1_accuracy": 0.8325,
+              "document_topk_accuracy": 0.9975,
+              "document_mrr": 0.9084166666666667,
+              "subject_trir": 1.0,
+              "candidate_subjects": 40.0
+            },
+            "linkage_context": {
+              "document_top1_accuracy": 0.6,
+              "document_topk_accuracy": 0.98,
+              "document_mrr": 0.766985119047619,
+              "subject_trir": 0.975,
+              "candidate_subjects": 40.0
+            },
+            "masking_context": {
+              "direct_identifier_residual_rate": 0.5084375,
+              "all_entity_removal_rate": 0.45669745958429564,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "errors": [],
+            "unmapped_counts": {}
           }
         }
       },
@@ -1903,7 +3010,7 @@
                 "EVENT": 0.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.00031329830999993647
+              "mean_seconds_per_document": 0.00030609900000854394
             },
             "label_recall": {
               "PERSON": {
@@ -2086,7 +3193,7 @@
                 "EVENT": 0.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.00031329830999993647
+              "mean_seconds_per_document": 0.00030609900000854394
             },
             "label_recall": {
               "PERSON": {
@@ -2269,7 +3376,7 @@
                 "EVENT": 0.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.008302275469999927
+              "mean_seconds_per_document": 0.008240302249978413
             },
             "label_recall": {
               "PERSON": {
@@ -2439,6 +3546,372 @@
               "QT": 1790,
               "TI": 43
             }
+          },
+          "hf_vmaca123_korean_pii_ner_v3": {
+            "summary": {
+              "mapped_precision": 0.7022332506203474,
+              "mapped_recall": 0.2178598922247883,
+              "mapped_f1": 0.3325499412455934,
+              "span_only_f1": 0.4571092831962397,
+              "direct_residual": 0.759375,
+              "linkage_top1_direct_masking": 0.88,
+              "linkage_top1_context_masking": 0.6575,
+              "subject_trir_context_masking": 0.975,
+              "profile_label_recall": {
+                "HOSPITAL": 0.925,
+                "LOCATION": 0.0,
+                "OCCUPATION": 0.0,
+                "DISEASE": 0.0,
+                "EVENT": 0.0
+              },
+              "failed_documents": 0,
+              "mean_seconds_per_document": 0.3503775520000272
+            },
+            "label_recall": {
+              "PERSON": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.905,
+                "supported_only_recall": 0.905
+              },
+              "ADDRESS": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "LOCATION": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "HOSPITAL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.925,
+                "supported_only_recall": 0.925
+              },
+              "OCCUPATION": {
+                "supported": false,
+                "gold_occurrences": 147,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DISEASE": {
+                "supported": false,
+                "gold_occurrences": 301,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EVENT": {
+                "supported": false,
+                "gold_occurrences": 348,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "BIRTH_DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PHONE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EMAIL": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "RESIDENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "ACCOUNT_NUMBER": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PATIENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              }
+            },
+            "span_direct": {
+              "micro_precision": 0.7022332506203474,
+              "micro_recall": 0.2178598922247883,
+              "micro_f1": 0.3325499412455934,
+              "true_positive": 1132.0,
+              "false_positive": 480.0,
+              "false_negative": 4064.0,
+              "ACCOUNT_NUMBER.precision": 0.0,
+              "ACCOUNT_NUMBER.recall": 0.0,
+              "ACCOUNT_NUMBER.f1": 0.0,
+              "ADDRESS.precision": 0.4700352526439483,
+              "ADDRESS.recall": 1.0,
+              "ADDRESS.f1": 0.639488409272582,
+              "BIRTH_DATE.precision": 0.0,
+              "BIRTH_DATE.recall": 0.0,
+              "BIRTH_DATE.f1": 0.0,
+              "DATE.precision": 0.0,
+              "DATE.recall": 0.0,
+              "DATE.f1": 0.0,
+              "DISEASE.precision": 0.0,
+              "DISEASE.recall": 0.0,
+              "DISEASE.f1": 0.0,
+              "EMAIL.precision": 0.0,
+              "EMAIL.recall": 0.0,
+              "EMAIL.f1": 0.0,
+              "EVENT.precision": 0.0,
+              "EVENT.recall": 0.0,
+              "EVENT.f1": 0.0,
+              "HOSPITAL.precision": 0.9414758269720102,
+              "HOSPITAL.recall": 0.925,
+              "HOSPITAL.f1": 0.9331651954602773,
+              "LOCATION.precision": 0.0,
+              "LOCATION.recall": 0.0,
+              "LOCATION.f1": 0.0,
+              "OCCUPATION.precision": 0.0,
+              "OCCUPATION.recall": 0.0,
+              "OCCUPATION.f1": 0.0,
+              "PATIENT_ID.precision": 0.0,
+              "PATIENT_ID.recall": 0.0,
+              "PATIENT_ID.f1": 0.0,
+              "PERSON.precision": 0.9836956521739131,
+              "PERSON.recall": 0.905,
+              "PERSON.f1": 0.9427083333333334,
+              "PHONE.precision": 0.0,
+              "PHONE.recall": 0.0,
+              "PHONE.f1": 0.0,
+              "RESIDENT_ID.precision": 0.0,
+              "RESIDENT_ID.recall": 0.0,
+              "RESIDENT_ID.f1": 0.0
+            },
+            "masking_direct": {
+              "direct_identifier_residual_rate": 0.759375,
+              "all_entity_removal_rate": 0.2319091608929946,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "linkage_direct": {
+              "document_top1_accuracy": 0.88,
+              "document_topk_accuracy": 0.9975,
+              "document_mrr": 0.9368333333333334,
+              "subject_trir": 1.0,
+              "candidate_subjects": 40.0
+            },
+            "linkage_context": {
+              "document_top1_accuracy": 0.6575,
+              "document_topk_accuracy": 0.9925,
+              "document_mrr": 0.8013333333333335,
+              "subject_trir": 0.975,
+              "candidate_subjects": 40.0
+            },
+            "masking_context": {
+              "direct_identifier_residual_rate": 0.7590625,
+              "all_entity_removal_rate": 0.3023479599692071,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "errors": [],
+            "unmapped_counts": {}
+          },
+          "presidio_ko_hf": {
+            "summary": {
+              "mapped_precision": 0.8009950248756219,
+              "mapped_recall": 0.371824480369515,
+              "mapped_f1": 0.5078864353312302,
+              "span_only_f1": 0.6193480546792849,
+              "direct_residual": 0.509375,
+              "linkage_top1_direct_masking": 0.88,
+              "linkage_top1_context_masking": 0.6575,
+              "subject_trir_context_masking": 0.975,
+              "profile_label_recall": {
+                "HOSPITAL": 0.925,
+                "LOCATION": 0.0,
+                "OCCUPATION": 0.0,
+                "DISEASE": 0.0,
+                "EVENT": 0.0
+              },
+              "failed_documents": 0,
+              "mean_seconds_per_document": 0.49465858674997437
+            },
+            "label_recall": {
+              "PERSON": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.905,
+                "supported_only_recall": 0.905
+              },
+              "ADDRESS": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "LOCATION": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "HOSPITAL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.925,
+                "supported_only_recall": 0.925
+              },
+              "OCCUPATION": {
+                "supported": false,
+                "gold_occurrences": 147,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DISEASE": {
+                "supported": false,
+                "gold_occurrences": 301,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EVENT": {
+                "supported": false,
+                "gold_occurrences": 348,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "BIRTH_DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PHONE": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "EMAIL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "RESIDENT_ID": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.0,
+                "supported_only_recall": 0.0
+              },
+              "ACCOUNT_NUMBER": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PATIENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              }
+            },
+            "span_direct": {
+              "micro_precision": 0.8009950248756219,
+              "micro_recall": 0.371824480369515,
+              "micro_f1": 0.5078864353312302,
+              "true_positive": 1932.0,
+              "false_positive": 480.0,
+              "false_negative": 3264.0,
+              "ACCOUNT_NUMBER.precision": 0.0,
+              "ACCOUNT_NUMBER.recall": 0.0,
+              "ACCOUNT_NUMBER.f1": 0.0,
+              "ADDRESS.precision": 0.4700352526439483,
+              "ADDRESS.recall": 1.0,
+              "ADDRESS.f1": 0.639488409272582,
+              "BIRTH_DATE.precision": 0.0,
+              "BIRTH_DATE.recall": 0.0,
+              "BIRTH_DATE.f1": 0.0,
+              "DATE.precision": 0.0,
+              "DATE.recall": 0.0,
+              "DATE.f1": 0.0,
+              "DISEASE.precision": 0.0,
+              "DISEASE.recall": 0.0,
+              "DISEASE.f1": 0.0,
+              "EMAIL.precision": 1.0,
+              "EMAIL.recall": 1.0,
+              "EMAIL.f1": 1.0,
+              "EVENT.precision": 0.0,
+              "EVENT.recall": 0.0,
+              "EVENT.f1": 0.0,
+              "HOSPITAL.precision": 0.9414758269720102,
+              "HOSPITAL.recall": 0.925,
+              "HOSPITAL.f1": 0.9331651954602773,
+              "LOCATION.precision": 0.0,
+              "LOCATION.recall": 0.0,
+              "LOCATION.f1": 0.0,
+              "OCCUPATION.precision": 0.0,
+              "OCCUPATION.recall": 0.0,
+              "OCCUPATION.f1": 0.0,
+              "PATIENT_ID.precision": 0.0,
+              "PATIENT_ID.recall": 0.0,
+              "PATIENT_ID.f1": 0.0,
+              "PERSON.precision": 0.9836956521739131,
+              "PERSON.recall": 0.905,
+              "PERSON.f1": 0.9427083333333334,
+              "PHONE.precision": 1.0,
+              "PHONE.recall": 1.0,
+              "PHONE.f1": 1.0,
+              "RESIDENT_ID.precision": 0.0,
+              "RESIDENT_ID.recall": 0.0,
+              "RESIDENT_ID.f1": 0.0
+            },
+            "masking_direct": {
+              "direct_identifier_residual_rate": 0.509375,
+              "all_entity_removal_rate": 0.3858737490377213,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "linkage_direct": {
+              "document_top1_accuracy": 0.88,
+              "document_topk_accuracy": 0.9975,
+              "document_mrr": 0.9368333333333334,
+              "subject_trir": 1.0,
+              "candidate_subjects": 40.0
+            },
+            "linkage_context": {
+              "document_top1_accuracy": 0.6575,
+              "document_topk_accuracy": 0.9925,
+              "document_mrr": 0.8013333333333335,
+              "subject_trir": 0.975,
+              "candidate_subjects": 40.0
+            },
+            "masking_context": {
+              "direct_identifier_residual_rate": 0.5090625,
+              "all_entity_removal_rate": 0.4563125481139338,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "errors": [],
+            "unmapped_counts": {}
           }
         }
       }
@@ -2499,7 +3972,7 @@
                 "EVENT": 0.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.0003259179974999427
+              "mean_seconds_per_document": 0.00047596025000530063
             },
             "label_recall": {
               "PERSON": {
@@ -2682,7 +4155,7 @@
                 "EVENT": 1.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.0003259179974999427
+              "mean_seconds_per_document": 0.00047596025000530063
             },
             "label_recall": {
               "PERSON": {
@@ -2865,7 +4338,7 @@
                 "EVENT": 0.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.008181354995000022
+              "mean_seconds_per_document": 0.011902881999994862
             },
             "label_recall": {
               "PERSON": {
@@ -3035,6 +4508,372 @@
               "QT": 1791,
               "TI": 86
             }
+          },
+          "hf_vmaca123_korean_pii_ner_v3": {
+            "summary": {
+              "mapped_precision": 0.7144646211646838,
+              "mapped_recall": 0.21783123329515083,
+              "mapped_f1": 0.3338697878566203,
+              "span_only_f1": 0.45822970007315283,
+              "direct_residual": 0.75875,
+              "linkage_top1_direct_masking": 0.825,
+              "linkage_top1_context_masking": 0.6225,
+              "subject_trir_context_masking": 0.95,
+              "profile_label_recall": {
+                "HOSPITAL": 0.9325,
+                "LOCATION": 0.0,
+                "OCCUPATION": 0.0,
+                "DISEASE": 0.0,
+                "EVENT": 0.0
+              },
+              "failed_documents": 0,
+              "mean_seconds_per_document": 0.48980460125003444
+            },
+            "label_recall": {
+              "PERSON": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.92,
+                "supported_only_recall": 0.92
+              },
+              "ADDRESS": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "LOCATION": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "HOSPITAL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.9325,
+                "supported_only_recall": 0.9325
+              },
+              "OCCUPATION": {
+                "supported": false,
+                "gold_occurrences": 172,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DISEASE": {
+                "supported": false,
+                "gold_occurrences": 315,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EVENT": {
+                "supported": false,
+                "gold_occurrences": 351,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "BIRTH_DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PHONE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EMAIL": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "RESIDENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "ACCOUNT_NUMBER": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PATIENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              }
+            },
+            "span_direct": {
+              "micro_precision": 0.7144646211646838,
+              "micro_recall": 0.21783123329515083,
+              "micro_f1": 0.3338697878566203,
+              "true_positive": 1141.0,
+              "false_positive": 456.0,
+              "false_negative": 4097.0,
+              "ACCOUNT_NUMBER.precision": 0.0,
+              "ACCOUNT_NUMBER.recall": 0.0,
+              "ACCOUNT_NUMBER.f1": 0.0,
+              "ADDRESS.precision": 0.47619047619047616,
+              "ADDRESS.recall": 1.0,
+              "ADDRESS.f1": 0.6451612903225806,
+              "BIRTH_DATE.precision": 0.0,
+              "BIRTH_DATE.recall": 0.0,
+              "BIRTH_DATE.f1": 0.0,
+              "DATE.precision": 0.0,
+              "DATE.recall": 0.0,
+              "DATE.f1": 0.0,
+              "DISEASE.precision": 0.0,
+              "DISEASE.recall": 0.0,
+              "DISEASE.f1": 0.0,
+              "EMAIL.precision": 0.0,
+              "EMAIL.recall": 0.0,
+              "EMAIL.f1": 0.0,
+              "EVENT.precision": 0.0,
+              "EVENT.recall": 0.0,
+              "EVENT.f1": 0.0,
+              "HOSPITAL.precision": 0.9638242894056848,
+              "HOSPITAL.recall": 0.9325,
+              "HOSPITAL.f1": 0.9479034307496824,
+              "LOCATION.precision": 0.0,
+              "LOCATION.recall": 0.0,
+              "LOCATION.f1": 0.0,
+              "OCCUPATION.precision": 0.0,
+              "OCCUPATION.recall": 0.0,
+              "OCCUPATION.f1": 0.0,
+              "PATIENT_ID.precision": 0.0,
+              "PATIENT_ID.recall": 0.0,
+              "PATIENT_ID.f1": 0.0,
+              "PERSON.precision": 0.9945945945945946,
+              "PERSON.recall": 0.92,
+              "PERSON.f1": 0.9558441558441559,
+              "PHONE.precision": 0.0,
+              "PHONE.recall": 0.0,
+              "PHONE.f1": 0.0,
+              "RESIDENT_ID.precision": 0.0,
+              "RESIDENT_ID.recall": 0.0,
+              "RESIDENT_ID.f1": 0.0
+            },
+            "masking_direct": {
+              "direct_identifier_residual_rate": 0.75875,
+              "all_entity_removal_rate": 0.22985872470408553,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "linkage_direct": {
+              "document_top1_accuracy": 0.825,
+              "document_topk_accuracy": 0.9975,
+              "document_mrr": 0.903625,
+              "subject_trir": 1.0,
+              "candidate_subjects": 40.0
+            },
+            "linkage_context": {
+              "document_top1_accuracy": 0.6225,
+              "document_topk_accuracy": 0.965,
+              "document_mrr": 0.7758510378510378,
+              "subject_trir": 0.95,
+              "candidate_subjects": 40.0
+            },
+            "masking_context": {
+              "direct_identifier_residual_rate": 0.7584375,
+              "all_entity_removal_rate": 0.30030546009927456,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "errors": [],
+            "unmapped_counts": {}
+          },
+          "presidio_ko_hf": {
+            "summary": {
+              "mapped_precision": 0.8097622027534418,
+              "mapped_recall": 0.37056128293241697,
+              "mapped_f1": 0.5084479371316307,
+              "span_only_f1": 0.6197773411918795,
+              "direct_residual": 0.50875,
+              "linkage_top1_direct_masking": 0.825,
+              "linkage_top1_context_masking": 0.6225,
+              "subject_trir_context_masking": 0.95,
+              "profile_label_recall": {
+                "HOSPITAL": 0.9325,
+                "LOCATION": 0.0,
+                "OCCUPATION": 0.0,
+                "DISEASE": 0.0,
+                "EVENT": 0.0
+              },
+              "failed_documents": 0,
+              "mean_seconds_per_document": 0.4769044550000035
+            },
+            "label_recall": {
+              "PERSON": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.92,
+                "supported_only_recall": 0.92
+              },
+              "ADDRESS": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "LOCATION": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "HOSPITAL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.9325,
+                "supported_only_recall": 0.9325
+              },
+              "OCCUPATION": {
+                "supported": false,
+                "gold_occurrences": 172,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DISEASE": {
+                "supported": false,
+                "gold_occurrences": 315,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EVENT": {
+                "supported": false,
+                "gold_occurrences": 351,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "BIRTH_DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PHONE": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "EMAIL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "RESIDENT_ID": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.0,
+                "supported_only_recall": 0.0
+              },
+              "ACCOUNT_NUMBER": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PATIENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              }
+            },
+            "span_direct": {
+              "micro_precision": 0.8097622027534418,
+              "micro_recall": 0.37056128293241697,
+              "micro_f1": 0.5084479371316307,
+              "true_positive": 1941.0,
+              "false_positive": 456.0,
+              "false_negative": 3297.0,
+              "ACCOUNT_NUMBER.precision": 0.0,
+              "ACCOUNT_NUMBER.recall": 0.0,
+              "ACCOUNT_NUMBER.f1": 0.0,
+              "ADDRESS.precision": 0.47619047619047616,
+              "ADDRESS.recall": 1.0,
+              "ADDRESS.f1": 0.6451612903225806,
+              "BIRTH_DATE.precision": 0.0,
+              "BIRTH_DATE.recall": 0.0,
+              "BIRTH_DATE.f1": 0.0,
+              "DATE.precision": 0.0,
+              "DATE.recall": 0.0,
+              "DATE.f1": 0.0,
+              "DISEASE.precision": 0.0,
+              "DISEASE.recall": 0.0,
+              "DISEASE.f1": 0.0,
+              "EMAIL.precision": 1.0,
+              "EMAIL.recall": 1.0,
+              "EMAIL.f1": 1.0,
+              "EVENT.precision": 0.0,
+              "EVENT.recall": 0.0,
+              "EVENT.f1": 0.0,
+              "HOSPITAL.precision": 0.9638242894056848,
+              "HOSPITAL.recall": 0.9325,
+              "HOSPITAL.f1": 0.9479034307496824,
+              "LOCATION.precision": 0.0,
+              "LOCATION.recall": 0.0,
+              "LOCATION.f1": 0.0,
+              "OCCUPATION.precision": 0.0,
+              "OCCUPATION.recall": 0.0,
+              "OCCUPATION.f1": 0.0,
+              "PATIENT_ID.precision": 0.0,
+              "PATIENT_ID.recall": 0.0,
+              "PATIENT_ID.f1": 0.0,
+              "PERSON.precision": 0.9945945945945946,
+              "PERSON.recall": 0.92,
+              "PERSON.f1": 0.9558441558441559,
+              "PHONE.precision": 1.0,
+              "PHONE.recall": 1.0,
+              "PHONE.f1": 1.0,
+              "RESIDENT_ID.precision": 0.0,
+              "RESIDENT_ID.recall": 0.0,
+              "RESIDENT_ID.f1": 0.0
+            },
+            "masking_direct": {
+              "direct_identifier_residual_rate": 0.50875,
+              "all_entity_removal_rate": 0.38258877434135163,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "linkage_direct": {
+              "document_top1_accuracy": 0.825,
+              "document_topk_accuracy": 0.9975,
+              "document_mrr": 0.903625,
+              "subject_trir": 1.0,
+              "candidate_subjects": 40.0
+            },
+            "linkage_context": {
+              "document_top1_accuracy": 0.6225,
+              "document_topk_accuracy": 0.965,
+              "document_mrr": 0.7758510378510378,
+              "subject_trir": 0.95,
+              "candidate_subjects": 40.0
+            },
+            "masking_context": {
+              "direct_identifier_residual_rate": 0.5084375,
+              "all_entity_removal_rate": 0.45303550973654066,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "errors": [],
+            "unmapped_counts": {}
           }
         }
       },
@@ -3093,7 +4932,7 @@
                 "EVENT": 0.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.0003068840950000151
+              "mean_seconds_per_document": 0.00042245625001669396
             },
             "label_recall": {
               "PERSON": {
@@ -3276,7 +5115,7 @@
                 "EVENT": 0.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.0003068840950000151
+              "mean_seconds_per_document": 0.00042245625001669396
             },
             "label_recall": {
               "PERSON": {
@@ -3459,7 +5298,7 @@
                 "EVENT": 0.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.00977941926249997
+              "mean_seconds_per_document": 0.013401145250027184
             },
             "label_recall": {
               "PERSON": {
@@ -3629,6 +5468,372 @@
               "QT": 1791,
               "TI": 87
             }
+          },
+          "hf_vmaca123_korean_pii_ner_v3": {
+            "summary": {
+              "mapped_precision": 0.7078651685393258,
+              "mapped_recall": 0.21649484536082475,
+              "mapped_f1": 0.33157894736842103,
+              "span_only_f1": 0.4558479532163743,
+              "direct_residual": 0.7590625,
+              "linkage_top1_direct_masking": 0.885,
+              "linkage_top1_context_masking": 0.6625,
+              "subject_trir_context_masking": 1.0,
+              "profile_label_recall": {
+                "HOSPITAL": 0.925,
+                "LOCATION": 0.0,
+                "OCCUPATION": 0.0,
+                "DISEASE": 0.0,
+                "EVENT": 0.0
+              },
+              "failed_documents": 0,
+              "mean_seconds_per_document": 0.4785572817499997
+            },
+            "label_recall": {
+              "PERSON": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.91,
+                "supported_only_recall": 0.91
+              },
+              "ADDRESS": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "LOCATION": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "HOSPITAL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.925,
+                "supported_only_recall": 0.925
+              },
+              "OCCUPATION": {
+                "supported": false,
+                "gold_occurrences": 172,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DISEASE": {
+                "supported": false,
+                "gold_occurrences": 315,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EVENT": {
+                "supported": false,
+                "gold_occurrences": 351,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "BIRTH_DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PHONE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EMAIL": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "RESIDENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "ACCOUNT_NUMBER": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PATIENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              }
+            },
+            "span_direct": {
+              "micro_precision": 0.7078651685393258,
+              "micro_recall": 0.21649484536082475,
+              "micro_f1": 0.33157894736842103,
+              "true_positive": 1134.0,
+              "false_positive": 468.0,
+              "false_negative": 4104.0,
+              "ACCOUNT_NUMBER.precision": 0.0,
+              "ACCOUNT_NUMBER.recall": 0.0,
+              "ACCOUNT_NUMBER.f1": 0.0,
+              "ADDRESS.precision": 0.47393364928909953,
+              "ADDRESS.recall": 1.0,
+              "ADDRESS.f1": 0.6430868167202572,
+              "BIRTH_DATE.precision": 0.0,
+              "BIRTH_DATE.recall": 0.0,
+              "BIRTH_DATE.f1": 0.0,
+              "DATE.precision": 0.0,
+              "DATE.recall": 0.0,
+              "DATE.f1": 0.0,
+              "DISEASE.precision": 0.0,
+              "DISEASE.recall": 0.0,
+              "DISEASE.f1": 0.0,
+              "EMAIL.precision": 0.0,
+              "EMAIL.recall": 0.0,
+              "EMAIL.f1": 0.0,
+              "EVENT.precision": 0.0,
+              "EVENT.recall": 0.0,
+              "EVENT.f1": 0.0,
+              "HOSPITAL.precision": 0.9511568123393316,
+              "HOSPITAL.recall": 0.925,
+              "HOSPITAL.f1": 0.9378960709759189,
+              "LOCATION.precision": 0.0,
+              "LOCATION.recall": 0.0,
+              "LOCATION.f1": 0.0,
+              "OCCUPATION.precision": 0.0,
+              "OCCUPATION.recall": 0.0,
+              "OCCUPATION.f1": 0.0,
+              "PATIENT_ID.precision": 0.0,
+              "PATIENT_ID.recall": 0.0,
+              "PATIENT_ID.f1": 0.0,
+              "PERSON.precision": 0.986449864498645,
+              "PERSON.recall": 0.91,
+              "PERSON.f1": 0.9466840052015605,
+              "PHONE.precision": 0.0,
+              "PHONE.recall": 0.0,
+              "PHONE.f1": 0.0,
+              "RESIDENT_ID.precision": 0.0,
+              "RESIDENT_ID.recall": 0.0,
+              "RESIDENT_ID.f1": 0.0
+            },
+            "masking_direct": {
+              "direct_identifier_residual_rate": 0.7590625,
+              "all_entity_removal_rate": 0.22966781214203894,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "linkage_direct": {
+              "document_top1_accuracy": 0.885,
+              "document_topk_accuracy": 1.0,
+              "document_mrr": 0.9405,
+              "subject_trir": 1.0,
+              "candidate_subjects": 40.0
+            },
+            "linkage_context": {
+              "document_top1_accuracy": 0.6625,
+              "document_topk_accuracy": 0.9825,
+              "document_mrr": 0.8025793650793651,
+              "subject_trir": 1.0,
+              "candidate_subjects": 40.0
+            },
+            "masking_context": {
+              "direct_identifier_residual_rate": 0.75875,
+              "all_entity_removal_rate": 0.30011454753722794,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "errors": [],
+            "unmapped_counts": {}
+          },
+          "presidio_ko_hf": {
+            "summary": {
+              "mapped_precision": 0.8051623646960866,
+              "mapped_recall": 0.36922489499809086,
+              "mapped_f1": 0.5062827225130889,
+              "span_only_f1": 0.6175392670157067,
+              "direct_residual": 0.5090625,
+              "linkage_top1_direct_masking": 0.885,
+              "linkage_top1_context_masking": 0.6625,
+              "subject_trir_context_masking": 1.0,
+              "profile_label_recall": {
+                "HOSPITAL": 0.925,
+                "LOCATION": 0.0,
+                "OCCUPATION": 0.0,
+                "DISEASE": 0.0,
+                "EVENT": 0.0
+              },
+              "failed_documents": 0,
+              "mean_seconds_per_document": 0.48117307074997373
+            },
+            "label_recall": {
+              "PERSON": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.91,
+                "supported_only_recall": 0.91
+              },
+              "ADDRESS": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "LOCATION": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "HOSPITAL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.925,
+                "supported_only_recall": 0.925
+              },
+              "OCCUPATION": {
+                "supported": false,
+                "gold_occurrences": 172,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DISEASE": {
+                "supported": false,
+                "gold_occurrences": 315,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EVENT": {
+                "supported": false,
+                "gold_occurrences": 351,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "BIRTH_DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PHONE": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "EMAIL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "RESIDENT_ID": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.0,
+                "supported_only_recall": 0.0
+              },
+              "ACCOUNT_NUMBER": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PATIENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              }
+            },
+            "span_direct": {
+              "micro_precision": 0.8051623646960866,
+              "micro_recall": 0.36922489499809086,
+              "micro_f1": 0.5062827225130889,
+              "true_positive": 1934.0,
+              "false_positive": 468.0,
+              "false_negative": 3304.0,
+              "ACCOUNT_NUMBER.precision": 0.0,
+              "ACCOUNT_NUMBER.recall": 0.0,
+              "ACCOUNT_NUMBER.f1": 0.0,
+              "ADDRESS.precision": 0.47393364928909953,
+              "ADDRESS.recall": 1.0,
+              "ADDRESS.f1": 0.6430868167202572,
+              "BIRTH_DATE.precision": 0.0,
+              "BIRTH_DATE.recall": 0.0,
+              "BIRTH_DATE.f1": 0.0,
+              "DATE.precision": 0.0,
+              "DATE.recall": 0.0,
+              "DATE.f1": 0.0,
+              "DISEASE.precision": 0.0,
+              "DISEASE.recall": 0.0,
+              "DISEASE.f1": 0.0,
+              "EMAIL.precision": 1.0,
+              "EMAIL.recall": 1.0,
+              "EMAIL.f1": 1.0,
+              "EVENT.precision": 0.0,
+              "EVENT.recall": 0.0,
+              "EVENT.f1": 0.0,
+              "HOSPITAL.precision": 0.9511568123393316,
+              "HOSPITAL.recall": 0.925,
+              "HOSPITAL.f1": 0.9378960709759189,
+              "LOCATION.precision": 0.0,
+              "LOCATION.recall": 0.0,
+              "LOCATION.f1": 0.0,
+              "OCCUPATION.precision": 0.0,
+              "OCCUPATION.recall": 0.0,
+              "OCCUPATION.f1": 0.0,
+              "PATIENT_ID.precision": 0.0,
+              "PATIENT_ID.recall": 0.0,
+              "PATIENT_ID.f1": 0.0,
+              "PERSON.precision": 0.986449864498645,
+              "PERSON.recall": 0.91,
+              "PERSON.f1": 0.9466840052015605,
+              "PHONE.precision": 1.0,
+              "PHONE.recall": 1.0,
+              "PHONE.f1": 1.0,
+              "RESIDENT_ID.precision": 0.0,
+              "RESIDENT_ID.recall": 0.0,
+              "RESIDENT_ID.f1": 0.0
+            },
+            "masking_direct": {
+              "direct_identifier_residual_rate": 0.5090625,
+              "all_entity_removal_rate": 0.38239786177930507,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "linkage_direct": {
+              "document_top1_accuracy": 0.885,
+              "document_topk_accuracy": 1.0,
+              "document_mrr": 0.9405,
+              "subject_trir": 1.0,
+              "candidate_subjects": 40.0
+            },
+            "linkage_context": {
+              "document_top1_accuracy": 0.6625,
+              "document_topk_accuracy": 0.9825,
+              "document_mrr": 0.8025793650793651,
+              "subject_trir": 1.0,
+              "candidate_subjects": 40.0
+            },
+            "masking_context": {
+              "direct_identifier_residual_rate": 0.50875,
+              "all_entity_removal_rate": 0.4528445971744941,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "errors": [],
+            "unmapped_counts": {}
           }
         }
       }
@@ -3689,7 +5894,7 @@
                 "EVENT": 0.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.0003199254874999724
+              "mean_seconds_per_document": 0.0004971034999834956
             },
             "label_recall": {
               "PERSON": {
@@ -3872,7 +6077,7 @@
                 "EVENT": 1.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.0003199254874999724
+              "mean_seconds_per_document": 0.0004971034999834956
             },
             "label_recall": {
               "PERSON": {
@@ -4055,7 +6260,7 @@
                 "EVENT": 0.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.008166036797499885
+              "mean_seconds_per_document": 0.01491673525000806
             },
             "label_recall": {
               "PERSON": {
@@ -4225,6 +6430,372 @@
               "QT": 1791,
               "TI": 85
             }
+          },
+          "hf_vmaca123_korean_pii_ner_v3": {
+            "summary": {
+              "mapped_precision": 0.7152734129478315,
+              "mapped_recall": 0.21717557251908398,
+              "mapped_f1": 0.33318694188259407,
+              "span_only_f1": 0.45849802371541504,
+              "direct_residual": 0.759375,
+              "linkage_top1_direct_masking": 0.8675,
+              "linkage_top1_context_masking": 0.6475,
+              "subject_trir_context_masking": 0.975,
+              "profile_label_recall": {
+                "HOSPITAL": 0.93,
+                "LOCATION": 0.0,
+                "OCCUPATION": 0.0,
+                "DISEASE": 0.0,
+                "EVENT": 0.0
+              },
+              "failed_documents": 0,
+              "mean_seconds_per_document": 0.4787124377500004
+            },
+            "label_recall": {
+              "PERSON": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.915,
+                "supported_only_recall": 0.915
+              },
+              "ADDRESS": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "LOCATION": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "HOSPITAL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.93,
+                "supported_only_recall": 0.93
+              },
+              "OCCUPATION": {
+                "supported": false,
+                "gold_occurrences": 160,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DISEASE": {
+                "supported": false,
+                "gold_occurrences": 320,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EVENT": {
+                "supported": false,
+                "gold_occurrences": 360,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "BIRTH_DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PHONE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EMAIL": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "RESIDENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "ACCOUNT_NUMBER": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PATIENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              }
+            },
+            "span_direct": {
+              "micro_precision": 0.7152734129478315,
+              "micro_recall": 0.21717557251908398,
+              "micro_f1": 0.33318694188259407,
+              "true_positive": 1138.0,
+              "false_positive": 453.0,
+              "false_negative": 4102.0,
+              "ACCOUNT_NUMBER.precision": 0.0,
+              "ACCOUNT_NUMBER.recall": 0.0,
+              "ACCOUNT_NUMBER.f1": 0.0,
+              "ADDRESS.precision": 0.4778972520908005,
+              "ADDRESS.recall": 1.0,
+              "ADDRESS.f1": 0.6467259498787389,
+              "BIRTH_DATE.precision": 0.0,
+              "BIRTH_DATE.recall": 0.0,
+              "BIRTH_DATE.f1": 0.0,
+              "DATE.precision": 0.0,
+              "DATE.recall": 0.0,
+              "DATE.f1": 0.0,
+              "DISEASE.precision": 0.0,
+              "DISEASE.recall": 0.0,
+              "DISEASE.f1": 0.0,
+              "EMAIL.precision": 0.0,
+              "EMAIL.recall": 0.0,
+              "EMAIL.f1": 0.0,
+              "EVENT.precision": 0.0,
+              "EVENT.recall": 0.0,
+              "EVENT.f1": 0.0,
+              "HOSPITAL.precision": 0.9662337662337662,
+              "HOSPITAL.recall": 0.93,
+              "HOSPITAL.f1": 0.9477707006369427,
+              "LOCATION.precision": 0.0,
+              "LOCATION.recall": 0.0,
+              "LOCATION.f1": 0.0,
+              "OCCUPATION.precision": 0.0,
+              "OCCUPATION.recall": 0.0,
+              "OCCUPATION.f1": 0.0,
+              "PATIENT_ID.precision": 0.0,
+              "PATIENT_ID.recall": 0.0,
+              "PATIENT_ID.f1": 0.0,
+              "PERSON.precision": 0.991869918699187,
+              "PERSON.recall": 0.915,
+              "PERSON.f1": 0.951885565669701,
+              "PHONE.precision": 0.0,
+              "PHONE.recall": 0.0,
+              "PHONE.f1": 0.0,
+              "RESIDENT_ID.precision": 0.0,
+              "RESIDENT_ID.recall": 0.0,
+              "RESIDENT_ID.f1": 0.0
+            },
+            "masking_direct": {
+              "direct_identifier_residual_rate": 0.759375,
+              "all_entity_removal_rate": 0.22958015267175572,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "linkage_direct": {
+              "document_top1_accuracy": 0.8675,
+              "document_topk_accuracy": 0.995,
+              "document_mrr": 0.9243541666666667,
+              "subject_trir": 1.0,
+              "candidate_subjects": 40.0
+            },
+            "linkage_context": {
+              "document_top1_accuracy": 0.6475,
+              "document_topk_accuracy": 0.9625,
+              "document_mrr": 0.7924702380952381,
+              "subject_trir": 0.975,
+              "candidate_subjects": 40.0
+            },
+            "masking_context": {
+              "direct_identifier_residual_rate": 0.7590625,
+              "all_entity_removal_rate": 0.2998091603053435,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "errors": [],
+            "unmapped_counts": {}
+          },
+          "presidio_ko_hf": {
+            "summary": {
+              "mapped_precision": 0.8105395232120451,
+              "mapped_recall": 0.3698473282442748,
+              "mapped_f1": 0.5079281876556152,
+              "span_only_f1": 0.6201022146507666,
+              "direct_residual": 0.509375,
+              "linkage_top1_direct_masking": 0.8675,
+              "linkage_top1_context_masking": 0.6475,
+              "subject_trir_context_masking": 0.975,
+              "profile_label_recall": {
+                "HOSPITAL": 0.93,
+                "LOCATION": 0.0,
+                "OCCUPATION": 0.0,
+                "DISEASE": 0.0,
+                "EVENT": 0.0
+              },
+              "failed_documents": 0,
+              "mean_seconds_per_document": 0.46963106674997107
+            },
+            "label_recall": {
+              "PERSON": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.915,
+                "supported_only_recall": 0.915
+              },
+              "ADDRESS": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "LOCATION": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "HOSPITAL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.93,
+                "supported_only_recall": 0.93
+              },
+              "OCCUPATION": {
+                "supported": false,
+                "gold_occurrences": 160,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DISEASE": {
+                "supported": false,
+                "gold_occurrences": 320,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EVENT": {
+                "supported": false,
+                "gold_occurrences": 360,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "BIRTH_DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PHONE": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "EMAIL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "RESIDENT_ID": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.0,
+                "supported_only_recall": 0.0
+              },
+              "ACCOUNT_NUMBER": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PATIENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              }
+            },
+            "span_direct": {
+              "micro_precision": 0.8105395232120451,
+              "micro_recall": 0.3698473282442748,
+              "micro_f1": 0.5079281876556152,
+              "true_positive": 1938.0,
+              "false_positive": 453.0,
+              "false_negative": 3302.0,
+              "ACCOUNT_NUMBER.precision": 0.0,
+              "ACCOUNT_NUMBER.recall": 0.0,
+              "ACCOUNT_NUMBER.f1": 0.0,
+              "ADDRESS.precision": 0.4778972520908005,
+              "ADDRESS.recall": 1.0,
+              "ADDRESS.f1": 0.6467259498787389,
+              "BIRTH_DATE.precision": 0.0,
+              "BIRTH_DATE.recall": 0.0,
+              "BIRTH_DATE.f1": 0.0,
+              "DATE.precision": 0.0,
+              "DATE.recall": 0.0,
+              "DATE.f1": 0.0,
+              "DISEASE.precision": 0.0,
+              "DISEASE.recall": 0.0,
+              "DISEASE.f1": 0.0,
+              "EMAIL.precision": 1.0,
+              "EMAIL.recall": 1.0,
+              "EMAIL.f1": 1.0,
+              "EVENT.precision": 0.0,
+              "EVENT.recall": 0.0,
+              "EVENT.f1": 0.0,
+              "HOSPITAL.precision": 0.9662337662337662,
+              "HOSPITAL.recall": 0.93,
+              "HOSPITAL.f1": 0.9477707006369427,
+              "LOCATION.precision": 0.0,
+              "LOCATION.recall": 0.0,
+              "LOCATION.f1": 0.0,
+              "OCCUPATION.precision": 0.0,
+              "OCCUPATION.recall": 0.0,
+              "OCCUPATION.f1": 0.0,
+              "PATIENT_ID.precision": 0.0,
+              "PATIENT_ID.recall": 0.0,
+              "PATIENT_ID.f1": 0.0,
+              "PERSON.precision": 0.991869918699187,
+              "PERSON.recall": 0.915,
+              "PERSON.f1": 0.951885565669701,
+              "PHONE.precision": 1.0,
+              "PHONE.recall": 1.0,
+              "PHONE.f1": 1.0,
+              "RESIDENT_ID.precision": 0.0,
+              "RESIDENT_ID.recall": 0.0,
+              "RESIDENT_ID.f1": 0.0
+            },
+            "masking_direct": {
+              "direct_identifier_residual_rate": 0.509375,
+              "all_entity_removal_rate": 0.38225190839694656,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "linkage_direct": {
+              "document_top1_accuracy": 0.8675,
+              "document_topk_accuracy": 0.995,
+              "document_mrr": 0.9243541666666667,
+              "subject_trir": 1.0,
+              "candidate_subjects": 40.0
+            },
+            "linkage_context": {
+              "document_top1_accuracy": 0.6475,
+              "document_topk_accuracy": 0.9625,
+              "document_mrr": 0.7924702380952381,
+              "subject_trir": 0.975,
+              "candidate_subjects": 40.0
+            },
+            "masking_context": {
+              "direct_identifier_residual_rate": 0.5090625,
+              "all_entity_removal_rate": 0.45248091603053436,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "errors": [],
+            "unmapped_counts": {}
           }
         }
       },
@@ -4283,7 +6854,7 @@
                 "EVENT": 0.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.0003092607924999413
+              "mean_seconds_per_document": 0.000429664250004862
             },
             "label_recall": {
               "PERSON": {
@@ -4466,7 +7037,7 @@
                 "EVENT": 0.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.0003092607924999413
+              "mean_seconds_per_document": 0.000429664250004862
             },
             "label_recall": {
               "PERSON": {
@@ -4649,7 +7220,7 @@
                 "EVENT": 0.0
               },
               "failed_documents": 0,
-              "mean_seconds_per_document": 0.00826077925000007
+              "mean_seconds_per_document": 0.013923954499987304
             },
             "label_recall": {
               "PERSON": {
@@ -4819,6 +7390,372 @@
               "QT": 1791,
               "TI": 85
             }
+          },
+          "hf_vmaca123_korean_pii_ner_v3": {
+            "summary": {
+              "mapped_precision": 0.7021671826625387,
+              "mapped_recall": 0.21641221374045802,
+              "mapped_f1": 0.3308533916849015,
+              "span_only_f1": 0.4545587162654996,
+              "direct_residual": 0.7590625,
+              "linkage_top1_direct_masking": 0.9025,
+              "linkage_top1_context_masking": 0.665,
+              "subject_trir_context_masking": 1.0,
+              "profile_label_recall": {
+                "HOSPITAL": 0.925,
+                "LOCATION": 0.0,
+                "OCCUPATION": 0.0,
+                "DISEASE": 0.0,
+                "EVENT": 0.0
+              },
+              "failed_documents": 0,
+              "mean_seconds_per_document": 0.47049276000001555
+            },
+            "label_recall": {
+              "PERSON": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.91,
+                "supported_only_recall": 0.91
+              },
+              "ADDRESS": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "LOCATION": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "HOSPITAL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.925,
+                "supported_only_recall": 0.925
+              },
+              "OCCUPATION": {
+                "supported": false,
+                "gold_occurrences": 160,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DISEASE": {
+                "supported": false,
+                "gold_occurrences": 320,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EVENT": {
+                "supported": false,
+                "gold_occurrences": 360,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "BIRTH_DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PHONE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EMAIL": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "RESIDENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "ACCOUNT_NUMBER": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PATIENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              }
+            },
+            "span_direct": {
+              "micro_precision": 0.7021671826625387,
+              "micro_recall": 0.21641221374045802,
+              "micro_f1": 0.3308533916849015,
+              "true_positive": 1134.0,
+              "false_positive": 481.0,
+              "false_negative": 4106.0,
+              "ACCOUNT_NUMBER.precision": 0.0,
+              "ACCOUNT_NUMBER.recall": 0.0,
+              "ACCOUNT_NUMBER.f1": 0.0,
+              "ADDRESS.precision": 0.4700352526439483,
+              "ADDRESS.recall": 1.0,
+              "ADDRESS.f1": 0.639488409272582,
+              "BIRTH_DATE.precision": 0.0,
+              "BIRTH_DATE.recall": 0.0,
+              "BIRTH_DATE.f1": 0.0,
+              "DATE.precision": 0.0,
+              "DATE.recall": 0.0,
+              "DATE.f1": 0.0,
+              "DISEASE.precision": 0.0,
+              "DISEASE.recall": 0.0,
+              "DISEASE.f1": 0.0,
+              "EMAIL.precision": 0.0,
+              "EMAIL.recall": 0.0,
+              "EMAIL.f1": 0.0,
+              "EVENT.precision": 0.0,
+              "EVENT.recall": 0.0,
+              "EVENT.f1": 0.0,
+              "HOSPITAL.precision": 0.9367088607594937,
+              "HOSPITAL.recall": 0.925,
+              "HOSPITAL.f1": 0.9308176100628932,
+              "LOCATION.precision": 0.0,
+              "LOCATION.recall": 0.0,
+              "LOCATION.f1": 0.0,
+              "OCCUPATION.precision": 0.0,
+              "OCCUPATION.recall": 0.0,
+              "OCCUPATION.f1": 0.0,
+              "PATIENT_ID.precision": 0.0,
+              "PATIENT_ID.recall": 0.0,
+              "PATIENT_ID.f1": 0.0,
+              "PERSON.precision": 0.986449864498645,
+              "PERSON.recall": 0.91,
+              "PERSON.f1": 0.9466840052015605,
+              "PHONE.precision": 0.0,
+              "PHONE.recall": 0.0,
+              "PHONE.f1": 0.0,
+              "RESIDENT_ID.precision": 0.0,
+              "RESIDENT_ID.recall": 0.0,
+              "RESIDENT_ID.f1": 0.0
+            },
+            "masking_direct": {
+              "direct_identifier_residual_rate": 0.7590625,
+              "all_entity_removal_rate": 0.2299618320610687,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "linkage_direct": {
+              "document_top1_accuracy": 0.9025,
+              "document_topk_accuracy": 0.9975,
+              "document_mrr": 0.9476666666666667,
+              "subject_trir": 1.0,
+              "candidate_subjects": 40.0
+            },
+            "linkage_context": {
+              "document_top1_accuracy": 0.665,
+              "document_topk_accuracy": 0.9875,
+              "document_mrr": 0.8097083333333334,
+              "subject_trir": 1.0,
+              "candidate_subjects": 40.0
+            },
+            "masking_context": {
+              "direct_identifier_residual_rate": 0.75875,
+              "all_entity_removal_rate": 0.3,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "errors": [],
+            "unmapped_counts": {}
+          },
+          "presidio_ko_hf": {
+            "summary": {
+              "mapped_precision": 0.8008281573498964,
+              "mapped_recall": 0.36908396946564886,
+              "mapped_f1": 0.5052906596995428,
+              "span_only_f1": 0.6160679294578707,
+              "direct_residual": 0.5090625,
+              "linkage_top1_direct_masking": 0.9025,
+              "linkage_top1_context_masking": 0.665,
+              "subject_trir_context_masking": 1.0,
+              "profile_label_recall": {
+                "HOSPITAL": 0.925,
+                "LOCATION": 0.0,
+                "OCCUPATION": 0.0,
+                "DISEASE": 0.0,
+                "EVENT": 0.0
+              },
+              "failed_documents": 0,
+              "mean_seconds_per_document": 0.46885706299999586
+            },
+            "label_recall": {
+              "PERSON": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.91,
+                "supported_only_recall": 0.91
+              },
+              "ADDRESS": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "LOCATION": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "HOSPITAL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.925,
+                "supported_only_recall": 0.925
+              },
+              "OCCUPATION": {
+                "supported": false,
+                "gold_occurrences": 160,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DISEASE": {
+                "supported": false,
+                "gold_occurrences": 320,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "EVENT": {
+                "supported": false,
+                "gold_occurrences": 360,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "BIRTH_DATE": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PHONE": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "EMAIL": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 1.0,
+                "supported_only_recall": 1.0
+              },
+              "RESIDENT_ID": {
+                "supported": true,
+                "gold_occurrences": 400,
+                "label_mapping_recall": 0.0,
+                "supported_only_recall": 0.0
+              },
+              "ACCOUNT_NUMBER": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              },
+              "PATIENT_ID": {
+                "supported": false,
+                "gold_occurrences": 400,
+                "label_mapping_recall": "미지원",
+                "supported_only_recall": "미지원"
+              }
+            },
+            "span_direct": {
+              "micro_precision": 0.8008281573498964,
+              "micro_recall": 0.36908396946564886,
+              "micro_f1": 0.5052906596995428,
+              "true_positive": 1934.0,
+              "false_positive": 481.0,
+              "false_negative": 3306.0,
+              "ACCOUNT_NUMBER.precision": 0.0,
+              "ACCOUNT_NUMBER.recall": 0.0,
+              "ACCOUNT_NUMBER.f1": 0.0,
+              "ADDRESS.precision": 0.4700352526439483,
+              "ADDRESS.recall": 1.0,
+              "ADDRESS.f1": 0.639488409272582,
+              "BIRTH_DATE.precision": 0.0,
+              "BIRTH_DATE.recall": 0.0,
+              "BIRTH_DATE.f1": 0.0,
+              "DATE.precision": 0.0,
+              "DATE.recall": 0.0,
+              "DATE.f1": 0.0,
+              "DISEASE.precision": 0.0,
+              "DISEASE.recall": 0.0,
+              "DISEASE.f1": 0.0,
+              "EMAIL.precision": 1.0,
+              "EMAIL.recall": 1.0,
+              "EMAIL.f1": 1.0,
+              "EVENT.precision": 0.0,
+              "EVENT.recall": 0.0,
+              "EVENT.f1": 0.0,
+              "HOSPITAL.precision": 0.9367088607594937,
+              "HOSPITAL.recall": 0.925,
+              "HOSPITAL.f1": 0.9308176100628932,
+              "LOCATION.precision": 0.0,
+              "LOCATION.recall": 0.0,
+              "LOCATION.f1": 0.0,
+              "OCCUPATION.precision": 0.0,
+              "OCCUPATION.recall": 0.0,
+              "OCCUPATION.f1": 0.0,
+              "PATIENT_ID.precision": 0.0,
+              "PATIENT_ID.recall": 0.0,
+              "PATIENT_ID.f1": 0.0,
+              "PERSON.precision": 0.986449864498645,
+              "PERSON.recall": 0.91,
+              "PERSON.f1": 0.9466840052015605,
+              "PHONE.precision": 1.0,
+              "PHONE.recall": 1.0,
+              "PHONE.f1": 1.0,
+              "RESIDENT_ID.precision": 0.0,
+              "RESIDENT_ID.recall": 0.0,
+              "RESIDENT_ID.f1": 0.0
+            },
+            "masking_direct": {
+              "direct_identifier_residual_rate": 0.5090625,
+              "all_entity_removal_rate": 0.38263358778625955,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "linkage_direct": {
+              "document_top1_accuracy": 0.9025,
+              "document_topk_accuracy": 0.9975,
+              "document_mrr": 0.9476666666666667,
+              "subject_trir": 1.0,
+              "candidate_subjects": 40.0
+            },
+            "linkage_context": {
+              "document_top1_accuracy": 0.665,
+              "document_topk_accuracy": 0.9875,
+              "document_mrr": 0.8097083333333334,
+              "subject_trir": 1.0,
+              "candidate_subjects": 40.0
+            },
+            "masking_context": {
+              "direct_identifier_residual_rate": 0.50875,
+              "all_entity_removal_rate": 0.45267175572519086,
+              "direct_identifier_occurrences": 3200.0
+            },
+            "errors": [],
+            "unmapped_counts": {}
           }
         }
       }
