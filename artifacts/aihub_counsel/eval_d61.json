@@ -1,0 +1,2770 @@
+{
+  "dataset": "AI Hub 상담 음성 (dataSetSn 100)",
+  "tag": "d61",
+  "input": {
+    "views_sha256": "a12ea4c8857e3914858a1a674320f4b07c631364e5f0000cde50da53619b48ec",
+    "split": "all",
+    "dialogs_evaluated": 16315,
+    "utterances_evaluated": 554268,
+    "seed": 20261220,
+    "limit_dialogs": 0
+  },
+  "definitions": {
+    "residual_rate": "gold numeric pair with any non-space character left unmasked",
+    "untouched_rate": "gold numeric pair with no masked character",
+    "masked_any_rate": "gold numeric pair with at least one masked character",
+    "identifier_like": "type guess phone_like or long_number (9+ digits)",
+    "business_like": "type guess money, percent, age, date_time or count",
+    "short_1_2_digits_non_identifier": "1-2 digit pairs that are not identifier-like",
+    "outside_gold": "detected spans overlapping no gold pair and no dataset placeholder"
+  },
+  "methods": {
+    "regex_baseline": {
+      "status": "ok",
+      "dialogs": 16315,
+      "error_types": {},
+      "elapsed_seconds": 9.48,
+      "views": {
+        "pronunciation": {
+          "utterances": 554268,
+          "detector_errors": 0,
+          "summary": {
+            "identifier_like": {
+              "n": 4287,
+              "full": 0,
+              "partial": 0,
+              "none": 4287,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 2124,
+              "zero_word_residual_rate": 1.0
+            },
+            "business_like": {
+              "n": 165965,
+              "full": 0,
+              "partial": 0,
+              "none": 165965,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 5025,
+              "zero_word_residual_rate": 1.0
+            },
+            "short_1_2_digits_non_identifier": {
+              "n": 147985,
+              "full": 0,
+              "partial": 0,
+              "none": 147985,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 5316,
+              "zero_word_residual_rate": 1.0
+            },
+            "detections_outside_gold": 4,
+            "detections_outside_gold_per_1k_utterances": 0.007
+          },
+          "by_digit_bucket": {
+            "1-2": {
+              "n": 147985,
+              "full": 0,
+              "partial": 0,
+              "none": 147985,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 5316,
+              "zero_word_residual_rate": 1.0
+            },
+            "3-4": {
+              "n": 25786,
+              "full": 0,
+              "partial": 0,
+              "none": 25786,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 3182,
+              "zero_word_residual_rate": 1.0
+            },
+            "5-8": {
+              "n": 42732,
+              "full": 0,
+              "partial": 0,
+              "none": 42732,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 1360,
+              "zero_word_residual_rate": 1.0
+            },
+            "9+": {
+              "n": 5219,
+              "full": 0,
+              "partial": 0,
+              "none": 5219,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 2158,
+              "zero_word_residual_rate": 1.0
+            }
+          },
+          "by_type_guess": {
+            "phone_like": {
+              "n": 1193,
+              "full": 0,
+              "partial": 0,
+              "none": 1193,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 1193,
+              "zero_word_residual_rate": 1.0
+            },
+            "long_number": {
+              "n": 3094,
+              "full": 0,
+              "partial": 0,
+              "none": 3094,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 931,
+              "zero_word_residual_rate": 1.0
+            },
+            "money": {
+              "n": 48484,
+              "full": 0,
+              "partial": 0,
+              "none": 48484,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 36,
+              "zero_word_residual_rate": 1.0
+            },
+            "percent": {
+              "n": 24051,
+              "full": 0,
+              "partial": 0,
+              "none": 24051,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 4281,
+              "zero_word_residual_rate": 1.0
+            },
+            "age": {
+              "n": 3053,
+              "full": 0,
+              "partial": 0,
+              "none": 3053,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0
+            },
+            "date_time": {
+              "n": 67125,
+              "full": 0,
+              "partial": 0,
+              "none": 67125,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 593,
+              "zero_word_residual_rate": 1.0
+            },
+            "count": {
+              "n": 23252,
+              "full": 0,
+              "partial": 0,
+              "none": 23252,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 115,
+              "zero_word_residual_rate": 1.0
+            },
+            "other": {
+              "n": 51470,
+              "full": 0,
+              "partial": 0,
+              "none": 51470,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 4867,
+              "zero_word_residual_rate": 1.0
+            }
+          },
+          "by_bucket_and_type": {
+            "1-2|age": {
+              "n": 2864,
+              "full": 0,
+              "partial": 0,
+              "none": 2864,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0
+            },
+            "1-2|count": {
+              "n": 21994,
+              "full": 0,
+              "partial": 0,
+              "none": 21994,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 1,
+              "zero_word_residual_rate": 1.0
+            },
+            "1-2|date_time": {
+              "n": 64624,
+              "full": 0,
+              "partial": 0,
+              "none": 64624,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 569,
+              "zero_word_residual_rate": 1.0
+            },
+            "1-2|money": {
+              "n": 3889,
+              "full": 0,
+              "partial": 0,
+              "none": 3889,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 33,
+              "zero_word_residual_rate": 1.0
+            },
+            "1-2|other": {
+              "n": 32787,
+              "full": 0,
+              "partial": 0,
+              "none": 32787,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 927,
+              "zero_word_residual_rate": 1.0
+            },
+            "1-2|percent": {
+              "n": 21827,
+              "full": 0,
+              "partial": 0,
+              "none": 21827,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 3786,
+              "zero_word_residual_rate": 1.0
+            },
+            "3-4|age": {
+              "n": 189,
+              "full": 0,
+              "partial": 0,
+              "none": 189,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0
+            },
+            "3-4|count": {
+              "n": 973,
+              "full": 0,
+              "partial": 0,
+              "none": 973,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 82,
+              "zero_word_residual_rate": 1.0
+            },
+            "3-4|date_time": {
+              "n": 2396,
+              "full": 0,
+              "partial": 0,
+              "none": 2396,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 13,
+              "zero_word_residual_rate": 1.0
+            },
+            "3-4|money": {
+              "n": 5780,
+              "full": 0,
+              "partial": 0,
+              "none": 5780,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0
+            },
+            "3-4|other": {
+              "n": 14227,
+              "full": 0,
+              "partial": 0,
+              "none": 14227,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 2594,
+              "zero_word_residual_rate": 1.0
+            },
+            "3-4|percent": {
+              "n": 2221,
+              "full": 0,
+              "partial": 0,
+              "none": 2221,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 493,
+              "zero_word_residual_rate": 1.0
+            },
+            "5-8|count": {
+              "n": 208,
+              "full": 0,
+              "partial": 0,
+              "none": 208,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0
+            },
+            "5-8|date_time": {
+              "n": 62,
+              "full": 0,
+              "partial": 0,
+              "none": 62,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 11,
+              "zero_word_residual_rate": 1.0
+            },
+            "5-8|money": {
+              "n": 38005,
+              "full": 0,
+              "partial": 0,
+              "none": 38005,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 3,
+              "zero_word_residual_rate": 1.0
+            },
+            "5-8|other": {
+              "n": 4456,
+              "full": 0,
+              "partial": 0,
+              "none": 4456,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 1346,
+              "zero_word_residual_rate": 1.0
+            },
+            "5-8|percent": {
+              "n": 1,
+              "full": 0,
+              "partial": 0,
+              "none": 1,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0
+            },
+            "9+|count": {
+              "n": 77,
+              "full": 0,
+              "partial": 0,
+              "none": 77,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 32,
+              "zero_word_residual_rate": 1.0
+            },
+            "9+|date_time": {
+              "n": 43,
+              "full": 0,
+              "partial": 0,
+              "none": 43,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0
+            },
+            "9+|long_number": {
+              "n": 3094,
+              "full": 0,
+              "partial": 0,
+              "none": 3094,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 931,
+              "zero_word_residual_rate": 1.0
+            },
+            "9+|money": {
+              "n": 810,
+              "full": 0,
+              "partial": 0,
+              "none": 810,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0
+            },
+            "9+|percent": {
+              "n": 2,
+              "full": 0,
+              "partial": 0,
+              "none": 2,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 2,
+              "zero_word_residual_rate": 1.0
+            },
+            "9+|phone_like": {
+              "n": 1193,
+              "full": 0,
+              "partial": 0,
+              "none": 1193,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 1193,
+              "zero_word_residual_rate": 1.0
+            }
+          },
+          "non_numeric_pairs": {
+            "n": 73058,
+            "full": 0,
+            "partial": 0,
+            "none": 73058,
+            "residual_rate": 1.0,
+            "untouched_rate": 1.0,
+            "masked_any_rate": 0.0
+          },
+          "detections": {
+            "total": 4,
+            "on_gold": 0,
+            "on_placeholder_excluded": 0,
+            "outside_gold": 4,
+            "non_space_chars_masked_outside_gold": 44,
+            "labels_on_gold": {},
+            "labels_outside_gold": {
+              "PHONE": 4
+            }
+          }
+        },
+        "spelling": {
+          "utterances": 554268,
+          "detector_errors": 0,
+          "summary": {
+            "identifier_like": {
+              "n": 4287,
+              "full": 994,
+              "partial": 6,
+              "none": 3287,
+              "residual_rate": 0.768136,
+              "untouched_rate": 0.766737,
+              "masked_any_rate": 0.233263,
+              "zero_word_n": 2124,
+              "zero_word_residual_rate": 0.533898
+            },
+            "business_like": {
+              "n": 165965,
+              "full": 34,
+              "partial": 62,
+              "none": 165869,
+              "residual_rate": 0.999795,
+              "untouched_rate": 0.999422,
+              "masked_any_rate": 0.000578,
+              "zero_word_n": 5025,
+              "zero_word_residual_rate": 1.0
+            },
+            "short_1_2_digits_non_identifier": {
+              "n": 147985,
+              "full": 0,
+              "partial": 0,
+              "none": 147985,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 5316,
+              "zero_word_residual_rate": 1.0
+            },
+            "detections_outside_gold": 4,
+            "detections_outside_gold_per_1k_utterances": 0.007
+          },
+          "by_digit_bucket": {
+            "1-2": {
+              "n": 147985,
+              "full": 0,
+              "partial": 0,
+              "none": 147985,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 5316,
+              "zero_word_residual_rate": 1.0
+            },
+            "3-4": {
+              "n": 25786,
+              "full": 2463,
+              "partial": 52,
+              "none": 23271,
+              "residual_rate": 0.904483,
+              "untouched_rate": 0.902466,
+              "masked_any_rate": 0.097534,
+              "zero_word_n": 3182,
+              "zero_word_residual_rate": 0.64362
+            },
+            "5-8": {
+              "n": 42732,
+              "full": 217,
+              "partial": 0,
+              "none": 42515,
+              "residual_rate": 0.994922,
+              "untouched_rate": 0.994922,
+              "masked_any_rate": 0.005078,
+              "zero_word_n": 1360,
+              "zero_word_residual_rate": 1.0
+            },
+            "9+": {
+              "n": 5219,
+              "full": 994,
+              "partial": 16,
+              "none": 4209,
+              "residual_rate": 0.809542,
+              "untouched_rate": 0.806476,
+              "masked_any_rate": 0.193524,
+              "zero_word_n": 2158,
+              "zero_word_residual_rate": 0.541242
+            }
+          },
+          "by_type_guess": {
+            "phone_like": {
+              "n": 1193,
+              "full": 990,
+              "partial": 0,
+              "none": 203,
+              "residual_rate": 0.170159,
+              "untouched_rate": 0.170159,
+              "masked_any_rate": 0.829841,
+              "zero_word_n": 1193,
+              "zero_word_residual_rate": 0.170159
+            },
+            "long_number": {
+              "n": 3094,
+              "full": 4,
+              "partial": 6,
+              "none": 3084,
+              "residual_rate": 0.998707,
+              "untouched_rate": 0.996768,
+              "masked_any_rate": 0.003232,
+              "zero_word_n": 931,
+              "zero_word_residual_rate": 1.0
+            },
+            "money": {
+              "n": 48484,
+              "full": 0,
+              "partial": 0,
+              "none": 48484,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 36,
+              "zero_word_residual_rate": 1.0
+            },
+            "percent": {
+              "n": 24051,
+              "full": 0,
+              "partial": 0,
+              "none": 24051,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 4281,
+              "zero_word_residual_rate": 1.0
+            },
+            "age": {
+              "n": 3053,
+              "full": 0,
+              "partial": 0,
+              "none": 3053,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0
+            },
+            "date_time": {
+              "n": 67125,
+              "full": 1,
+              "partial": 0,
+              "none": 67124,
+              "residual_rate": 0.999985,
+              "untouched_rate": 0.999985,
+              "masked_any_rate": 1.5e-05,
+              "zero_word_n": 593,
+              "zero_word_residual_rate": 1.0
+            },
+            "count": {
+              "n": 23252,
+              "full": 33,
+              "partial": 62,
+              "none": 23157,
+              "residual_rate": 0.998581,
+              "untouched_rate": 0.995914,
+              "masked_any_rate": 0.004086,
+              "zero_word_n": 115,
+              "zero_word_residual_rate": 1.0
+            },
+            "other": {
+              "n": 51470,
+              "full": 2646,
+              "partial": 0,
+              "none": 48824,
+              "residual_rate": 0.948591,
+              "untouched_rate": 0.948591,
+              "masked_any_rate": 0.051409,
+              "zero_word_n": 4867,
+              "zero_word_residual_rate": 0.767002
+            }
+          },
+          "by_bucket_and_type": {
+            "1-2|age": {
+              "n": 2864,
+              "full": 0,
+              "partial": 0,
+              "none": 2864,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0
+            },
+            "1-2|count": {
+              "n": 21994,
+              "full": 0,
+              "partial": 0,
+              "none": 21994,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 1,
+              "zero_word_residual_rate": 1.0
+            },
+            "1-2|date_time": {
+              "n": 64624,
+              "full": 0,
+              "partial": 0,
+              "none": 64624,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 569,
+              "zero_word_residual_rate": 1.0
+            },
+            "1-2|money": {
+              "n": 3889,
+              "full": 0,
+              "partial": 0,
+              "none": 3889,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 33,
+              "zero_word_residual_rate": 1.0
+            },
+            "1-2|other": {
+              "n": 32787,
+              "full": 0,
+              "partial": 0,
+              "none": 32787,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 927,
+              "zero_word_residual_rate": 1.0
+            },
+            "1-2|percent": {
+              "n": 21827,
+              "full": 0,
+              "partial": 0,
+              "none": 21827,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 3786,
+              "zero_word_residual_rate": 1.0
+            },
+            "3-4|age": {
+              "n": 189,
+              "full": 0,
+              "partial": 0,
+              "none": 189,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0
+            },
+            "3-4|count": {
+              "n": 973,
+              "full": 8,
+              "partial": 52,
+              "none": 913,
+              "residual_rate": 0.991778,
+              "untouched_rate": 0.938335,
+              "masked_any_rate": 0.061665,
+              "zero_word_n": 82,
+              "zero_word_residual_rate": 1.0
+            },
+            "3-4|date_time": {
+              "n": 2396,
+              "full": 1,
+              "partial": 0,
+              "none": 2395,
+              "residual_rate": 0.999583,
+              "untouched_rate": 0.999583,
+              "masked_any_rate": 0.000417,
+              "zero_word_n": 13,
+              "zero_word_residual_rate": 1.0
+            },
+            "3-4|money": {
+              "n": 5780,
+              "full": 0,
+              "partial": 0,
+              "none": 5780,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0
+            },
+            "3-4|other": {
+              "n": 14227,
+              "full": 2454,
+              "partial": 0,
+              "none": 11773,
+              "residual_rate": 0.827511,
+              "untouched_rate": 0.827511,
+              "masked_any_rate": 0.172489,
+              "zero_word_n": 2594,
+              "zero_word_residual_rate": 0.562837
+            },
+            "3-4|percent": {
+              "n": 2221,
+              "full": 0,
+              "partial": 0,
+              "none": 2221,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 493,
+              "zero_word_residual_rate": 1.0
+            },
+            "5-8|count": {
+              "n": 208,
+              "full": 25,
+              "partial": 0,
+              "none": 183,
+              "residual_rate": 0.879808,
+              "untouched_rate": 0.879808,
+              "masked_any_rate": 0.120192
+            },
+            "5-8|date_time": {
+              "n": 62,
+              "full": 0,
+              "partial": 0,
+              "none": 62,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 11,
+              "zero_word_residual_rate": 1.0
+            },
+            "5-8|money": {
+              "n": 38005,
+              "full": 0,
+              "partial": 0,
+              "none": 38005,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 3,
+              "zero_word_residual_rate": 1.0
+            },
+            "5-8|other": {
+              "n": 4456,
+              "full": 192,
+              "partial": 0,
+              "none": 4264,
+              "residual_rate": 0.956912,
+              "untouched_rate": 0.956912,
+              "masked_any_rate": 0.043088,
+              "zero_word_n": 1346,
+              "zero_word_residual_rate": 1.0
+            },
+            "5-8|percent": {
+              "n": 1,
+              "full": 0,
+              "partial": 0,
+              "none": 1,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0
+            },
+            "9+|count": {
+              "n": 77,
+              "full": 0,
+              "partial": 10,
+              "none": 67,
+              "residual_rate": 1.0,
+              "untouched_rate": 0.87013,
+              "masked_any_rate": 0.12987,
+              "zero_word_n": 32,
+              "zero_word_residual_rate": 1.0
+            },
+            "9+|date_time": {
+              "n": 43,
+              "full": 0,
+              "partial": 0,
+              "none": 43,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0
+            },
+            "9+|long_number": {
+              "n": 3094,
+              "full": 4,
+              "partial": 6,
+              "none": 3084,
+              "residual_rate": 0.998707,
+              "untouched_rate": 0.996768,
+              "masked_any_rate": 0.003232,
+              "zero_word_n": 931,
+              "zero_word_residual_rate": 1.0
+            },
+            "9+|money": {
+              "n": 810,
+              "full": 0,
+              "partial": 0,
+              "none": 810,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0
+            },
+            "9+|percent": {
+              "n": 2,
+              "full": 0,
+              "partial": 0,
+              "none": 2,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 2,
+              "zero_word_residual_rate": 1.0
+            },
+            "9+|phone_like": {
+              "n": 1193,
+              "full": 990,
+              "partial": 0,
+              "none": 203,
+              "residual_rate": 0.170159,
+              "untouched_rate": 0.170159,
+              "masked_any_rate": 0.829841,
+              "zero_word_n": 1193,
+              "zero_word_residual_rate": 0.170159
+            }
+          },
+          "non_numeric_pairs": {
+            "n": 73056,
+            "full": 0,
+            "partial": 0,
+            "none": 73056,
+            "residual_rate": 1.0,
+            "untouched_rate": 1.0,
+            "masked_any_rate": 0.0
+          },
+          "detections": {
+            "total": 1997,
+            "on_gold": 1993,
+            "on_placeholder_excluded": 0,
+            "outside_gold": 4,
+            "non_space_chars_masked_outside_gold": 44,
+            "labels_on_gold": {
+              "PHONE": 1989,
+              "RESIDENT_ID": 4
+            },
+            "labels_outside_gold": {
+              "PHONE": 4
+            }
+          }
+        }
+      }
+    },
+    "korean_num_norm_regex": {
+      "status": "ok",
+      "dialogs": 16315,
+      "error_types": {},
+      "elapsed_seconds": 32.08,
+      "views": {
+        "pronunciation": {
+          "utterances": 554268,
+          "detector_errors": 0,
+          "summary": {
+            "identifier_like": {
+              "n": 4287,
+              "full": 1593,
+              "partial": 1836,
+              "none": 858,
+              "residual_rate": 0.628411,
+              "untouched_rate": 0.20014,
+              "masked_any_rate": 0.79986,
+              "zero_word_n": 2124,
+              "zero_word_residual_rate": 0.660546
+            },
+            "business_like": {
+              "n": 165965,
+              "full": 83069,
+              "partial": 25806,
+              "none": 57090,
+              "residual_rate": 0.499479,
+              "untouched_rate": 0.343988,
+              "masked_any_rate": 0.656012,
+              "zero_word_n": 5025,
+              "zero_word_residual_rate": 0.903483
+            },
+            "short_1_2_digits_non_identifier": {
+              "n": 147985,
+              "full": 50416,
+              "partial": 15568,
+              "none": 82001,
+              "residual_rate": 0.659317,
+              "untouched_rate": 0.554117,
+              "masked_any_rate": 0.445883,
+              "zero_word_n": 5316,
+              "zero_word_residual_rate": 0.862491
+            },
+            "detections_outside_gold": 14727,
+            "detections_outside_gold_per_1k_utterances": 26.57
+          },
+          "by_digit_bucket": {
+            "1-2": {
+              "n": 147985,
+              "full": 50416,
+              "partial": 15568,
+              "none": 82001,
+              "residual_rate": 0.659317,
+              "untouched_rate": 0.554117,
+              "masked_any_rate": 0.445883,
+              "zero_word_n": 5316,
+              "zero_word_residual_rate": 0.862491
+            },
+            "3-4": {
+              "n": 25786,
+              "full": 14388,
+              "partial": 7370,
+              "none": 4028,
+              "residual_rate": 0.442023,
+              "untouched_rate": 0.156209,
+              "masked_any_rate": 0.843791,
+              "zero_word_n": 3182,
+              "zero_word_residual_rate": 0.308611
+            },
+            "5-8": {
+              "n": 42732,
+              "full": 29440,
+              "partial": 10901,
+              "none": 2391,
+              "residual_rate": 0.311055,
+              "untouched_rate": 0.055953,
+              "masked_any_rate": 0.944047,
+              "zero_word_n": 1360,
+              "zero_word_residual_rate": 0.578676
+            },
+            "9+": {
+              "n": 5219,
+              "full": 2301,
+              "partial": 2007,
+              "none": 911,
+              "residual_rate": 0.559111,
+              "untouched_rate": 0.174555,
+              "masked_any_rate": 0.825445,
+              "zero_word_n": 2158,
+              "zero_word_residual_rate": 0.651993
+            }
+          },
+          "by_type_guess": {
+            "phone_like": {
+              "n": 1193,
+              "full": 476,
+              "partial": 715,
+              "none": 2,
+              "residual_rate": 0.601006,
+              "untouched_rate": 0.001676,
+              "masked_any_rate": 0.998324,
+              "zero_word_n": 1193,
+              "zero_word_residual_rate": 0.601006
+            },
+            "long_number": {
+              "n": 3094,
+              "full": 1117,
+              "partial": 1121,
+              "none": 856,
+              "residual_rate": 0.638979,
+              "untouched_rate": 0.276665,
+              "masked_any_rate": 0.723335,
+              "zero_word_n": 931,
+              "zero_word_residual_rate": 0.736842
+            },
+            "money": {
+              "n": 48484,
+              "full": 34110,
+              "partial": 10191,
+              "none": 4183,
+              "residual_rate": 0.296469,
+              "untouched_rate": 0.086276,
+              "masked_any_rate": 0.913724,
+              "zero_word_n": 36,
+              "zero_word_residual_rate": 0.527778
+            },
+            "percent": {
+              "n": 24051,
+              "full": 7254,
+              "partial": 6604,
+              "none": 10193,
+              "residual_rate": 0.698391,
+              "untouched_rate": 0.423808,
+              "masked_any_rate": 0.576192,
+              "zero_word_n": 4281,
+              "zero_word_residual_rate": 0.99089
+            },
+            "age": {
+              "n": 3053,
+              "full": 1852,
+              "partial": 522,
+              "none": 679,
+              "residual_rate": 0.393384,
+              "untouched_rate": 0.222404,
+              "masked_any_rate": 0.777596
+            },
+            "date_time": {
+              "n": 67125,
+              "full": 36241,
+              "partial": 7669,
+              "none": 23215,
+              "residual_rate": 0.460097,
+              "untouched_rate": 0.345847,
+              "masked_any_rate": 0.654153,
+              "zero_word_n": 593,
+              "zero_word_residual_rate": 0.403035
+            },
+            "count": {
+              "n": 23252,
+              "full": 3612,
+              "partial": 820,
+              "none": 18820,
+              "residual_rate": 0.844659,
+              "untouched_rate": 0.809393,
+              "masked_any_rate": 0.190607,
+              "zero_word_n": 115,
+              "zero_word_residual_rate": 0.347826
+            },
+            "other": {
+              "n": 51470,
+              "full": 11883,
+              "partial": 8204,
+              "none": 31383,
+              "residual_rate": 0.769128,
+              "untouched_rate": 0.609734,
+              "masked_any_rate": 0.390266,
+              "zero_word_n": 4867,
+              "zero_word_residual_rate": 0.373536
+            }
+          },
+          "by_bucket_and_type": {
+            "1-2|age": {
+              "n": 2864,
+              "full": 1745,
+              "partial": 522,
+              "none": 597,
+              "residual_rate": 0.390712,
+              "untouched_rate": 0.20845,
+              "masked_any_rate": 0.79155
+            },
+            "1-2|count": {
+              "n": 21994,
+              "full": 2857,
+              "partial": 356,
+              "none": 18781,
+              "residual_rate": 0.870101,
+              "untouched_rate": 0.853915,
+              "masked_any_rate": 0.146085,
+              "zero_word_n": 1,
+              "zero_word_residual_rate": 0.0
+            },
+            "1-2|date_time": {
+              "n": 64624,
+              "full": 34272,
+              "partial": 7168,
+              "none": 23184,
+              "residual_rate": 0.469671,
+              "untouched_rate": 0.358752,
+              "masked_any_rate": 0.641248,
+              "zero_word_n": 569,
+              "zero_word_residual_rate": 0.405975
+            },
+            "1-2|money": {
+              "n": 3889,
+              "full": 2080,
+              "partial": 495,
+              "none": 1314,
+              "residual_rate": 0.465158,
+              "untouched_rate": 0.337876,
+              "masked_any_rate": 0.662124,
+              "zero_word_n": 33,
+              "zero_word_residual_rate": 0.484848
+            },
+            "1-2|other": {
+              "n": 32787,
+              "full": 2850,
+              "partial": 1280,
+              "none": 28657,
+              "residual_rate": 0.913075,
+              "untouched_rate": 0.874035,
+              "masked_any_rate": 0.125965,
+              "zero_word_n": 927,
+              "zero_word_residual_rate": 0.63754
+            },
+            "1-2|percent": {
+              "n": 21827,
+              "full": 6612,
+              "partial": 5747,
+              "none": 9468,
+              "residual_rate": 0.697072,
+              "untouched_rate": 0.433775,
+              "masked_any_rate": 0.566225,
+              "zero_word_n": 3786,
+              "zero_word_residual_rate": 0.989699
+            },
+            "3-4|age": {
+              "n": 189,
+              "full": 107,
+              "partial": 0,
+              "none": 82,
+              "residual_rate": 0.433862,
+              "untouched_rate": 0.433862,
+              "masked_any_rate": 0.566138
+            },
+            "3-4|count": {
+              "n": 973,
+              "full": 500,
+              "partial": 434,
+              "none": 39,
+              "residual_rate": 0.486125,
+              "untouched_rate": 0.040082,
+              "masked_any_rate": 0.959918,
+              "zero_word_n": 82,
+              "zero_word_residual_rate": 0.463415
+            },
+            "3-4|date_time": {
+              "n": 2396,
+              "full": 1885,
+              "partial": 480,
+              "none": 31,
+              "residual_rate": 0.213272,
+              "untouched_rate": 0.012938,
+              "masked_any_rate": 0.987062,
+              "zero_word_n": 13,
+              "zero_word_residual_rate": 0.307692
+            },
+            "3-4|money": {
+              "n": 5780,
+              "full": 4167,
+              "partial": 942,
+              "none": 671,
+              "residual_rate": 0.279066,
+              "untouched_rate": 0.11609,
+              "masked_any_rate": 0.88391
+            },
+            "3-4|other": {
+              "n": 14227,
+              "full": 7087,
+              "partial": 4660,
+              "none": 2480,
+              "residual_rate": 0.501863,
+              "untouched_rate": 0.174316,
+              "masked_any_rate": 0.825684,
+              "zero_word_n": 2594,
+              "zero_word_residual_rate": 0.172321
+            },
+            "3-4|percent": {
+              "n": 2221,
+              "full": 642,
+              "partial": 854,
+              "none": 725,
+              "residual_rate": 0.710941,
+              "untouched_rate": 0.32643,
+              "masked_any_rate": 0.67357,
+              "zero_word_n": 493,
+              "zero_word_residual_rate": 1.0
+            },
+            "5-8|count": {
+              "n": 208,
+              "full": 186,
+              "partial": 22,
+              "none": 0,
+              "residual_rate": 0.105769,
+              "untouched_rate": 0.0,
+              "masked_any_rate": 1.0
+            },
+            "5-8|date_time": {
+              "n": 62,
+              "full": 42,
+              "partial": 20,
+              "none": 0,
+              "residual_rate": 0.322581,
+              "untouched_rate": 0.0,
+              "masked_any_rate": 1.0,
+              "zero_word_n": 11,
+              "zero_word_residual_rate": 0.363636
+            },
+            "5-8|money": {
+              "n": 38005,
+              "full": 27266,
+              "partial": 8594,
+              "none": 2145,
+              "residual_rate": 0.282568,
+              "untouched_rate": 0.05644,
+              "masked_any_rate": 0.94356,
+              "zero_word_n": 3,
+              "zero_word_residual_rate": 1.0
+            },
+            "5-8|other": {
+              "n": 4456,
+              "full": 1946,
+              "partial": 2264,
+              "none": 246,
+              "residual_rate": 0.563285,
+              "untouched_rate": 0.055206,
+              "masked_any_rate": 0.944794,
+              "zero_word_n": 1346,
+              "zero_word_residual_rate": 0.579495
+            },
+            "5-8|percent": {
+              "n": 1,
+              "full": 0,
+              "partial": 1,
+              "none": 0,
+              "residual_rate": 1.0,
+              "untouched_rate": 0.0,
+              "masked_any_rate": 1.0
+            },
+            "9+|count": {
+              "n": 77,
+              "full": 69,
+              "partial": 8,
+              "none": 0,
+              "residual_rate": 0.103896,
+              "untouched_rate": 0.0,
+              "masked_any_rate": 1.0,
+              "zero_word_n": 32,
+              "zero_word_residual_rate": 0.0625
+            },
+            "9+|date_time": {
+              "n": 43,
+              "full": 42,
+              "partial": 1,
+              "none": 0,
+              "residual_rate": 0.023256,
+              "untouched_rate": 0.0,
+              "masked_any_rate": 1.0
+            },
+            "9+|long_number": {
+              "n": 3094,
+              "full": 1117,
+              "partial": 1121,
+              "none": 856,
+              "residual_rate": 0.638979,
+              "untouched_rate": 0.276665,
+              "masked_any_rate": 0.723335,
+              "zero_word_n": 931,
+              "zero_word_residual_rate": 0.736842
+            },
+            "9+|money": {
+              "n": 810,
+              "full": 597,
+              "partial": 160,
+              "none": 53,
+              "residual_rate": 0.262963,
+              "untouched_rate": 0.065432,
+              "masked_any_rate": 0.934568
+            },
+            "9+|percent": {
+              "n": 2,
+              "full": 0,
+              "partial": 2,
+              "none": 0,
+              "residual_rate": 1.0,
+              "untouched_rate": 0.0,
+              "masked_any_rate": 1.0,
+              "zero_word_n": 2,
+              "zero_word_residual_rate": 1.0
+            },
+            "9+|phone_like": {
+              "n": 1193,
+              "full": 476,
+              "partial": 715,
+              "none": 2,
+              "residual_rate": 0.601006,
+              "untouched_rate": 0.001676,
+              "masked_any_rate": 0.998324,
+              "zero_word_n": 1193,
+              "zero_word_residual_rate": 0.601006
+            }
+          },
+          "non_numeric_pairs": {
+            "n": 73058,
+            "full": 111,
+            "partial": 153,
+            "none": 72794,
+            "residual_rate": 0.998481,
+            "untouched_rate": 0.996386,
+            "masked_any_rate": 0.003614
+          },
+          "detections": {
+            "total": 142189,
+            "on_gold": 127462,
+            "on_placeholder_excluded": 0,
+            "outside_gold": 14727,
+            "non_space_chars_masked_outside_gold": 33070,
+            "labels_on_gold": {
+              "ACCOUNT_NUMBER": 8735,
+              "AGE": 1976,
+              "BIRTH_DATE": 1335,
+              "CARD_NUMBER": 95,
+              "COUNT": 15621,
+              "COVERAGE": 826,
+              "DURATION": 39487,
+              "NUMERIC_OTHER": 6830,
+              "PAYOUT": 876,
+              "PHONE": 1637,
+              "PREMIUM": 31952,
+              "RESIDENT_ID": 600,
+              "TERM_YEARS": 17492
+            },
+            "labels_outside_gold": {
+              "ACCOUNT_NUMBER": 104,
+              "AGE": 236,
+              "BIRTH_DATE": 18,
+              "COUNT": 10473,
+              "COVERAGE": 53,
+              "DURATION": 1897,
+              "NUMERIC_OTHER": 569,
+              "PAYOUT": 17,
+              "PHONE": 14,
+              "PREMIUM": 1055,
+              "RESIDENT_ID": 5,
+              "TERM_YEARS": 286
+            }
+          }
+        },
+        "spelling": {
+          "utterances": 554268,
+          "detector_errors": 0,
+          "summary": {
+            "identifier_like": {
+              "n": 4287,
+              "full": 1253,
+              "partial": 119,
+              "none": 2915,
+              "residual_rate": 0.707721,
+              "untouched_rate": 0.679963,
+              "masked_any_rate": 0.320037,
+              "zero_word_n": 2124,
+              "zero_word_residual_rate": 0.448682
+            },
+            "business_like": {
+              "n": 165965,
+              "full": 81658,
+              "partial": 4385,
+              "none": 79922,
+              "residual_rate": 0.507981,
+              "untouched_rate": 0.481559,
+              "masked_any_rate": 0.518441,
+              "zero_word_n": 5025,
+              "zero_word_residual_rate": 0.911841
+            },
+            "short_1_2_digits_non_identifier": {
+              "n": 147985,
+              "full": 39224,
+              "partial": 2590,
+              "none": 106171,
+              "residual_rate": 0.734946,
+              "untouched_rate": 0.717444,
+              "masked_any_rate": 0.282556,
+              "zero_word_n": 5316,
+              "zero_word_residual_rate": 0.917043
+            },
+            "detections_outside_gold": 15023,
+            "detections_outside_gold_per_1k_utterances": 27.104
+          },
+          "by_digit_bucket": {
+            "1-2": {
+              "n": 147985,
+              "full": 39224,
+              "partial": 2590,
+              "none": 106171,
+              "residual_rate": 0.734946,
+              "untouched_rate": 0.717444,
+              "masked_any_rate": 0.282556,
+              "zero_word_n": 5316,
+              "zero_word_residual_rate": 0.917043
+            },
+            "3-4": {
+              "n": 25786,
+              "full": 8756,
+              "partial": 1715,
+              "none": 15315,
+              "residual_rate": 0.660436,
+              "untouched_rate": 0.593927,
+              "masked_any_rate": 0.406073,
+              "zero_word_n": 3182,
+              "zero_word_residual_rate": 0.59428
+            },
+            "5-8": {
+              "n": 42732,
+              "full": 36774,
+              "partial": 127,
+              "none": 5831,
+              "residual_rate": 0.139427,
+              "untouched_rate": 0.136455,
+              "masked_any_rate": 0.863545,
+              "zero_word_n": 1360,
+              "zero_word_residual_rate": 0.921324
+            },
+            "9+": {
+              "n": 5219,
+              "full": 2009,
+              "partial": 134,
+              "none": 3076,
+              "residual_rate": 0.61506,
+              "untouched_rate": 0.589385,
+              "masked_any_rate": 0.410615,
+              "zero_word_n": 2158,
+              "zero_word_residual_rate": 0.457368
+            }
+          },
+          "by_type_guess": {
+            "phone_like": {
+              "n": 1193,
+              "full": 990,
+              "partial": 2,
+              "none": 201,
+              "residual_rate": 0.170159,
+              "untouched_rate": 0.168483,
+              "masked_any_rate": 0.831517,
+              "zero_word_n": 1193,
+              "zero_word_residual_rate": 0.170159
+            },
+            "long_number": {
+              "n": 3094,
+              "full": 263,
+              "partial": 117,
+              "none": 2714,
+              "residual_rate": 0.914997,
+              "untouched_rate": 0.877182,
+              "masked_any_rate": 0.122818,
+              "zero_word_n": 931,
+              "zero_word_residual_rate": 0.805585
+            },
+            "money": {
+              "n": 48484,
+              "full": 40625,
+              "partial": 3220,
+              "none": 4639,
+              "residual_rate": 0.162095,
+              "untouched_rate": 0.095681,
+              "masked_any_rate": 0.904319,
+              "zero_word_n": 36,
+              "zero_word_residual_rate": 0.0
+            },
+            "percent": {
+              "n": 24051,
+              "full": 0,
+              "partial": 0,
+              "none": 24051,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 4281,
+              "zero_word_residual_rate": 1.0
+            },
+            "age": {
+              "n": 3053,
+              "full": 2338,
+              "partial": 48,
+              "none": 667,
+              "residual_rate": 0.234196,
+              "untouched_rate": 0.218474,
+              "masked_any_rate": 0.781526
+            },
+            "date_time": {
+              "n": 67125,
+              "full": 38655,
+              "partial": 1050,
+              "none": 27420,
+              "residual_rate": 0.424134,
+              "untouched_rate": 0.408492,
+              "masked_any_rate": 0.591508,
+              "zero_word_n": 593,
+              "zero_word_residual_rate": 0.313659
+            },
+            "count": {
+              "n": 23252,
+              "full": 40,
+              "partial": 67,
+              "none": 23145,
+              "residual_rate": 0.99828,
+              "untouched_rate": 0.995398,
+              "masked_any_rate": 0.004602,
+              "zero_word_n": 115,
+              "zero_word_residual_rate": 1.0
+            },
+            "other": {
+              "n": 51470,
+              "full": 3852,
+              "partial": 62,
+              "none": 47556,
+              "residual_rate": 0.92516,
+              "untouched_rate": 0.923956,
+              "masked_any_rate": 0.076044,
+              "zero_word_n": 4867,
+              "zero_word_residual_rate": 0.71317
+            }
+          },
+          "by_bucket_and_type": {
+            "1-2|age": {
+              "n": 2864,
+              "full": 2149,
+              "partial": 48,
+              "none": 667,
+              "residual_rate": 0.249651,
+              "untouched_rate": 0.232891,
+              "masked_any_rate": 0.767109
+            },
+            "1-2|count": {
+              "n": 21994,
+              "full": 0,
+              "partial": 1,
+              "none": 21993,
+              "residual_rate": 1.0,
+              "untouched_rate": 0.999955,
+              "masked_any_rate": 4.5e-05,
+              "zero_word_n": 1,
+              "zero_word_residual_rate": 1.0
+            },
+            "1-2|date_time": {
+              "n": 64624,
+              "full": 36670,
+              "partial": 851,
+              "none": 27103,
+              "residual_rate": 0.432564,
+              "untouched_rate": 0.419395,
+              "masked_any_rate": 0.580605,
+              "zero_word_n": 569,
+              "zero_word_residual_rate": 0.29174
+            },
+            "1-2|money": {
+              "n": 3889,
+              "full": 380,
+              "partial": 1643,
+              "none": 1866,
+              "residual_rate": 0.902289,
+              "untouched_rate": 0.479815,
+              "masked_any_rate": 0.520185,
+              "zero_word_n": 33,
+              "zero_word_residual_rate": 0.0
+            },
+            "1-2|other": {
+              "n": 32787,
+              "full": 25,
+              "partial": 47,
+              "none": 32715,
+              "residual_rate": 0.999238,
+              "untouched_rate": 0.997804,
+              "masked_any_rate": 0.002196,
+              "zero_word_n": 927,
+              "zero_word_residual_rate": 0.994606
+            },
+            "1-2|percent": {
+              "n": 21827,
+              "full": 0,
+              "partial": 0,
+              "none": 21827,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 3786,
+              "zero_word_residual_rate": 1.0
+            },
+            "3-4|age": {
+              "n": 189,
+              "full": 189,
+              "partial": 0,
+              "none": 0,
+              "residual_rate": 0.0,
+              "untouched_rate": 0.0,
+              "masked_any_rate": 1.0
+            },
+            "3-4|count": {
+              "n": 973,
+              "full": 15,
+              "partial": 52,
+              "none": 906,
+              "residual_rate": 0.984584,
+              "untouched_rate": 0.931141,
+              "masked_any_rate": 0.068859,
+              "zero_word_n": 82,
+              "zero_word_residual_rate": 1.0
+            },
+            "3-4|date_time": {
+              "n": 2396,
+              "full": 1981,
+              "partial": 178,
+              "none": 237,
+              "residual_rate": 0.173205,
+              "untouched_rate": 0.098915,
+              "masked_any_rate": 0.901085,
+              "zero_word_n": 13,
+              "zero_word_residual_rate": 0.692308
+            },
+            "3-4|money": {
+              "n": 5780,
+              "full": 3319,
+              "partial": 1484,
+              "none": 977,
+              "residual_rate": 0.425779,
+              "untouched_rate": 0.169031,
+              "masked_any_rate": 0.830969
+            },
+            "3-4|other": {
+              "n": 14227,
+              "full": 3252,
+              "partial": 1,
+              "none": 10974,
+              "residual_rate": 0.771421,
+              "untouched_rate": 0.77135,
+              "masked_any_rate": 0.22865,
+              "zero_word_n": 2594,
+              "zero_word_residual_rate": 0.503855
+            },
+            "3-4|percent": {
+              "n": 2221,
+              "full": 0,
+              "partial": 0,
+              "none": 2221,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 493,
+              "zero_word_residual_rate": 1.0
+            },
+            "5-8|count": {
+              "n": 208,
+              "full": 25,
+              "partial": 1,
+              "none": 182,
+              "residual_rate": 0.879808,
+              "untouched_rate": 0.875,
+              "masked_any_rate": 0.125
+            },
+            "5-8|date_time": {
+              "n": 62,
+              "full": 4,
+              "partial": 21,
+              "none": 37,
+              "residual_rate": 0.935484,
+              "untouched_rate": 0.596774,
+              "masked_any_rate": 0.403226,
+              "zero_word_n": 11,
+              "zero_word_residual_rate": 1.0
+            },
+            "5-8|money": {
+              "n": 38005,
+              "full": 36170,
+              "partial": 91,
+              "none": 1744,
+              "residual_rate": 0.048283,
+              "untouched_rate": 0.045889,
+              "masked_any_rate": 0.954111,
+              "zero_word_n": 3,
+              "zero_word_residual_rate": 0.0
+            },
+            "5-8|other": {
+              "n": 4456,
+              "full": 575,
+              "partial": 14,
+              "none": 3867,
+              "residual_rate": 0.870961,
+              "untouched_rate": 0.867819,
+              "masked_any_rate": 0.132181,
+              "zero_word_n": 1346,
+              "zero_word_residual_rate": 0.922734
+            },
+            "5-8|percent": {
+              "n": 1,
+              "full": 0,
+              "partial": 0,
+              "none": 1,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0
+            },
+            "9+|count": {
+              "n": 77,
+              "full": 0,
+              "partial": 13,
+              "none": 64,
+              "residual_rate": 1.0,
+              "untouched_rate": 0.831169,
+              "masked_any_rate": 0.168831,
+              "zero_word_n": 32,
+              "zero_word_residual_rate": 1.0
+            },
+            "9+|date_time": {
+              "n": 43,
+              "full": 0,
+              "partial": 0,
+              "none": 43,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0
+            },
+            "9+|long_number": {
+              "n": 3094,
+              "full": 263,
+              "partial": 117,
+              "none": 2714,
+              "residual_rate": 0.914997,
+              "untouched_rate": 0.877182,
+              "masked_any_rate": 0.122818,
+              "zero_word_n": 931,
+              "zero_word_residual_rate": 0.805585
+            },
+            "9+|money": {
+              "n": 810,
+              "full": 756,
+              "partial": 2,
+              "none": 52,
+              "residual_rate": 0.066667,
+              "untouched_rate": 0.064198,
+              "masked_any_rate": 0.935802
+            },
+            "9+|percent": {
+              "n": 2,
+              "full": 0,
+              "partial": 0,
+              "none": 2,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 2,
+              "zero_word_residual_rate": 1.0
+            },
+            "9+|phone_like": {
+              "n": 1193,
+              "full": 990,
+              "partial": 2,
+              "none": 201,
+              "residual_rate": 0.170159,
+              "untouched_rate": 0.168483,
+              "masked_any_rate": 0.831517,
+              "zero_word_n": 1193,
+              "zero_word_residual_rate": 0.170159
+            }
+          },
+          "non_numeric_pairs": {
+            "n": 73056,
+            "full": 323,
+            "partial": 5,
+            "none": 72728,
+            "residual_rate": 0.995579,
+            "untouched_rate": 0.99551,
+            "masked_any_rate": 0.00449
+          },
+          "detections": {
+            "total": 104184,
+            "on_gold": 89161,
+            "on_placeholder_excluded": 0,
+            "outside_gold": 15023,
+            "non_space_chars_masked_outside_gold": 33680,
+            "labels_on_gold": {
+              "ACCOUNT_NUMBER": 382,
+              "AGE": 2405,
+              "BIRTH_DATE": 2,
+              "COUNT": 146,
+              "COVERAGE": 948,
+              "DURATION": 15914,
+              "NUMERIC_OTHER": 141,
+              "PAYOUT": 1243,
+              "PHONE": 2114,
+              "PREMIUM": 41553,
+              "RESIDENT_ID": 394,
+              "TERM_YEARS": 23919
+            },
+            "labels_outside_gold": {
+              "ACCOUNT_NUMBER": 109,
+              "AGE": 236,
+              "BIRTH_DATE": 17,
+              "COUNT": 10476,
+              "COVERAGE": 57,
+              "DURATION": 1946,
+              "NUMERIC_OTHER": 576,
+              "PAYOUT": 15,
+              "PHONE": 14,
+              "PREMIUM": 1286,
+              "RESIDENT_ID": 5,
+              "TERM_YEARS": 286
+            }
+          }
+        }
+      }
+    },
+    "korean_num_norm_regex_raw": {
+      "status": "ok",
+      "dialogs": 16315,
+      "error_types": {},
+      "elapsed_seconds": 34.16,
+      "views": {
+        "pronunciation": {
+          "utterances": 554268,
+          "detector_errors": 0,
+          "summary": {
+            "identifier_like": {
+              "n": 4287,
+              "full": 1625,
+              "partial": 1967,
+              "none": 695,
+              "residual_rate": 0.620947,
+              "untouched_rate": 0.162118,
+              "masked_any_rate": 0.837882,
+              "zero_word_n": 2124,
+              "zero_word_residual_rate": 0.645951
+            },
+            "business_like": {
+              "n": 165965,
+              "full": 87071,
+              "partial": 49516,
+              "none": 29378,
+              "residual_rate": 0.475365,
+              "untouched_rate": 0.177013,
+              "masked_any_rate": 0.822987,
+              "zero_word_n": 5025,
+              "zero_word_residual_rate": 0.886965
+            },
+            "short_1_2_digits_non_identifier": {
+              "n": 147985,
+              "full": 61594,
+              "partial": 47109,
+              "none": 39282,
+              "residual_rate": 0.583782,
+              "untouched_rate": 0.265446,
+              "masked_any_rate": 0.734554,
+              "zero_word_n": 5316,
+              "zero_word_residual_rate": 0.822799
+            },
+            "detections_outside_gold": 46356,
+            "detections_outside_gold_per_1k_utterances": 83.635
+          },
+          "by_digit_bucket": {
+            "1-2": {
+              "n": 147985,
+              "full": 61594,
+              "partial": 47109,
+              "none": 39282,
+              "residual_rate": 0.583782,
+              "untouched_rate": 0.265446,
+              "masked_any_rate": 0.734554,
+              "zero_word_n": 5316,
+              "zero_word_residual_rate": 0.822799
+            },
+            "3-4": {
+              "n": 25786,
+              "full": 14402,
+              "partial": 8265,
+              "none": 3119,
+              "residual_rate": 0.44148,
+              "untouched_rate": 0.120957,
+              "masked_any_rate": 0.879043,
+              "zero_word_n": 3182,
+              "zero_word_residual_rate": 0.308611
+            },
+            "5-8": {
+              "n": 42732,
+              "full": 29473,
+              "partial": 10875,
+              "none": 2384,
+              "residual_rate": 0.310283,
+              "untouched_rate": 0.05579,
+              "masked_any_rate": 0.94421,
+              "zero_word_n": 1360,
+              "zero_word_residual_rate": 0.578676
+            },
+            "9+": {
+              "n": 5219,
+              "full": 2333,
+              "partial": 2149,
+              "none": 737,
+              "residual_rate": 0.552979,
+              "untouched_rate": 0.141215,
+              "masked_any_rate": 0.858785,
+              "zero_word_n": 2158,
+              "zero_word_residual_rate": 0.637627
+            }
+          },
+          "by_type_guess": {
+            "phone_like": {
+              "n": 1193,
+              "full": 500,
+              "partial": 691,
+              "none": 2,
+              "residual_rate": 0.580889,
+              "untouched_rate": 0.001676,
+              "masked_any_rate": 0.998324,
+              "zero_word_n": 1193,
+              "zero_word_residual_rate": 0.580889
+            },
+            "long_number": {
+              "n": 3094,
+              "full": 1125,
+              "partial": 1276,
+              "none": 693,
+              "residual_rate": 0.636393,
+              "untouched_rate": 0.223982,
+              "masked_any_rate": 0.776018,
+              "zero_word_n": 931,
+              "zero_word_residual_rate": 0.729323
+            },
+            "money": {
+              "n": 48484,
+              "full": 34448,
+              "partial": 10429,
+              "none": 3607,
+              "residual_rate": 0.289498,
+              "untouched_rate": 0.074396,
+              "masked_any_rate": 0.925604,
+              "zero_word_n": 36,
+              "zero_word_residual_rate": 0.527778
+            },
+            "percent": {
+              "n": 24051,
+              "full": 7361,
+              "partial": 15407,
+              "none": 1283,
+              "residual_rate": 0.693942,
+              "untouched_rate": 0.053345,
+              "masked_any_rate": 0.946655,
+              "zero_word_n": 4281,
+              "zero_word_residual_rate": 0.99089
+            },
+            "age": {
+              "n": 3053,
+              "full": 1854,
+              "partial": 805,
+              "none": 394,
+              "residual_rate": 0.392728,
+              "untouched_rate": 0.129053,
+              "masked_any_rate": 0.870947
+            },
+            "date_time": {
+              "n": 67125,
+              "full": 39534,
+              "partial": 21182,
+              "none": 6409,
+              "residual_rate": 0.411039,
+              "untouched_rate": 0.095479,
+              "masked_any_rate": 0.904521,
+              "zero_word_n": 593,
+              "zero_word_residual_rate": 0.263069
+            },
+            "count": {
+              "n": 23252,
+              "full": 3874,
+              "partial": 1693,
+              "none": 17685,
+              "residual_rate": 0.833391,
+              "untouched_rate": 0.76058,
+              "masked_any_rate": 0.23942,
+              "zero_word_n": 115,
+              "zero_word_residual_rate": 0.347826
+            },
+            "other": {
+              "n": 51470,
+              "full": 19106,
+              "partial": 16915,
+              "none": 15449,
+              "residual_rate": 0.628793,
+              "untouched_rate": 0.300155,
+              "masked_any_rate": 0.699845,
+              "zero_word_n": 4867,
+              "zero_word_residual_rate": 0.347236
+            }
+          },
+          "by_bucket_and_type": {
+            "1-2|age": {
+              "n": 2864,
+              "full": 1747,
+              "partial": 805,
+              "none": 312,
+              "residual_rate": 0.390014,
+              "untouched_rate": 0.108939,
+              "masked_any_rate": 0.891061
+            },
+            "1-2|count": {
+              "n": 21994,
+              "full": 3118,
+              "partial": 1223,
+              "none": 17653,
+              "residual_rate": 0.858234,
+              "untouched_rate": 0.802628,
+              "masked_any_rate": 0.197372,
+              "zero_word_n": 1,
+              "zero_word_residual_rate": 0.0
+            },
+            "1-2|date_time": {
+              "n": 64624,
+              "full": 37564,
+              "partial": 20669,
+              "none": 6391,
+              "residual_rate": 0.41873,
+              "untouched_rate": 0.098895,
+              "masked_any_rate": 0.901105,
+              "zero_word_n": 569,
+              "zero_word_residual_rate": 0.260105
+            },
+            "1-2|money": {
+              "n": 3889,
+              "full": 2412,
+              "partial": 727,
+              "none": 750,
+              "residual_rate": 0.379789,
+              "untouched_rate": 0.192852,
+              "masked_any_rate": 0.807148,
+              "zero_word_n": 33,
+              "zero_word_residual_rate": 0.484848
+            },
+            "1-2|other": {
+              "n": 32787,
+              "full": 10034,
+              "partial": 9617,
+              "none": 13136,
+              "residual_rate": 0.693964,
+              "untouched_rate": 0.400647,
+              "masked_any_rate": 0.599353,
+              "zero_word_n": 927,
+              "zero_word_residual_rate": 0.499461
+            },
+            "1-2|percent": {
+              "n": 21827,
+              "full": 6719,
+              "partial": 14068,
+              "none": 1040,
+              "residual_rate": 0.69217,
+              "untouched_rate": 0.047647,
+              "masked_any_rate": 0.952353,
+              "zero_word_n": 3786,
+              "zero_word_residual_rate": 0.989699
+            },
+            "3-4|age": {
+              "n": 189,
+              "full": 107,
+              "partial": 0,
+              "none": 82,
+              "residual_rate": 0.433862,
+              "untouched_rate": 0.433862,
+              "masked_any_rate": 0.566138
+            },
+            "3-4|count": {
+              "n": 973,
+              "full": 501,
+              "partial": 440,
+              "none": 32,
+              "residual_rate": 0.485098,
+              "untouched_rate": 0.032888,
+              "masked_any_rate": 0.967112,
+              "zero_word_n": 82,
+              "zero_word_residual_rate": 0.463415
+            },
+            "3-4|date_time": {
+              "n": 2396,
+              "full": 1886,
+              "partial": 492,
+              "none": 18,
+              "residual_rate": 0.212855,
+              "untouched_rate": 0.007513,
+              "masked_any_rate": 0.992487,
+              "zero_word_n": 13,
+              "zero_word_residual_rate": 0.307692
+            },
+            "3-4|money": {
+              "n": 5780,
+              "full": 4168,
+              "partial": 941,
+              "none": 671,
+              "residual_rate": 0.278893,
+              "untouched_rate": 0.11609,
+              "masked_any_rate": 0.88391
+            },
+            "3-4|other": {
+              "n": 14227,
+              "full": 7098,
+              "partial": 5056,
+              "none": 2073,
+              "residual_rate": 0.501089,
+              "untouched_rate": 0.145709,
+              "masked_any_rate": 0.854291,
+              "zero_word_n": 2594,
+              "zero_word_residual_rate": 0.172321
+            },
+            "3-4|percent": {
+              "n": 2221,
+              "full": 642,
+              "partial": 1336,
+              "none": 243,
+              "residual_rate": 0.710941,
+              "untouched_rate": 0.10941,
+              "masked_any_rate": 0.89059,
+              "zero_word_n": 493,
+              "zero_word_residual_rate": 1.0
+            },
+            "5-8|count": {
+              "n": 208,
+              "full": 186,
+              "partial": 22,
+              "none": 0,
+              "residual_rate": 0.105769,
+              "untouched_rate": 0.0,
+              "masked_any_rate": 1.0
+            },
+            "5-8|date_time": {
+              "n": 62,
+              "full": 42,
+              "partial": 20,
+              "none": 0,
+              "residual_rate": 0.322581,
+              "untouched_rate": 0.0,
+              "masked_any_rate": 1.0,
+              "zero_word_n": 11,
+              "zero_word_residual_rate": 0.363636
+            },
+            "5-8|money": {
+              "n": 38005,
+              "full": 27271,
+              "partial": 8590,
+              "none": 2144,
+              "residual_rate": 0.282437,
+              "untouched_rate": 0.056414,
+              "masked_any_rate": 0.943586,
+              "zero_word_n": 3,
+              "zero_word_residual_rate": 1.0
+            },
+            "5-8|other": {
+              "n": 4456,
+              "full": 1974,
+              "partial": 2242,
+              "none": 240,
+              "residual_rate": 0.557002,
+              "untouched_rate": 0.05386,
+              "masked_any_rate": 0.94614,
+              "zero_word_n": 1346,
+              "zero_word_residual_rate": 0.579495
+            },
+            "5-8|percent": {
+              "n": 1,
+              "full": 0,
+              "partial": 1,
+              "none": 0,
+              "residual_rate": 1.0,
+              "untouched_rate": 0.0,
+              "masked_any_rate": 1.0
+            },
+            "9+|count": {
+              "n": 77,
+              "full": 69,
+              "partial": 8,
+              "none": 0,
+              "residual_rate": 0.103896,
+              "untouched_rate": 0.0,
+              "masked_any_rate": 1.0,
+              "zero_word_n": 32,
+              "zero_word_residual_rate": 0.0625
+            },
+            "9+|date_time": {
+              "n": 43,
+              "full": 42,
+              "partial": 1,
+              "none": 0,
+              "residual_rate": 0.023256,
+              "untouched_rate": 0.0,
+              "masked_any_rate": 1.0
+            },
+            "9+|long_number": {
+              "n": 3094,
+              "full": 1125,
+              "partial": 1276,
+              "none": 693,
+              "residual_rate": 0.636393,
+              "untouched_rate": 0.223982,
+              "masked_any_rate": 0.776018,
+              "zero_word_n": 931,
+              "zero_word_residual_rate": 0.729323
+            },
+            "9+|money": {
+              "n": 810,
+              "full": 597,
+              "partial": 171,
+              "none": 42,
+              "residual_rate": 0.262963,
+              "untouched_rate": 0.051852,
+              "masked_any_rate": 0.948148
+            },
+            "9+|percent": {
+              "n": 2,
+              "full": 0,
+              "partial": 2,
+              "none": 0,
+              "residual_rate": 1.0,
+              "untouched_rate": 0.0,
+              "masked_any_rate": 1.0,
+              "zero_word_n": 2,
+              "zero_word_residual_rate": 1.0
+            },
+            "9+|phone_like": {
+              "n": 1193,
+              "full": 500,
+              "partial": 691,
+              "none": 2,
+              "residual_rate": 0.580889,
+              "untouched_rate": 0.001676,
+              "masked_any_rate": 0.998324,
+              "zero_word_n": 1193,
+              "zero_word_residual_rate": 0.580889
+            }
+          },
+          "non_numeric_pairs": {
+            "n": 73058,
+            "full": 202,
+            "partial": 1917,
+            "none": 70939,
+            "residual_rate": 0.997235,
+            "untouched_rate": 0.970996,
+            "masked_any_rate": 0.029004
+          },
+          "detections": {
+            "total": 235682,
+            "on_gold": 183319,
+            "on_placeholder_excluded": 6007,
+            "outside_gold": 46356,
+            "non_space_chars_masked_outside_gold": 73696,
+            "labels_on_gold": {
+              "ACCOUNT_NUMBER": 8735,
+              "AGE": 1976,
+              "BIRTH_DATE": 1335,
+              "CARD_NUMBER": 95,
+              "COUNT": 15621,
+              "COVERAGE": 826,
+              "DURATION": 39486,
+              "NUMERIC_OTHER": 62688,
+              "PAYOUT": 876,
+              "PHONE": 1637,
+              "PREMIUM": 31952,
+              "RESIDENT_ID": 600,
+              "TERM_YEARS": 17492
+            },
+            "labels_outside_gold": {
+              "ACCOUNT_NUMBER": 104,
+              "AGE": 236,
+              "BIRTH_DATE": 18,
+              "COUNT": 10473,
+              "COVERAGE": 53,
+              "DURATION": 1880,
+              "NUMERIC_OTHER": 32215,
+              "PAYOUT": 17,
+              "PHONE": 14,
+              "PREMIUM": 1055,
+              "RESIDENT_ID": 5,
+              "TERM_YEARS": 286
+            }
+          }
+        },
+        "spelling": {
+          "utterances": 554268,
+          "detector_errors": 0,
+          "summary": {
+            "identifier_like": {
+              "n": 4287,
+              "full": 1253,
+              "partial": 119,
+              "none": 2915,
+              "residual_rate": 0.707721,
+              "untouched_rate": 0.679963,
+              "masked_any_rate": 0.320037,
+              "zero_word_n": 2124,
+              "zero_word_residual_rate": 0.448682
+            },
+            "business_like": {
+              "n": 165965,
+              "full": 74664,
+              "partial": 11317,
+              "none": 79984,
+              "residual_rate": 0.550122,
+              "untouched_rate": 0.481933,
+              "masked_any_rate": 0.518067,
+              "zero_word_n": 5025,
+              "zero_word_residual_rate": 0.92995
+            },
+            "short_1_2_digits_non_identifier": {
+              "n": 147985,
+              "full": 32694,
+              "partial": 9100,
+              "none": 106191,
+              "residual_rate": 0.779072,
+              "untouched_rate": 0.717579,
+              "masked_any_rate": 0.282421,
+              "zero_word_n": 5316,
+              "zero_word_residual_rate": 0.933973
+            },
+            "detections_outside_gold": 48057,
+            "detections_outside_gold_per_1k_utterances": 86.704
+          },
+          "by_digit_bucket": {
+            "1-2": {
+              "n": 147985,
+              "full": 32694,
+              "partial": 9100,
+              "none": 106191,
+              "residual_rate": 0.779072,
+              "untouched_rate": 0.717579,
+              "masked_any_rate": 0.282421,
+              "zero_word_n": 5316,
+              "zero_word_residual_rate": 0.933973
+            },
+            "3-4": {
+              "n": 25786,
+              "full": 8287,
+              "partial": 2205,
+              "none": 15294,
+              "residual_rate": 0.678624,
+              "untouched_rate": 0.593113,
+              "masked_any_rate": 0.406887,
+              "zero_word_n": 3182,
+              "zero_word_residual_rate": 0.594595
+            },
+            "5-8": {
+              "n": 42732,
+              "full": 36771,
+              "partial": 127,
+              "none": 5834,
+              "residual_rate": 0.139497,
+              "untouched_rate": 0.136525,
+              "masked_any_rate": 0.863475,
+              "zero_word_n": 1360,
+              "zero_word_residual_rate": 0.921324
+            },
+            "9+": {
+              "n": 5219,
+              "full": 2009,
+              "partial": 134,
+              "none": 3076,
+              "residual_rate": 0.61506,
+              "untouched_rate": 0.589385,
+              "masked_any_rate": 0.410615,
+              "zero_word_n": 2158,
+              "zero_word_residual_rate": 0.457368
+            }
+          },
+          "by_type_guess": {
+            "phone_like": {
+              "n": 1193,
+              "full": 990,
+              "partial": 2,
+              "none": 201,
+              "residual_rate": 0.170159,
+              "untouched_rate": 0.168483,
+              "masked_any_rate": 0.831517,
+              "zero_word_n": 1193,
+              "zero_word_residual_rate": 0.170159
+            },
+            "long_number": {
+              "n": 3094,
+              "full": 263,
+              "partial": 117,
+              "none": 2714,
+              "residual_rate": 0.914997,
+              "untouched_rate": 0.877182,
+              "masked_any_rate": 0.122818,
+              "zero_word_n": 931,
+              "zero_word_residual_rate": 0.805585
+            },
+            "money": {
+              "n": 48484,
+              "full": 40625,
+              "partial": 3220,
+              "none": 4639,
+              "residual_rate": 0.162095,
+              "untouched_rate": 0.095681,
+              "masked_any_rate": 0.904319,
+              "zero_word_n": 36,
+              "zero_word_residual_rate": 0.0
+            },
+            "percent": {
+              "n": 24051,
+              "full": 0,
+              "partial": 0,
+              "none": 24051,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 4281,
+              "zero_word_residual_rate": 1.0
+            },
+            "age": {
+              "n": 3053,
+              "full": 2338,
+              "partial": 48,
+              "none": 667,
+              "residual_rate": 0.234196,
+              "untouched_rate": 0.218474,
+              "masked_any_rate": 0.781526
+            },
+            "date_time": {
+              "n": 67125,
+              "full": 31661,
+              "partial": 7982,
+              "none": 27482,
+              "residual_rate": 0.528328,
+              "untouched_rate": 0.409415,
+              "masked_any_rate": 0.590585,
+              "zero_word_n": 593,
+              "zero_word_residual_rate": 0.467116
+            },
+            "count": {
+              "n": 23252,
+              "full": 40,
+              "partial": 67,
+              "none": 23145,
+              "residual_rate": 0.99828,
+              "untouched_rate": 0.995398,
+              "masked_any_rate": 0.004602,
+              "zero_word_n": 115,
+              "zero_word_residual_rate": 1.0
+            },
+            "other": {
+              "n": 51470,
+              "full": 3844,
+              "partial": 130,
+              "none": 47496,
+              "residual_rate": 0.925316,
+              "untouched_rate": 0.92279,
+              "masked_any_rate": 0.07721,
+              "zero_word_n": 4867,
+              "zero_word_residual_rate": 0.71317
+            }
+          },
+          "by_bucket_and_type": {
+            "1-2|age": {
+              "n": 2864,
+              "full": 2149,
+              "partial": 48,
+              "none": 667,
+              "residual_rate": 0.249651,
+              "untouched_rate": 0.232891,
+              "masked_any_rate": 0.767109
+            },
+            "1-2|count": {
+              "n": 21994,
+              "full": 0,
+              "partial": 1,
+              "none": 21993,
+              "residual_rate": 1.0,
+              "untouched_rate": 0.999955,
+              "masked_any_rate": 4.5e-05,
+              "zero_word_n": 1,
+              "zero_word_residual_rate": 1.0
+            },
+            "1-2|date_time": {
+              "n": 64624,
+              "full": 30148,
+              "partial": 7293,
+              "none": 27183,
+              "residual_rate": 0.533486,
+              "untouched_rate": 0.420633,
+              "masked_any_rate": 0.579367,
+              "zero_word_n": 569,
+              "zero_word_residual_rate": 0.449912
+            },
+            "1-2|money": {
+              "n": 3889,
+              "full": 380,
+              "partial": 1643,
+              "none": 1866,
+              "residual_rate": 0.902289,
+              "untouched_rate": 0.479815,
+              "masked_any_rate": 0.520185,
+              "zero_word_n": 33,
+              "zero_word_residual_rate": 0.0
+            },
+            "1-2|other": {
+              "n": 32787,
+              "full": 17,
+              "partial": 115,
+              "none": 32655,
+              "residual_rate": 0.999482,
+              "untouched_rate": 0.995974,
+              "masked_any_rate": 0.004026,
+              "zero_word_n": 927,
+              "zero_word_residual_rate": 0.994606
+            },
+            "1-2|percent": {
+              "n": 21827,
+              "full": 0,
+              "partial": 0,
+              "none": 21827,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 3786,
+              "zero_word_residual_rate": 1.0
+            },
+            "3-4|age": {
+              "n": 189,
+              "full": 189,
+              "partial": 0,
+              "none": 0,
+              "residual_rate": 0.0,
+              "untouched_rate": 0.0,
+              "masked_any_rate": 1.0
+            },
+            "3-4|count": {
+              "n": 973,
+              "full": 15,
+              "partial": 52,
+              "none": 906,
+              "residual_rate": 0.984584,
+              "untouched_rate": 0.931141,
+              "masked_any_rate": 0.068859,
+              "zero_word_n": 82,
+              "zero_word_residual_rate": 1.0
+            },
+            "3-4|date_time": {
+              "n": 2396,
+              "full": 1512,
+              "partial": 668,
+              "none": 216,
+              "residual_rate": 0.368948,
+              "untouched_rate": 0.09015,
+              "masked_any_rate": 0.90985,
+              "zero_word_n": 13,
+              "zero_word_residual_rate": 0.769231
+            },
+            "3-4|money": {
+              "n": 5780,
+              "full": 3319,
+              "partial": 1484,
+              "none": 977,
+              "residual_rate": 0.425779,
+              "untouched_rate": 0.169031,
+              "masked_any_rate": 0.830969
+            },
+            "3-4|other": {
+              "n": 14227,
+              "full": 3252,
+              "partial": 1,
+              "none": 10974,
+              "residual_rate": 0.771421,
+              "untouched_rate": 0.77135,
+              "masked_any_rate": 0.22865,
+              "zero_word_n": 2594,
+              "zero_word_residual_rate": 0.503855
+            },
+            "3-4|percent": {
+              "n": 2221,
+              "full": 0,
+              "partial": 0,
+              "none": 2221,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 493,
+              "zero_word_residual_rate": 1.0
+            },
+            "5-8|count": {
+              "n": 208,
+              "full": 25,
+              "partial": 1,
+              "none": 182,
+              "residual_rate": 0.879808,
+              "untouched_rate": 0.875,
+              "masked_any_rate": 0.125
+            },
+            "5-8|date_time": {
+              "n": 62,
+              "full": 1,
+              "partial": 21,
+              "none": 40,
+              "residual_rate": 0.983871,
+              "untouched_rate": 0.645161,
+              "masked_any_rate": 0.354839,
+              "zero_word_n": 11,
+              "zero_word_residual_rate": 1.0
+            },
+            "5-8|money": {
+              "n": 38005,
+              "full": 36170,
+              "partial": 91,
+              "none": 1744,
+              "residual_rate": 0.048283,
+              "untouched_rate": 0.045889,
+              "masked_any_rate": 0.954111,
+              "zero_word_n": 3,
+              "zero_word_residual_rate": 0.0
+            },
+            "5-8|other": {
+              "n": 4456,
+              "full": 575,
+              "partial": 14,
+              "none": 3867,
+              "residual_rate": 0.870961,
+              "untouched_rate": 0.867819,
+              "masked_any_rate": 0.132181,
+              "zero_word_n": 1346,
+              "zero_word_residual_rate": 0.922734
+            },
+            "5-8|percent": {
+              "n": 1,
+              "full": 0,
+              "partial": 0,
+              "none": 1,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0
+            },
+            "9+|count": {
+              "n": 77,
+              "full": 0,
+              "partial": 13,
+              "none": 64,
+              "residual_rate": 1.0,
+              "untouched_rate": 0.831169,
+              "masked_any_rate": 0.168831,
+              "zero_word_n": 32,
+              "zero_word_residual_rate": 1.0
+            },
+            "9+|date_time": {
+              "n": 43,
+              "full": 0,
+              "partial": 0,
+              "none": 43,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0
+            },
+            "9+|long_number": {
+              "n": 3094,
+              "full": 263,
+              "partial": 117,
+              "none": 2714,
+              "residual_rate": 0.914997,
+              "untouched_rate": 0.877182,
+              "masked_any_rate": 0.122818,
+              "zero_word_n": 931,
+              "zero_word_residual_rate": 0.805585
+            },
+            "9+|money": {
+              "n": 810,
+              "full": 756,
+              "partial": 2,
+              "none": 52,
+              "residual_rate": 0.066667,
+              "untouched_rate": 0.064198,
+              "masked_any_rate": 0.935802
+            },
+            "9+|percent": {
+              "n": 2,
+              "full": 0,
+              "partial": 0,
+              "none": 2,
+              "residual_rate": 1.0,
+              "untouched_rate": 1.0,
+              "masked_any_rate": 0.0,
+              "zero_word_n": 2,
+              "zero_word_residual_rate": 1.0
+            },
+            "9+|phone_like": {
+              "n": 1193,
+              "full": 990,
+              "partial": 2,
+              "none": 201,
+              "residual_rate": 0.170159,
+              "untouched_rate": 0.168483,
+              "masked_any_rate": 0.831517,
+              "zero_word_n": 1193,
+              "zero_word_residual_rate": 0.170159
+            }
+          },
+          "non_numeric_pairs": {
+            "n": 73056,
+            "full": 475,
+            "partial": 17,
+            "none": 72564,
+            "residual_rate": 0.993498,
+            "untouched_rate": 0.993265,
+            "masked_any_rate": 0.006735
+          },
+          "detections": {
+            "total": 143391,
+            "on_gold": 89327,
+            "on_placeholder_excluded": 6007,
+            "outside_gold": 48057,
+            "non_space_chars_masked_outside_gold": 75854,
+            "labels_on_gold": {
+              "ACCOUNT_NUMBER": 382,
+              "AGE": 2405,
+              "BIRTH_DATE": 2,
+              "COUNT": 146,
+              "COVERAGE": 948,
+              "DURATION": 8879,
+              "NUMERIC_OTHER": 7342,
+              "PAYOUT": 1243,
+              "PHONE": 2114,
+              "PREMIUM": 41553,
+              "RESIDENT_ID": 394,
+              "TERM_YEARS": 23919
+            },
+            "labels_outside_gold": {
+              "ACCOUNT_NUMBER": 109,
+              "AGE": 236,
+              "BIRTH_DATE": 17,
+              "COUNT": 10476,
+              "COVERAGE": 57,
+              "DURATION": 1929,
+              "NUMERIC_OTHER": 33627,
+              "PAYOUT": 15,
+              "PHONE": 14,
+              "PREMIUM": 1286,
+              "RESIDENT_ID": 5,
+              "TERM_YEARS": 286
+            }
+          }
+        }
+      }
+    },
+    "dictionary_rule": {
+      "status": "not_applicable",
+      "reason": "needs a gold value dictionary; this dataset only has dual transcriptions"
+    }
+  },
+  "ollama": null,
+  "elapsed_seconds": 80.2
+}

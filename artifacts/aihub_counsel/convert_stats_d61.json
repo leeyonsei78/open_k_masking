@@ -1,0 +1,110 @@
+{
+  "dataset": "AI Hub 상담 음성 (dataSetSn 100), label files only",
+  "category": "금융",
+  "path_filter": "D61",
+  "sample_per_split": 0,
+  "seed": 20261220,
+  "discovery": {
+    "dialogs_in_category": 16315,
+    "json_dialogs_nested": 16315,
+    "json_files_seen": 16315
+  },
+  "dialogs_used": 16315,
+  "by_split": {
+    "train": {
+      "dialogs": 16084,
+      "utterances": 547217,
+      "dual_pairs": 291729,
+      "dual_pairs_with_digits": 219169
+    },
+    "valid": {
+      "dialogs": 231,
+      "utterances": 7051,
+      "dual_pairs": 3051,
+      "dual_pairs_with_digits": 2553
+    }
+  },
+  "conversion": {
+    "empty_utterances": 1,
+    "utterances": 554268
+  },
+  "text_encodings": {
+    "utf-8-sig": 554269
+  },
+  "text_path_resolution": {
+    "name_index_ambiguous": 20,
+    "up3:drop1": 554249
+  },
+  "pairs": {
+    "dual_pairs": 294780,
+    "dual_pairs_with_digits": 221722,
+    "dual_pairs_without_digits": 73058,
+    "second_paren_class": {
+      "hangul_only": 84324,
+      "hangul_space": 209433,
+      "has_digits": 49,
+      "other": 974
+    },
+    "second_paren_zero_word": 12322,
+    "digit_bucket": {
+      "1-2": 147985,
+      "3-4": 25786,
+      "5-8": 42732,
+      "9+": 5219
+    },
+    "type_guess": {
+      "phone_like": 1193,
+      "long_number": 3094,
+      "money": 48484,
+      "percent": 24051,
+      "age": 3053,
+      "date_time": 67125,
+      "count": 23252,
+      "other": 51470
+    },
+    "bucket_by_type": {
+      "1-2|age": 2864,
+      "1-2|count": 21994,
+      "1-2|date_time": 64624,
+      "1-2|money": 3889,
+      "1-2|other": 32787,
+      "1-2|percent": 21827,
+      "3-4|age": 189,
+      "3-4|count": 973,
+      "3-4|date_time": 2396,
+      "3-4|money": 5780,
+      "3-4|other": 14227,
+      "3-4|percent": 2221,
+      "5-8|count": 208,
+      "5-8|date_time": 62,
+      "5-8|money": 38005,
+      "5-8|other": 4456,
+      "5-8|percent": 1,
+      "9+|count": 77,
+      "9+|date_time": 43,
+      "9+|long_number": 3094,
+      "9+|money": 810,
+      "9+|percent": 2,
+      "9+|phone_like": 1193
+    },
+    "single_paren_groups": 777,
+    "unbalanced_paren_chars": 178,
+    "noise_markers": 396453,
+    "placeholders": {
+      "ampersand": 17,
+      "bracket": 6299
+    },
+    "placeholder_values": {
+      "distinct": 44,
+      "frequent_values": 16,
+      "frequent_occurrences": 6176,
+      "rare_occurrences": 140,
+      "rare_threshold": 20
+    }
+  },
+  "manifest_file": "manifest_d61.tsv.gz",
+  "manifest_sha256": "29b9278ed9214a9338d405d3f030185931caeb3b70de15722369e80ccf617f74",
+  "views_sha256": "a12ea4c8857e3914858a1a674320f4b07c631364e5f0000cde50da53619b48ec",
+  "views_note": "views.jsonl stays on the PC; only its sha256 is recorded here.",
+  "elapsed_seconds": 2072.9
+}
