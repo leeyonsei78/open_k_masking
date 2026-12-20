@@ -21,6 +21,8 @@ The work fits the journal's scope on the design, testing and implementation of i
 
 The manuscript is not under consideration by any other journal and has not been published elsewhere. I have no competing interests to declare. Generative-AI use is declared in the manuscript.
 
+As an independent researcher I have no institutional affiliation and therefore no institutional e-mail address; please use privat@naver.com for all correspondence.
+
 Thank you for considering this submission.
 
 Yours sincerely,
