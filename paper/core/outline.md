@@ -28,7 +28,7 @@ spans; a deterministic vault assigns pseudonyms; a purpose-policy layer decides 
 mask for each use), and evaluate it with leakage, over-masking and independent
 profile-linkage metrics on three data tracks: a staged synthetic clinical-style corpus
 (closed and open vocabulary), a synthetic insurance telemarketing (TM) STT corpus with
-five purpose policies, and 554,248 utterances of real Korean financial counselling
+five purpose policies, and 554,248 utterances of human-recorded, scenario-based Korean financial counselling
 transcripts whose dual spelling/pronunciation annotation gives gold numeric spans.
 The main lessons: no single detector suffices; synthetic numerals understate the real
 problem; and purpose policies, not stronger detectors alone, decide the
@@ -40,7 +40,7 @@ privacy–utility trade-off.
 |---|---|---|---|
 | RQ1 | How optimistic are train-fitted rule detectors when quasi-identifier (QI) values in the test set were never seen in training? | Synthetic clinical-style, closed vs open vocabulary | `reports/open_vocab.md`, `reports/open_vocab_external.md` |
 | RQ2 | Do public Korean NER/PII detectors cover the identifiers that matter in Korean clinical-style and STT text? | Synthetic clinical-style; synthetic TM | `reports/external_baselines.md`, `reports/tm_llm_only_summary.md` |
-| RQ3 | How much does Korean-numeral normalization reduce numeral-identifier leakage, and what over-masking does it cause, on synthetic vs real transcripts? | Synthetic TM; AI Hub D61 | `reports/tm_stt_experiment_summary.md`, `reports/aihub_counsel_d61.md` |
+| RQ3 | How much does Korean-numeral normalization reduce numeral-identifier leakage, and what over-masking does it cause, on synthetic vs human-recorded transcripts? | Synthetic TM; AI Hub D61 | `reports/tm_stt_experiment_summary.md`, `reports/aihub_counsel_d61.md` |
 | RQ4 | Can purpose-specific masking policies keep task-critical information while removing identifiers, and how do they change linkage and human judgement? | Synthetic TM (P1–P5), 2-rater blind review | `reports/tm_stt_experiment_summary.md`, `artifacts/expert_review_tm_stt/scored/agreement.md` |
 | RQ5 | How do local LLM span detectors compare with rules on accuracy, residual, utility, linkage, failure and latency? | Synthetic clinical-style full test; synthetic TM | `reports/detector_comparison_fulltest.md`, `reports/tm_llm_only_summary.md` |
 
@@ -52,8 +52,8 @@ privacy–utility trade-off.
 | C2 | An open-vocabulary stress test showing that the strongest rule baseline is an artefact of closed vocabulary. | Dictionary rule stage 3: recall 0.796→0.483, F1 0.886→0.651 (= regex), linkage top-1 0.025→0.994 (`reports/open_vocab.md`). External tools vocabulary-insensitive: spaCy 0.216→0.217, HF 0.333→0.331, Presidio 0.508→0.505 (`reports/open_vocab_external.md`). |
 | C3 | Korean-numeral normalization as a first-class detection problem, with a homophone guard and an ablation. | Synthetic TM: Korean-numeral identifier residual 100.0%→0.0%; direct residual 94.4%→33.4%; locate F1 0.024→0.720; guard off (ablation) locate F1 0.610 (`reports/tm_stt_experiment_summary.md` §2, §4). |
 | C4 | Purpose-aware masking policies (P1–P5) for insurance call transcripts that keep task-critical numbers. | `uniform_numeric_all` deletes 70.0% of business numbers; P1–P5 policies delete 0.0% and keep 100.0% of required business numbers; P3 linkage top-1 66.7%→11.1% (normalizer) and 3.7% (oracle), chance 1/45 = 2.2% (`reports/tm_stt_experiment_summary.md` §4, §5). |
-| C5 | First evaluation (to our knowledge — verify) of numeral pseudonymization on real Korean counselling transcripts, using the dataset's dual spelling/pronunciation transcription as gold, without exporting any raw text. | 16,315 dialogues, 554,248 utterances, 294,768 dual pairs, 2,313 bracketed digit runs; pronunciation view: digit regex residual 1.000 (identifier-like, n=4,287) vs normalizer 0.628; bracketed runs 1.000 vs 0.553; normalizer masks 65.6% of business-like numbers; guard-off ablation runs residual 0.138 but business masking 0.823 and 83.4 off-gold masks per 1k utterances (`reports/aihub_counsel_d61.md`). |
-| C6 | Evidence of a synthetic-to-real gap for spoken numerals. | Numeral-identifier residual 0.0% on synthetic TM vs 0.628 / 0.553 on real D61 (same detector code). Residual concentrated in 1–2 token runs (1,817 runs, residual 0.693) and in tail digit groups (1,736 of 1,836 partial masks) (`artifacts/aihub_counsel/eval_d61.json`, `methods.korean_num_norm_regex.views.pronunciation.summary`). |
+| C5 | First evaluation (to our knowledge — verify) of numeral pseudonymization on human-recorded (scenario-based) Korean counselling transcripts, using the dataset's dual spelling/pronunciation transcription as gold, without exporting any raw text. | 16,315 dialogues, 554,248 utterances, 294,768 dual pairs, 2,313 bracketed digit runs; pronunciation view: digit regex residual 1.000 (identifier-like, n=4,287) vs normalizer 0.628; bracketed runs 1.000 vs 0.553; normalizer masks 65.6% of business-like numbers; guard-off ablation runs residual 0.138 but business masking 0.823 and 83.4 off-gold masks per 1k utterances (`reports/aihub_counsel_d61.md`). |
+| C6 | Evidence of a synthetic-to-human-recorded gap for spoken numerals. | Numeral-identifier residual 0.0% on synthetic TM vs 0.628 / 0.553 on D61 (same detector code). Residual concentrated in 1–2 token runs (1,817 runs, residual 0.693) and in tail digit groups (1,736 of 1,836 partial masks) (`artifacts/aihub_counsel/eval_d61.json`, `methods.korean_num_norm_regex.views.pronunciation.summary`). |
 | C7 | Reproducibility package: synthetic corpus with gold spans and splits, all aggregates with SHA-256, AI Hub dialogue ID lists and hashes without text, scripts that refuse to write raw text into the repository. | `artifacts/synthetic_data/`, `artifacts/*/SHA256SUMS`, `artifacts/aihub_counsel/manifest_d61.tsv.gz`, `docs/aihub_counsel_voice.md` §1. |
 
 Do **not** claim: legal anonymization; that any LLM is superior overall; clinical or
@@ -89,7 +89,7 @@ Themes (real citations in `paper/core/references.md`):
 6. Off-the-shelf tooling: Microsoft Presidio, spaCy `ko_core_news_lg`.
 Gap statement: no prior work (that we found) jointly tests Korean spoken numerals,
 open-vocabulary QIs, purpose-specific masking and independent linkage, and validates
-on real Korean transcripts.
+on human-recorded Korean transcripts.
 
 ### 3.3 Problem formulation and threat model (~600 words)
 - Entities: direct identifiers (8 labels in synthetic track: PERSON, ADDRESS, PHONE,

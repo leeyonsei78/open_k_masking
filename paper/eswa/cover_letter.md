@@ -9,7 +9,7 @@ Dear Editor,
 
 I am submitting the manuscript "Spoken numerals and unseen vocabularies: an attack-based evaluation of purpose-aware pseudonymization for Korean unstructured text" for consideration as a research paper in *Expert Systems with Applications*.
 
-Organisations increasingly reuse call transcripts and free-text notes for analytics and model training, and they need systems that decide what to pseudonymize for each use and show what risk remains. The manuscript presents such a system for Korean text, in which span detectors, a deterministic pseudonym vault and a purpose-specific policy layer are separate components, and it reports the design, testing and failure analysis of the system on synthetic clinical-style notes, synthetic insurance telemarketing transcripts and 554,248 utterances of human-recorded Korean financial counselling transcripts (crowd-acted scenarios with fictional identifiers).
+Organisations increasingly reuse call transcripts and free-text notes for analytics and model training, and they need systems that decide what to pseudonymize for each use and show what risk remains. The manuscript presents such a system for Korean text, in which span detectors, a deterministic pseudonym vault and a purpose-specific policy layer are separate components, and it reports the design, testing and failure analysis of the system on synthetic clinical-style notes, synthetic insurance telemarketing transcripts and 554,248 utterances of human-recorded Korean financial counselling transcripts (crowd-sourced scenario recordings with fictional identifiers).
 
 The paper makes three findings that I believe are useful to readers who build or deploy intelligent privacy systems:
 

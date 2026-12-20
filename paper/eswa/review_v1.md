@@ -143,3 +143,41 @@ Pseudonymization is never equated with anonymization; no legal adequacy is claim
 | 18 Statement types | Applied; speculative causes removed (consistency/collision) | Part 4 |
 | Managerial implications tests | Applied | §8.2 |
 | Ethics / AI disclosure | Applied; IRB not sought, stated without claiming exemption | Declarations |
+
+## Re-verification of the author's revision 5e22e33 (2026-12-20)
+
+Scope: every number in the text (checker 94/94 plus a manual pass over the ~60 numbers the
+checker does not cover, against `reports/` and `artifacts/`), D61 wording against the AI Hub
+dataset page (dataSetSn 100, read 2026-12-20), internal consistency, references, overclaiming,
+anonymity and docx metadata.
+
+Fixed on the branch:
+- D61 description: the dataset page says "가상 시나리오 기반한 크라우드 소싱 녹취 데이터",
+  scenarios "실제 데이터 기반으로 작성" through call-centre agreements, and names, addresses,
+  phone numbers and situations "모두 창작". It does not say acted or role-play, so
+  "crowd-acted role-play" became "crowd-sourced recordings of virtual scenarios" everywhere
+  (abstract, intro, C5, 5.4, limitations, ethics, title page, cover letter, docs).
+- Table 1: last column renamed "Real or constructed data" (written clinical notes are not
+  "human-recorded"); this work is "Synthetic and constructed (human-recorded scenarios)";
+  Manzanares-Salor & Sánchez (2026) is English, Wikipedia biographies (from the article text).
+- Highlight 5 had dropped "partly" ("leaves 63% readable"); restored (77 chars).
+- Bracket labels in 7.6 listed 하나, which is not among the 16 labels; replaced with 세.
+- Limitations said no public detector ran on the open-vocabulary condition; they did
+  (Table 5). Conclusion future-work sentence corrected the same way.
+- Table 8 phone-like n filled (1,193); "three to five orders of magnitude" changed to
+  "thousands of times" (8.2 s vs < 1 ms is about 3.9 orders).
+
+Checked and correct: Table 7 regex + dictionary direct row (F1 0.886, residual 0.335, linkage
+0.988, seed 20261205) and dictionary-context linkage 0.025 on that seed; all D61 untouched and
+by-type rates; TM, open-vocabulary, power and corpus-composition figures; Manzanares-Salor &
+Sánchez's claim that LLM-based methods outperform traditional ones (article abstract).
+
+Left for the author: the GitHub repository is public, and the manuscript branch holds the
+title page with the author's name, so the Data availability wording ("will be released
+publicly upon publication") is not accurate and a reviewer searching the title could find
+the author. Options: make the repository private during review, or keep it public and say
+so. Re-save in Word may add the author to document properties; run Inspect Document before
+upload.
+
+Desk-reject estimate unchanged at 35–45%; the main weakness is now explicit: no track
+uses real (non-synthetic, non-scenario) data.
