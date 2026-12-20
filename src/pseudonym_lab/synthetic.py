@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from collections.abc import Collection, Sequence
 import random
 from dataclasses import dataclass
 
@@ -300,6 +301,57 @@ SCIE_PROFILE_ATTRIBUTE_POOLS = (
     ("disease", SCIE_DISEASES),
     ("event", SCIE_EVENTS),
 )
+# Held-out ("open-vocabulary") pools.  They are used only when a caller asks
+# for selected subjects -- normally the test split -- to draw their profile
+# attributes from values that never occur in the training split.  No value in
+# these pools equals, contains, or is contained in a value of the regular pools
+# above (checked in tests/test_open_vocab.py), so a dictionary fitted on train
+# documents cannot match them, not even partially.
+SCIE_HELDOUT_HOSPITALS = (
+    "하늘숲임상센터",
+    "바른길임상센터",
+    "솔빛임상센터",
+    "미르임상센터",
+    "청솔임상센터",
+    "단비임상센터",
+)
+SCIE_HELDOUT_LOCATIONS = (
+    "서울 노원구",
+    "부산 동래구",
+    "대전 유성구",
+    "광주 남구",
+    "인천 부평구",
+    "대구 달서구",
+    "울산 중구",
+    "청주 흥덕구",
+)
+SCIE_HELDOUT_OCCUPATIONS = (
+    "약사", "변호사", "소방관", "건축가", "통역사", "물리치료사",
+    "사서", "번역가", "제빵사", "경찰관", "미용사", "농업인",
+)
+SCIE_HELDOUT_DISEASES = (
+    "고지혈증", "통풍", "빈혈", "골다공증", "대상포진", "결막염",
+    "중이염", "방광염", "녹내장", "이석증", "족저근막염", "손목터널증후군",
+)
+SCIE_HELDOUT_EVENTS = (
+    "새벽 운동 후 가슴 두근거림이 생김",
+    "이사 직후 기침이 계속됨",
+    "여행 중 발목을 접질림",
+    "회식 다음 날 복통이 시작됨",
+    "예방접종 후 미열이 남",
+    "장마철에 관절 통증이 심해짐",
+    "시험 기간에 속쓰림이 재발함",
+    "주말 야외활동 후 발진이 생김",
+)
+SCIE_HELDOUT_ATTRIBUTE_POOLS = (
+    ("hospital", SCIE_HELDOUT_HOSPITALS),
+    ("location", SCIE_HELDOUT_LOCATIONS),
+    ("occupation", SCIE_HELDOUT_OCCUPATIONS),
+    ("disease", SCIE_HELDOUT_DISEASES),
+    ("event", SCIE_HELDOUT_EVENTS),
+)
+# Offset that separates the held-out assignment RNG from the regular one.
+_HELDOUT_RNG_OFFSET = 7919
 KOREAN_DIGITS = {
     "0": "공",
     "1": "일",
@@ -334,6 +386,29 @@ def scie_attribute_assignments(
         values = [pool[index % len(pool)] for index in range(subjects)]
         rng.shuffle(values)
         assignments[name] = tuple(values)
+    return assignments
+
+
+def scie_heldout_attribute_assignments(
+    subject_indices: Sequence[int],
+    attribute_seed: int = 20261205,
+) -> dict[str, dict[int, str]]:
+    """Assign held-out profile attributes to the given subject indices.
+
+    Works like :func:`scie_attribute_assignments` (balanced pools, shuffled),
+    but draws from ``SCIE_HELDOUT_ATTRIBUTE_POOLS`` with an RNG separate from
+    the regular one, so the regular assignment of every other subject is
+    unchanged.  The result depends only on the sorted indices and the seed, so
+    target and auxiliary corpora built with the same arguments agree.
+    """
+
+    ordered = sorted(set(subject_indices))
+    rng = random.Random(attribute_seed + _HELDOUT_RNG_OFFSET)
+    assignments: dict[str, dict[int, str]] = {}
+    for name, pool in SCIE_HELDOUT_ATTRIBUTE_POOLS:
+        values = [pool[position % len(pool)] for position in range(len(ordered))]
+        rng.shuffle(values)
+        assignments[name] = dict(zip(ordered, values))
     return assignments
 
 
@@ -636,6 +711,7 @@ def generate_scie_corpus(
     seed: int = 20261205,
     complexity_stage: int = 3,
     attribute_seed: int | None = None,
+    heldout_subjects: Collection[str] | None = None,
 ) -> tuple[Document, ...]:
     """Generate the larger, varied synthetic corpus for the validity track.
 
@@ -645,6 +721,11 @@ def generate_scie_corpus(
     disease, event); when omitted it defaults to ``seed``.  Passing the same
     ``attribute_seed`` with a different ``seed`` yields other auxiliary
     documents for the same subjects with identical profile attributes.
+
+    ``heldout_subjects`` (subject ids such as ``"S0007"``) switches those
+    subjects to the held-out attribute pools (open-vocabulary condition).  All
+    other subjects, the document realization and the note-type order stay
+    exactly as without it; with ``None`` the output is unchanged.
     """
 
     if subjects < 1 or docs_per_subject < 1:
@@ -655,10 +736,26 @@ def generate_scie_corpus(
         attribute_seed = seed
     rng = random.Random(seed)
     assignments = scie_attribute_assignments(subjects, attribute_seed)
+    heldout: dict[str, dict[int, str]] = {}
+    if heldout_subjects:
+        indices = []
+        for subject_id in heldout_subjects:
+            if not (subject_id.startswith("S") and subject_id[1:].isdigit()):
+                raise ValueError(f"invalid subject id: {subject_id!r}")
+            index = int(subject_id[1:])
+            if not 0 <= index < subjects:
+                raise ValueError(f"subject id out of range: {subject_id!r}")
+            indices.append(index)
+        heldout = scie_heldout_attribute_assignments(indices, attribute_seed)
     subject_list = [
         _scie_subject(
             index,
-            {name: values[index] for name, values in assignments.items()},
+            {
+                name: heldout[name][index]
+                if name in heldout and index in heldout[name]
+                else values[index]
+                for name, values in assignments.items()
+            },
         )
         for index in range(subjects)
     ]

@@ -1,5 +1,8 @@
 # 보험 TM STT 선택적 마스킹 실험 프로토콜
 
+> 100% 합성 데이터만 사용한다. 이 트랙의 마스킹 결과는 가명처리(pseudonymization)이며
+> 법적 익명화가 아니다. 재식별 불가능성이나 실제 기관 데이터의 안전성을 의미하지 않는다.
+
 ## 1. 문제 설정
 
 보험 TM(텔레마케팅) 상담 통화는 STT로 전사된 뒤 분석·학습 데이터로 재사용된다.
@@ -107,6 +110,9 @@ calls = from_public_transcripts([
 - 공개 전사본에는 gold 주석이 없으므로 `entities=()`·`meta["has_gold"]=False`로
   표시되고, 탐지·마스킹은 그대로 돌지만 잔존·과마스킹 지표는 계산하지 않는다
 - CLI: `python scripts/run_tm_stt_experiment.py --transcripts <file>`
+- 저장소의 `artifacts/tm_stt/public_transcript_sample.json`(2콜)은 이름과 달리 공개
+  전사본이 아니라 저자가 직접 만든 합성 형식 예시다. 어댑터가 돌아가는지 확인하는
+  용도이며, 재현성을 위해 파일 이름은 그대로 둔다.
 
 ## 7. 2단계 LLM 캐스케이드
 
@@ -139,6 +145,7 @@ python scripts/run_tm_stt_experiment.py --customers 45 --use-ollama `
 ## 9. 한계
 
 - 합성 데이터이며 실제 보험 TM 성과·심사 결과와 무관하다.
+- 마스킹 결과는 가명처리이며 법적 익명화가 아니다.
 - 규칙 탐지기는 이름·주소·직업·질병 등 텍스트 개체를 찾지 못한다(캐스케이드의 몫).
 - 라벨 판정은 상품명 안의 '보장'과 금액 문맥을 구분하지 못해 일부 금액에서
   PREMIUM/COVERAGE 혼동이 남는다.
