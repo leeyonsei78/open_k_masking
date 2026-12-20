@@ -586,3 +586,31 @@ def test_evaluate_bootstrap_off_and_protected_mode(tmp_path: Path):
     ci = results["methods"]["korean_num_norm_regex"]["views"]["pronunciation"]["ci"]
     assert ci["bracket_digit_runs_residual"]["estimate"] is None
     assert ci["identifier_like_residual"]["estimate"] is not None
+
+
+def test_evaluate_mask_labels_direct_keeps_business_numbers(tmp_path: Path):
+    pytest.importorskip("numpy")
+    views = _ci_views(tmp_path, dialogs=6)
+    evaluate = _load_script("evaluate_aihub_counsel")
+    outputs = {}
+    for choice in ("all", "direct"):
+        output = tmp_path / f"{choice}.json"
+        evaluate.main(["--views", str(views), "--output", str(output), "--report", str(tmp_path / f"{choice}.md"),
+                       "--mask-labels", choice, "--bootstrap-replicates", "100"])
+        outputs[choice] = json.loads(output.read_text(encoding="utf-8"))
+    all_summary = outputs["all"]["methods"]["korean_num_norm_regex"]["views"]["pronunciation"]["summary"]
+    direct_view = outputs["direct"]["methods"]["korean_num_norm_regex"]["views"]["pronunciation"]
+    direct_summary = direct_view["summary"]
+    assert outputs["all"]["input"]["mask_labels"] == "all"
+    assert outputs["direct"]["input"]["mask_labels"] == "direct"
+    assert "PHONE" in outputs["direct"]["input"]["masked_label_set"]
+    assert "PREMIUM" not in outputs["direct"]["input"]["masked_label_set"]
+    # The phone number is still masked under the identifier-only policy.
+    assert direct_summary["identifier_like"]["residual_rate"] == all_summary["identifier_like"]["residual_rate"] == 0.0
+    # Business numbers (3만 원, 두 번) are kept.
+    assert all_summary["business_like"]["masked_any_rate"] > 0
+    assert direct_summary["business_like"]["masked_any_rate"] == 0.0
+    assert direct_view["ci"]["business_like_masked_any"]["estimate"] == 0.0
+    labels = direct_view["detections"]["labels_on_gold"] | direct_view["detections"]["labels_outside_gold"]
+    assert set(labels) <= set(outputs["direct"]["input"]["masked_label_set"])
+    assert "가린 라벨: `direct`" in (tmp_path / "direct.md").read_text(encoding="utf-8")

@@ -202,6 +202,11 @@ python scripts/evaluate_aihub_counsel.py `
 
 결과: `artifacts\aihub_counsel\eval_d61.json`, `reports\aihub_counsel_d61.md`.
 신뢰구간은 기본으로 함께 계산한다(대화 단위 부트스트랩 2,000회, 수십 초 추가).
+
+`--mask-labels`: 기본 `all`은 탐지기가 찾은 숫자를 라벨과 상관없이 모두 가린다(2026-12-20 결과와 같음).
+`direct`는 TM 직접식별자 라벨(PHONE, RESIDENT_ID, ACCOUNT_NUMBER, CARD_NUMBER, BIRTH_DATE, PERSON,
+ADDRESS)로 탐지한 구간만 가리고 보험료·기간·횟수 같은 업무 숫자는 남긴다. 논문의 식별자만 가리는 정책은
+`--mask-labels direct --tag d61_direct`로 따로 남긴다.
 기본은 `--bracket-mode gold`다. v1과 같은 계산은 `--bracket-mode protected --tag d61_protected`로
 따로 남길 수 있다.
 

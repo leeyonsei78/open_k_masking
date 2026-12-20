@@ -165,3 +165,22 @@ def test_bootstrap_tm_script_matches_stored_results(tmp_path: Path):
     assert gemma["estimate"] == pytest.approx(0.772, abs=1e-3)
     assert result["bootstrap"]["clusters"] == 45
     assert "부트스트랩" in report.read_text(encoding="utf-8")
+
+
+def test_bootstrap_fulltest_script_matches_stored_results(tmp_path: Path):
+    spec = importlib.util.spec_from_file_location(
+        "bootstrap_fulltest_ci", ROOT / "scripts" / "bootstrap_fulltest_ci.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    output = tmp_path / "ft.json"
+    code = module.main(["--replicates", "50", "--stages", "3", "--output", str(output),
+                        "--report", str(tmp_path / "ft.md")])
+    assert code == 0
+    result = json.loads(output.read_text(encoding="utf-8"))
+    assert result["checks"]["point_estimates_match_stored"] is True
+    stage = result["stages"]["3"]
+    assert stage["evaluated_documents"]["llm_llama3.1:8b_context"] == 389
+    f1_entry = stage["bootstrap"]["metrics"]["llm_llama3.1:8b_context|span_f1"]
+    assert f1_entry["estimate"] == pytest.approx(0.9060624870680737)
+    assert stage["bootstrap"]["clusters"] == 40

@@ -74,6 +74,34 @@ from pseudonym_lab.tm_detectors import (  # noqa: E402
 
 RULE_METHODS = ("regex_baseline", "korean_num_norm_regex", "korean_num_norm_regex_raw")
 
+#: ``--mask-labels``: which detected labels are masked before scoring.
+#: ``all`` masks every detected span (the behaviour of the 2026-12-20 runs);
+#: ``direct`` masks only the TM direct-identifier labels, i.e. the
+#: identifier-only policy (business numbers such as premiums are kept).
+MASK_LABEL_CHOICES = ("all", "direct")
+
+
+def mask_label_set(choice: str) -> frozenset[str] | None:
+    if choice == "all":
+        return None
+    if choice == "direct":
+        from pseudonym_lab.tm_stt import DIRECT_LABELS
+
+        return frozenset(DIRECT_LABELS)
+    raise ValueError(f"unknown --mask-labels: {choice}")
+
+
+def keep_labels(spans: Sequence[DetectedSpan], allowed: frozenset[str] | None) -> tuple[DetectedSpan, ...]:
+    if allowed is None:
+        return tuple(spans)
+    return tuple(span for span in spans if span.label in allowed)
+
+
+def filtered(detect: Callable[[Document], Sequence[DetectedSpan]], allowed: frozenset[str] | None):
+    if allowed is None:
+        return detect
+    return lambda document: keep_labels(detect(document), allowed)
+
 
 def _inside(path: Path, parent: Path) -> bool:
     try:
@@ -404,11 +432,11 @@ def run_ollama(
                 stats["truncated"] += int(entry.get("done_reason") == "length")
                 if entry.get("elapsed_seconds") is not None:
                     elapsed_calls.append(float(entry["elapsed_seconds"]))
-                spans = tuple(
+                spans = keep_labels(tuple(
                     DetectedSpan(label=label, start=int(start), end=int(end),
                                  text=joined[int(start):int(end)], detector=model)
                     for start, end, label in entry.get("spans", [])
-                )
+                ), mask_label_set(args.mask_labels))
                 if not spans:
                     stats["empty_outputs"] += 1
                 for record, local in zip(records, split_dialog_spans(offsets, spans, texts)):
@@ -515,6 +543,8 @@ def render_report(results: dict) -> str:
         f"- views sha256: `{results['input']['views_sha256']}`",
         f"- 대화 {results['input']['dialogs_evaluated']}개, 발화 {results['input']['utterances_evaluated']}개",
         f"- 괄호 숫자 처리: `{results['input'].get('bracket_mode', 'protected')}`",
+        f"- 가린 라벨: `{results['input'].get('mask_labels', 'all')}` "
+        f"({results['input'].get('masked_label_set', 'all detected')})",
         "- 잔존(residual): 정답 숫자 구간의 공백 아닌 글자가 하나라도 가려지지 않은 비율",
         "- 미처리(untouched): 정답 구간에 마스크가 전혀 닿지 않은 비율",
         "- 마스킹률(masked any): 조금이라도 가린 비율. 짧은 숫자·업무 숫자에서는 과잉 마스킹 지표",
@@ -605,6 +635,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--bracket-mode", choices=BRACKET_MODES, default="gold",
                         help="[일][공] 같은 괄호 숫자: gold(괄호 떼고 정답), gold_keep_brackets, "
                              "protected(예전 동작: 제외)")
+    parser.add_argument("--mask-labels", choices=MASK_LABEL_CHOICES, default="all",
+                        help="all = 탐지한 숫자를 모두 가림(기존 결과), direct = 직접식별자 라벨만 가림")
     parser.add_argument("--bootstrap-replicates", type=int, default=2000,
                         help="대화 단위 부트스트랩 반복 수(0 = 신뢰구간 끔)")
     parser.add_argument("--bootstrap-seed", type=int, default=DEFAULT_SEED)
@@ -629,6 +661,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    allowed_labels = mask_label_set(args.mask_labels)
     if not args.views.is_file():
         raise SystemExit(f"--views not found: {args.views}")
     if _inside(args.views, ROOT):
@@ -663,6 +696,8 @@ def main(argv: list[str] | None = None) -> int:
             "bracket_mode": args.bracket_mode,
             "bootstrap_replicates": args.bootstrap_replicates,
             "bootstrap_seed": args.bootstrap_seed,
+            "mask_labels": args.mask_labels,
+            "masked_label_set": sorted(allowed_labels) if allowed_labels is not None else "all detected",
         },
         "bracket_digit_runs": (
             finalize_bracket_stats(bracket_stats) if args.bracket_mode != "protected" else None
@@ -693,7 +728,7 @@ def main(argv: list[str] | None = None) -> int:
     for name, detector in rule_detectors.items():
         print(f"[eval] {name}", flush=True)
         results["methods"][name] = run_utterance_detector(
-            name, detector.detect, dialogs, rule_ids, VIEWS, rule_scorers
+            name, filtered(detector.detect, allowed_labels), dialogs, rule_ids, VIEWS, rule_scorers
         )
     results["bootstrap"] = None
     if args.bootstrap_replicates > 0:
@@ -727,7 +762,9 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             print(f"[eval] {key} on {len(external_ids)} dialogs", flush=True)
             external_scorers: dict[tuple[str, str], ViewScorer] = {}
-            entry = run_utterance_detector(key, detector.detect, dialogs, external_ids, VIEWS, external_scorers)
+            entry = run_utterance_detector(
+                key, filtered(detector.detect, allowed_labels), dialogs, external_ids, VIEWS, external_scorers
+            )
             if args.bootstrap_replicates > 0:
                 boot = dialog_bootstrap(
                     external_scorers, replicates=args.bootstrap_replicates, seed=args.bootstrap_seed
