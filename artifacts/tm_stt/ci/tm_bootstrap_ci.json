@@ -1,0 +1,5193 @@
+{
+  "manifest": {
+    "name": "tm-stt-bootstrap-ci",
+    "python": "3.13.18",
+    "corpus": {
+      "customers": 45,
+      "calls_per_customer": 3,
+      "seed": 20261216,
+      "calls": 135
+    },
+    "cluster": "customer",
+    "note": "합성 데이터만 사용. 새 LLM 호출 없음. LLM은 저장된 원출력 재채점."
+  },
+  "methods": {
+    "regex_baseline": {
+      "kind": "deterministic",
+      "calls_evaluated": 135
+    },
+    "korean_num_norm_regex": {
+      "kind": "deterministic",
+      "calls_evaluated": 135
+    },
+    "korean_num_norm_regex_raw": {
+      "kind": "deterministic",
+      "calls_evaluated": 135
+    },
+    "purpose_policy_oracle": {
+      "kind": "deterministic",
+      "calls_evaluated": 135
+    },
+    "gemma4:12b_cascade": {
+      "source": "artifacts/tm_stt/llm_only/full_12b_cascade_thinkoff.json",
+      "model": "gemma4:12b",
+      "mode": "cascade",
+      "think": "off",
+      "num_predict": null,
+      "calls_evaluated": 135,
+      "calls_failed": 0,
+      "model_digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+      "kind": "llm"
+    },
+    "gemma4:12b_llm_only": {
+      "source": "artifacts/tm_stt/llm_only/full_12b_llm_only_thinkoff.json",
+      "model": "gemma4:12b",
+      "mode": "llm_only",
+      "think": "off",
+      "num_predict": null,
+      "calls_evaluated": 135,
+      "calls_failed": 0,
+      "model_digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+      "kind": "llm"
+    },
+    "gemma4:26b_cascade": {
+      "source": "artifacts/tm_stt/llm_only/full_26b_cascade_thinkoff.json",
+      "model": "gemma4:26b",
+      "mode": "cascade",
+      "think": "off",
+      "num_predict": null,
+      "calls_evaluated": 135,
+      "calls_failed": 0,
+      "model_digest": "001e5dafc3c77684c2307ebc6ab8e336e10c9b18eca52acf547d72fc83c3ca8c",
+      "kind": "llm"
+    },
+    "gemma4:26b_llm_only": {
+      "source": "artifacts/tm_stt/llm_only/full_26b_llm_only_thinkoff.json",
+      "model": "gemma4:26b",
+      "mode": "llm_only",
+      "think": "off",
+      "num_predict": null,
+      "calls_evaluated": 135,
+      "calls_failed": 0,
+      "model_digest": "001e5dafc3c77684c2307ebc6ab8e336e10c9b18eca52acf547d72fc83c3ca8c",
+      "kind": "llm"
+    },
+    "llama3.1:8b_llm_only": {
+      "source": "artifacts/tm_stt/llm_only/full_llama8b_llm_only_np2048.json",
+      "model": "llama3.1:8b",
+      "mode": "llm_only",
+      "think": "default",
+      "num_predict": 2048,
+      "calls_evaluated": 135,
+      "calls_failed": 0,
+      "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "kind": "llm"
+    }
+  },
+  "checks": {
+    "point_estimates_checked": 224,
+    "point_estimates_match_stored": true,
+    "mismatches": []
+  },
+  "external_skipped": null,
+  "bootstrap": {
+    "method": "cluster percentile bootstrap",
+    "confidence": 0.95,
+    "replicates": 10000,
+    "seed": 20261220,
+    "clusters": 45,
+    "metrics": {
+      "regex_baseline|uniform_direct|direct_residual": {
+        "estimate": 0.9442724458204335,
+        "lower": 0.9171779141104295,
+        "upper": 0.9685534591194969,
+        "numerator": 305.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|uniform_direct|numeral_residual": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 167.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|uniform_direct|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|uniform_direct|required_unmasked": {
+        "estimate": 0.9442724458204335,
+        "lower": 0.9171779141104295,
+        "upper": 0.9685534591194969,
+        "numerator": 305.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|uniform_direct|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 795.0,
+        "denominator": 795.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|uniform_direct|cell_accuracy": {
+        "estimate": 0.7943358057990559,
+        "lower": 0.7836375929682218,
+        "upper": 0.8052921734849486,
+        "numerator": 1178.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|uniform_direct|span_precision": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 18.0,
+        "denominator": 18.0,
+        "clusters_with_data": 15,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.7819806390894659,
+          "upper": 1.0,
+          "n_clusters": 15
+        }
+      },
+      "regex_baseline|uniform_direct|span_recall": {
+        "estimate": 0.012137559002022926,
+        "lower": 0.006811989100817439,
+        "upper": 0.01788138756653257,
+        "numerator": 18.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|uniform_direct|span_f1": {
+        "estimate": 0.023984010659560292,
+        "lower": 0.013531799729364006,
+        "upper": 0.03513452111753721,
+        "numerator": 36.0,
+        "denominator": 1501.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|uniform_direct|locate_f1": {
+        "estimate": 0.023984010659560292,
+        "lower": 0.013531799729364006,
+        "upper": 0.03513452111753721,
+        "numerator": 36.0,
+        "denominator": 1501.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|uniform_direct|p3_linkage_top1": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|uniform_direct|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|uniform_numeric_all|direct_residual": {
+        "estimate": 0.9442724458204335,
+        "lower": 0.9171779141104295,
+        "upper": 0.9685534591194969,
+        "numerator": 305.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|uniform_numeric_all|numeral_residual": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 167.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|uniform_numeric_all|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|uniform_numeric_all|required_unmasked": {
+        "estimate": 0.9821782178217822,
+        "lower": 0.9736842105263158,
+        "upper": 0.9899699097291875,
+        "numerator": 992.0,
+        "denominator": 1010.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|uniform_numeric_all|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 311.0,
+        "denominator": 311.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|uniform_numeric_all|cell_accuracy": {
+        "estimate": 0.3310856372218476,
+        "lower": 0.31487658438959304,
+        "upper": 0.34698023251549487,
+        "numerator": 491.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|uniform_numeric_all|span_precision": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 18.0,
+        "denominator": 18.0,
+        "clusters_with_data": 15,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.7819806390894659,
+          "upper": 1.0,
+          "n_clusters": 15
+        }
+      },
+      "regex_baseline|uniform_numeric_all|span_recall": {
+        "estimate": 0.012137559002022926,
+        "lower": 0.006811989100817439,
+        "upper": 0.01788138756653257,
+        "numerator": 18.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|uniform_numeric_all|span_f1": {
+        "estimate": 0.023984010659560292,
+        "lower": 0.013531799729364006,
+        "upper": 0.03513452111753721,
+        "numerator": 36.0,
+        "denominator": 1501.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|uniform_numeric_all|locate_f1": {
+        "estimate": 0.023984010659560292,
+        "lower": 0.013531799729364006,
+        "upper": 0.03513452111753721,
+        "numerator": 36.0,
+        "denominator": 1501.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|uniform_numeric_all|p3_linkage_top1": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|uniform_numeric_all|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P1|direct_residual": {
+        "estimate": 0.9442724458204335,
+        "lower": 0.9171779141104295,
+        "upper": 0.9685534591194969,
+        "numerator": 305.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P1|numeral_residual": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 167.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|P1|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|P1|required_unmasked": {
+        "estimate": 0.973293768545994,
+        "lower": 0.9608127721335269,
+        "upper": 0.9845446457534299,
+        "numerator": 656.0,
+        "denominator": 674.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P1|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 176.0,
+        "denominator": 176.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|P1|cell_accuracy": {
+        "estimate": 0.5576534052596089,
+        "lower": 0.5359030632787998,
+        "upper": 0.5808470317670231,
+        "numerator": 827.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P1|span_precision": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 18.0,
+        "denominator": 18.0,
+        "clusters_with_data": 15,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.7819806390894659,
+          "upper": 1.0,
+          "n_clusters": 15
+        }
+      },
+      "regex_baseline|P1|span_recall": {
+        "estimate": 0.012137559002022926,
+        "lower": 0.006811989100817439,
+        "upper": 0.01788138756653257,
+        "numerator": 18.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P1|span_f1": {
+        "estimate": 0.023984010659560292,
+        "lower": 0.013531799729364006,
+        "upper": 0.03513452111753721,
+        "numerator": 36.0,
+        "denominator": 1501.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P1|locate_f1": {
+        "estimate": 0.023984010659560292,
+        "lower": 0.013531799729364006,
+        "upper": 0.03513452111753721,
+        "numerator": 36.0,
+        "denominator": 1501.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P1|p3_linkage_top1": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P1|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P2|direct_residual": {
+        "estimate": 0.9442724458204335,
+        "lower": 0.9171779141104295,
+        "upper": 0.9685534591194969,
+        "numerator": 305.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P2|numeral_residual": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 167.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|P2|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|P2|required_unmasked": {
+        "estimate": 0.9442724458204335,
+        "lower": 0.9171779141104295,
+        "upper": 0.9685534591194969,
+        "numerator": 305.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P2|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 472.0,
+        "denominator": 472.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|P2|cell_accuracy": {
+        "estimate": 0.7943358057990559,
+        "lower": 0.7836375929682218,
+        "upper": 0.8052921734849486,
+        "numerator": 1178.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P2|span_precision": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 18.0,
+        "denominator": 18.0,
+        "clusters_with_data": 15,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.7819806390894659,
+          "upper": 1.0,
+          "n_clusters": 15
+        }
+      },
+      "regex_baseline|P2|span_recall": {
+        "estimate": 0.012137559002022926,
+        "lower": 0.006811989100817439,
+        "upper": 0.01788138756653257,
+        "numerator": 18.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P2|span_f1": {
+        "estimate": 0.023984010659560292,
+        "lower": 0.013531799729364006,
+        "upper": 0.03513452111753721,
+        "numerator": 36.0,
+        "denominator": 1501.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P2|locate_f1": {
+        "estimate": 0.023984010659560292,
+        "lower": 0.013531799729364006,
+        "upper": 0.03513452111753721,
+        "numerator": 36.0,
+        "denominator": 1501.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P2|p3_linkage_top1": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P2|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P3|direct_residual": {
+        "estimate": 0.9442724458204335,
+        "lower": 0.9171779141104295,
+        "upper": 0.9685534591194969,
+        "numerator": 305.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P3|numeral_residual": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 167.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|P3|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|P3|required_unmasked": {
+        "estimate": 0.96484375,
+        "lower": 0.9486691039264216,
+        "upper": 0.9796342482616863,
+        "numerator": 494.0,
+        "denominator": 512.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P3|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 404.0,
+        "denominator": 404.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|P3|cell_accuracy": {
+        "estimate": 0.6668914362778152,
+        "lower": 0.6455269303478236,
+        "upper": 0.6890878774296266,
+        "numerator": 989.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P3|span_precision": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 18.0,
+        "denominator": 18.0,
+        "clusters_with_data": 15,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.7819806390894659,
+          "upper": 1.0,
+          "n_clusters": 15
+        }
+      },
+      "regex_baseline|P3|span_recall": {
+        "estimate": 0.012137559002022926,
+        "lower": 0.006811989100817439,
+        "upper": 0.01788138756653257,
+        "numerator": 18.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P3|span_f1": {
+        "estimate": 0.023984010659560292,
+        "lower": 0.013531799729364006,
+        "upper": 0.03513452111753721,
+        "numerator": 36.0,
+        "denominator": 1501.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P3|locate_f1": {
+        "estimate": 0.023984010659560292,
+        "lower": 0.013531799729364006,
+        "upper": 0.03513452111753721,
+        "numerator": 36.0,
+        "denominator": 1501.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P3|p3_linkage_top1": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P3|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P4|direct_residual": {
+        "estimate": 0.9442724458204335,
+        "lower": 0.9171779141104295,
+        "upper": 0.9685534591194969,
+        "numerator": 305.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P4|numeral_residual": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 167.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|P4|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|P4|required_unmasked": {
+        "estimate": 0.9522546419098143,
+        "lower": 0.9297286739864865,
+        "upper": 0.972753894680725,
+        "numerator": 359.0,
+        "denominator": 377.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P4|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 445.0,
+        "denominator": 445.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|P4|cell_accuracy": {
+        "estimate": 0.7579231287929872,
+        "lower": 0.7469879518072289,
+        "upper": 0.7687627794484716,
+        "numerator": 1124.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P4|span_precision": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 18.0,
+        "denominator": 18.0,
+        "clusters_with_data": 15,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.7819806390894659,
+          "upper": 1.0,
+          "n_clusters": 15
+        }
+      },
+      "regex_baseline|P4|span_recall": {
+        "estimate": 0.012137559002022926,
+        "lower": 0.006811989100817439,
+        "upper": 0.01788138756653257,
+        "numerator": 18.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P4|span_f1": {
+        "estimate": 0.023984010659560292,
+        "lower": 0.013531799729364006,
+        "upper": 0.03513452111753721,
+        "numerator": 36.0,
+        "denominator": 1501.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P4|locate_f1": {
+        "estimate": 0.023984010659560292,
+        "lower": 0.013531799729364006,
+        "upper": 0.03513452111753721,
+        "numerator": 36.0,
+        "denominator": 1501.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P4|p3_linkage_top1": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P4|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P5|direct_residual": {
+        "estimate": 0.9442724458204335,
+        "lower": 0.9171779141104295,
+        "upper": 0.9685534591194969,
+        "numerator": 305.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P5|numeral_residual": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 167.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|P5|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|P5|required_unmasked": {
+        "estimate": 0.9628865979381444,
+        "lower": 0.945010183299389,
+        "upper": 0.9789915966386554,
+        "numerator": 467.0,
+        "denominator": 485.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P5|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 566.0,
+        "denominator": 566.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|P5|cell_accuracy": {
+        "estimate": 0.6850977747808497,
+        "lower": 0.6720321931589537,
+        "upper": 0.6978756731390798,
+        "numerator": 1016.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P5|span_precision": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 18.0,
+        "denominator": 18.0,
+        "clusters_with_data": 15,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.7819806390894659,
+          "upper": 1.0,
+          "n_clusters": 15
+        }
+      },
+      "regex_baseline|P5|span_recall": {
+        "estimate": 0.012137559002022926,
+        "lower": 0.006811989100817439,
+        "upper": 0.01788138756653257,
+        "numerator": 18.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P5|span_f1": {
+        "estimate": 0.023984010659560292,
+        "lower": 0.013531799729364006,
+        "upper": 0.03513452111753721,
+        "numerator": 36.0,
+        "denominator": 1501.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P5|locate_f1": {
+        "estimate": 0.023984010659560292,
+        "lower": 0.013531799729364006,
+        "upper": 0.03513452111753721,
+        "numerator": 36.0,
+        "denominator": 1501.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P5|p3_linkage_top1": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|P5|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|purpose_matched|direct_residual": {
+        "estimate": 0.9442724458204335,
+        "lower": 0.9171779141104295,
+        "upper": 0.9685534591194969,
+        "numerator": 305.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|purpose_matched|numeral_residual": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 167.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|purpose_matched|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|purpose_matched|required_unmasked": {
+        "estimate": 0.9628865979381444,
+        "lower": 0.945031712473573,
+        "upper": 0.9789915966386554,
+        "numerator": 467.0,
+        "denominator": 485.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|purpose_matched|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 581.0,
+        "denominator": 581.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "regex_baseline|purpose_matched|cell_accuracy": {
+        "estimate": 0.6850977747808497,
+        "lower": 0.6717811874583055,
+        "upper": 0.6990425702953071,
+        "numerator": 1016.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|purpose_matched|span_precision": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 18.0,
+        "denominator": 18.0,
+        "clusters_with_data": 15,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.7819806390894659,
+          "upper": 1.0,
+          "n_clusters": 15
+        }
+      },
+      "regex_baseline|purpose_matched|span_recall": {
+        "estimate": 0.012137559002022926,
+        "lower": 0.006811989100817439,
+        "upper": 0.01788138756653257,
+        "numerator": 18.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|purpose_matched|span_f1": {
+        "estimate": 0.023984010659560292,
+        "lower": 0.013531799729364006,
+        "upper": 0.03513452111753721,
+        "numerator": 36.0,
+        "denominator": 1501.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|purpose_matched|locate_f1": {
+        "estimate": 0.023984010659560292,
+        "lower": 0.013531799729364006,
+        "upper": 0.03513452111753721,
+        "numerator": 36.0,
+        "denominator": 1501.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|purpose_matched|p3_linkage_top1": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|purpose_matched|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "regex_baseline|purpose_matched|P5_required_unmasked": {
+        "estimate": 0.9777777777777777,
+        "lower": 0.9517241379310345,
+        "upper": 1.0,
+        "numerator": 132.0,
+        "denominator": 135.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|uniform_direct|direct_residual": {
+        "estimate": 0.33436532507739936,
+        "lower": 0.31875,
+        "upper": 0.3501577287066246,
+        "numerator": 108.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|uniform_direct|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|uniform_direct|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|uniform_direct|required_unmasked": {
+        "estimate": 0.33436532507739936,
+        "lower": 0.31875,
+        "upper": 0.3501577287066246,
+        "numerator": 108.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|uniform_direct|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 795.0,
+        "denominator": 795.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|uniform_direct|cell_accuracy": {
+        "estimate": 0.9271746459878625,
+        "lower": 0.9226027397260274,
+        "upper": 0.9315436241610738,
+        "numerator": 1375.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|uniform_direct|span_precision": {
+        "estimate": 0.9652694610778443,
+        "lower": 0.9569377990430622,
+        "upper": 0.9737477989765063,
+        "numerator": 806.0,
+        "denominator": 835.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|uniform_direct|span_recall": {
+        "estimate": 0.5434929197572488,
+        "lower": 0.531628532974428,
+        "upper": 0.5561571542439802,
+        "numerator": 806.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|uniform_direct|span_f1": {
+        "estimate": 0.6954270923209663,
+        "lower": 0.6857136680872089,
+        "upper": 0.7053800170794193,
+        "numerator": 1612.0,
+        "denominator": 2318.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|uniform_direct|locate_f1": {
+        "estimate": 0.7204486626402071,
+        "lower": 0.7090901171998734,
+        "upper": 0.7325491108975128,
+        "numerator": 1670.0,
+        "denominator": 2318.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|uniform_direct|p3_linkage_top1": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|uniform_direct|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|uniform_numeric_all|direct_residual": {
+        "estimate": 0.33436532507739936,
+        "lower": 0.31875,
+        "upper": 0.3501577287066246,
+        "numerator": 108.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|uniform_numeric_all|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|uniform_numeric_all|business_masked": {
+        "estimate": 0.6996291718170581,
+        "lower": 0.6938775510204082,
+        "upper": 0.7049576783555018,
+        "numerator": 566.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|uniform_numeric_all|required_unmasked": {
+        "estimate": 0.17326732673267325,
+        "lower": 0.1673228346456693,
+        "upper": 0.1793314551153297,
+        "numerator": 175.0,
+        "denominator": 1010.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|uniform_numeric_all|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 311.0,
+        "denominator": 311.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|uniform_numeric_all|cell_accuracy": {
+        "estimate": 0.8819959541469993,
+        "lower": 0.878405315614618,
+        "upper": 0.885558583106267,
+        "numerator": 1308.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|uniform_numeric_all|span_precision": {
+        "estimate": 0.9652694610778443,
+        "lower": 0.9569377990430622,
+        "upper": 0.9737477989765063,
+        "numerator": 806.0,
+        "denominator": 835.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|uniform_numeric_all|span_recall": {
+        "estimate": 0.5434929197572488,
+        "lower": 0.531628532974428,
+        "upper": 0.5561571542439802,
+        "numerator": 806.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|uniform_numeric_all|span_f1": {
+        "estimate": 0.6954270923209663,
+        "lower": 0.6857136680872089,
+        "upper": 0.7053800170794193,
+        "numerator": 1612.0,
+        "denominator": 2318.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|uniform_numeric_all|locate_f1": {
+        "estimate": 0.7204486626402071,
+        "lower": 0.7090901171998734,
+        "upper": 0.7325491108975128,
+        "numerator": 1670.0,
+        "denominator": 2318.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|uniform_numeric_all|p3_linkage_top1": {
+        "estimate": 0.1111111111111111,
+        "lower": 0.0,
+        "upper": 0.2413793103448276,
+        "numerator": 3.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|uniform_numeric_all|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P1|direct_residual": {
+        "estimate": 0.33436532507739936,
+        "lower": 0.31875,
+        "upper": 0.3501577287066246,
+        "numerator": 108.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P1|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|P1|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|P1|required_unmasked": {
+        "estimate": 0.6008902077151336,
+        "lower": 0.5849056603773585,
+        "upper": 0.6155989845710109,
+        "numerator": 405.0,
+        "denominator": 674.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P1|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 176.0,
+        "denominator": 176.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|P1|cell_accuracy": {
+        "estimate": 0.7269049224544841,
+        "lower": 0.709054265737684,
+        "upper": 0.7462992841712296,
+        "numerator": 1078.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P1|span_precision": {
+        "estimate": 0.9652694610778443,
+        "lower": 0.9569377990430622,
+        "upper": 0.9737477989765063,
+        "numerator": 806.0,
+        "denominator": 835.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P1|span_recall": {
+        "estimate": 0.5434929197572488,
+        "lower": 0.531628532974428,
+        "upper": 0.5561571542439802,
+        "numerator": 806.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P1|span_f1": {
+        "estimate": 0.6954270923209663,
+        "lower": 0.6857136680872089,
+        "upper": 0.7053800170794193,
+        "numerator": 1612.0,
+        "denominator": 2318.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P1|locate_f1": {
+        "estimate": 0.7204486626402071,
+        "lower": 0.7090901171998734,
+        "upper": 0.7325491108975128,
+        "numerator": 1670.0,
+        "denominator": 2318.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P1|p3_linkage_top1": {
+        "estimate": 0.1111111111111111,
+        "lower": 0.0,
+        "upper": 0.2413793103448276,
+        "numerator": 3.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P1|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P2|direct_residual": {
+        "estimate": 0.33436532507739936,
+        "lower": 0.31875,
+        "upper": 0.3501577287066246,
+        "numerator": 108.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P2|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|P2|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|P2|required_unmasked": {
+        "estimate": 0.33436532507739936,
+        "lower": 0.31875,
+        "upper": 0.3501577287066246,
+        "numerator": 108.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P2|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 472.0,
+        "denominator": 472.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|P2|cell_accuracy": {
+        "estimate": 0.9271746459878625,
+        "lower": 0.9226027397260274,
+        "upper": 0.9315436241610738,
+        "numerator": 1375.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P2|span_precision": {
+        "estimate": 0.9652694610778443,
+        "lower": 0.9569377990430622,
+        "upper": 0.9737477989765063,
+        "numerator": 806.0,
+        "denominator": 835.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P2|span_recall": {
+        "estimate": 0.5434929197572488,
+        "lower": 0.531628532974428,
+        "upper": 0.5561571542439802,
+        "numerator": 806.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P2|span_f1": {
+        "estimate": 0.6954270923209663,
+        "lower": 0.6857136680872089,
+        "upper": 0.7053800170794193,
+        "numerator": 1612.0,
+        "denominator": 2318.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P2|locate_f1": {
+        "estimate": 0.7204486626402071,
+        "lower": 0.7090901171998734,
+        "upper": 0.7325491108975128,
+        "numerator": 1670.0,
+        "denominator": 2318.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P2|p3_linkage_top1": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P2|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P3|direct_residual": {
+        "estimate": 0.33436532507739936,
+        "lower": 0.31875,
+        "upper": 0.3501577287066246,
+        "numerator": 108.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P3|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|P3|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|P3|required_unmasked": {
+        "estimate": 0.474609375,
+        "lower": 0.450199203187251,
+        "upper": 0.4953275378965871,
+        "numerator": 243.0,
+        "denominator": 512.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P3|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 404.0,
+        "denominator": 404.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|P3|cell_accuracy": {
+        "estimate": 0.8361429534726905,
+        "lower": 0.8195286195286196,
+        "upper": 0.8537939042773695,
+        "numerator": 1240.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P3|span_precision": {
+        "estimate": 0.9652694610778443,
+        "lower": 0.9569377990430622,
+        "upper": 0.9737477989765063,
+        "numerator": 806.0,
+        "denominator": 835.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P3|span_recall": {
+        "estimate": 0.5434929197572488,
+        "lower": 0.531628532974428,
+        "upper": 0.5561571542439802,
+        "numerator": 806.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P3|span_f1": {
+        "estimate": 0.6954270923209663,
+        "lower": 0.6857136680872089,
+        "upper": 0.7053800170794193,
+        "numerator": 1612.0,
+        "denominator": 2318.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P3|locate_f1": {
+        "estimate": 0.7204486626402071,
+        "lower": 0.7090901171998734,
+        "upper": 0.7325491108975128,
+        "numerator": 1670.0,
+        "denominator": 2318.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P3|p3_linkage_top1": {
+        "estimate": 0.1111111111111111,
+        "lower": 0.0,
+        "upper": 0.2413793103448276,
+        "numerator": 3.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P3|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P4|direct_residual": {
+        "estimate": 0.33436532507739936,
+        "lower": 0.31875,
+        "upper": 0.3501577287066246,
+        "numerator": 108.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P4|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|P4|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|P4|required_unmasked": {
+        "estimate": 0.2864721485411141,
+        "lower": 0.27445652173913043,
+        "upper": 0.2992125984251969,
+        "numerator": 108.0,
+        "denominator": 377.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P4|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 445.0,
+        "denominator": 445.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|P4|cell_accuracy": {
+        "estimate": 0.9271746459878625,
+        "lower": 0.9226027397260274,
+        "upper": 0.9315436241610738,
+        "numerator": 1375.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P4|span_precision": {
+        "estimate": 0.9652694610778443,
+        "lower": 0.9569377990430622,
+        "upper": 0.9737477989765063,
+        "numerator": 806.0,
+        "denominator": 835.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P4|span_recall": {
+        "estimate": 0.5434929197572488,
+        "lower": 0.531628532974428,
+        "upper": 0.5561571542439802,
+        "numerator": 806.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P4|span_f1": {
+        "estimate": 0.6954270923209663,
+        "lower": 0.6857136680872089,
+        "upper": 0.7053800170794193,
+        "numerator": 1612.0,
+        "denominator": 2318.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P4|locate_f1": {
+        "estimate": 0.7204486626402071,
+        "lower": 0.7090901171998734,
+        "upper": 0.7325491108975128,
+        "numerator": 1670.0,
+        "denominator": 2318.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P4|p3_linkage_top1": {
+        "estimate": 0.1111111111111111,
+        "lower": 0.0,
+        "upper": 0.2413793103448276,
+        "numerator": 3.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P4|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P5|direct_residual": {
+        "estimate": 0.33436532507739936,
+        "lower": 0.31875,
+        "upper": 0.3501577287066246,
+        "numerator": 108.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P5|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|P5|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|P5|required_unmasked": {
+        "estimate": 0.5567010309278351,
+        "lower": 0.5376782077393075,
+        "upper": 0.5758196721311475,
+        "numerator": 270.0,
+        "denominator": 485.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P5|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 566.0,
+        "denominator": 566.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|P5|cell_accuracy": {
+        "estimate": 0.8179366149696561,
+        "lower": 0.8074828989767652,
+        "upper": 0.8277479892761395,
+        "numerator": 1213.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P5|span_precision": {
+        "estimate": 0.9652694610778443,
+        "lower": 0.9569377990430622,
+        "upper": 0.9737477989765063,
+        "numerator": 806.0,
+        "denominator": 835.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P5|span_recall": {
+        "estimate": 0.5434929197572488,
+        "lower": 0.531628532974428,
+        "upper": 0.5561571542439802,
+        "numerator": 806.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P5|span_f1": {
+        "estimate": 0.6954270923209663,
+        "lower": 0.6857136680872089,
+        "upper": 0.7053800170794193,
+        "numerator": 1612.0,
+        "denominator": 2318.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P5|locate_f1": {
+        "estimate": 0.7204486626402071,
+        "lower": 0.7090901171998734,
+        "upper": 0.7325491108975128,
+        "numerator": 1670.0,
+        "denominator": 2318.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P5|p3_linkage_top1": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|P5|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|purpose_matched|direct_residual": {
+        "estimate": 0.33436532507739936,
+        "lower": 0.31875,
+        "upper": 0.3501577287066246,
+        "numerator": 108.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|purpose_matched|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|purpose_matched|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|purpose_matched|required_unmasked": {
+        "estimate": 0.5010309278350515,
+        "lower": 0.4874476987447699,
+        "upper": 0.5139442231075697,
+        "numerator": 243.0,
+        "denominator": 485.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|purpose_matched|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 581.0,
+        "denominator": 581.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex|purpose_matched|cell_accuracy": {
+        "estimate": 0.8361429534726905,
+        "lower": 0.8278852568378919,
+        "upper": 0.8443568425404613,
+        "numerator": 1240.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|purpose_matched|span_precision": {
+        "estimate": 0.9652694610778443,
+        "lower": 0.9569377990430622,
+        "upper": 0.9737477989765063,
+        "numerator": 806.0,
+        "denominator": 835.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|purpose_matched|span_recall": {
+        "estimate": 0.5434929197572488,
+        "lower": 0.531628532974428,
+        "upper": 0.5561571542439802,
+        "numerator": 806.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|purpose_matched|span_f1": {
+        "estimate": 0.6954270923209663,
+        "lower": 0.6857136680872089,
+        "upper": 0.7053800170794193,
+        "numerator": 1612.0,
+        "denominator": 2318.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|purpose_matched|locate_f1": {
+        "estimate": 0.7204486626402071,
+        "lower": 0.7090901171998734,
+        "upper": 0.7325491108975128,
+        "numerator": 1670.0,
+        "denominator": 2318.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|purpose_matched|p3_linkage_top1": {
+        "estimate": 0.1111111111111111,
+        "lower": 0.0,
+        "upper": 0.2413793103448276,
+        "numerator": 3.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|purpose_matched|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex|purpose_matched|P5_required_unmasked": {
+        "estimate": 0.6,
+        "lower": 0.6,
+        "upper": 0.6,
+        "numerator": 81.0,
+        "denominator": 135.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|uniform_direct|direct_residual": {
+        "estimate": 0.33436532507739936,
+        "lower": 0.31875,
+        "upper": 0.3501577287066246,
+        "numerator": 108.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|uniform_direct|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|uniform_direct|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|uniform_direct|required_unmasked": {
+        "estimate": 0.33436532507739936,
+        "lower": 0.31875,
+        "upper": 0.3501577287066246,
+        "numerator": 108.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|uniform_direct|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 795.0,
+        "denominator": 795.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|uniform_direct|cell_accuracy": {
+        "estimate": 0.9271746459878625,
+        "lower": 0.9226027397260274,
+        "upper": 0.9315436241610738,
+        "numerator": 1375.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|uniform_direct|span_precision": {
+        "estimate": 0.7381738173817382,
+        "lower": 0.7067095829250453,
+        "upper": 0.7716535433070866,
+        "numerator": 671.0,
+        "denominator": 909.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|uniform_direct|span_recall": {
+        "estimate": 0.4524612272420769,
+        "lower": 0.4385243132476739,
+        "upper": 0.46724613599352943,
+        "numerator": 671.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|uniform_direct|span_f1": {
+        "estimate": 0.5610367892976589,
+        "lower": 0.5418594867480017,
+        "upper": 0.5812319140140554,
+        "numerator": 1342.0,
+        "denominator": 2392.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|uniform_direct|locate_f1": {
+        "estimate": 0.6103678929765887,
+        "lower": 0.5992570423071206,
+        "upper": 0.6219821812399234,
+        "numerator": 1460.0,
+        "denominator": 2392.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|uniform_direct|p3_linkage_top1": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|uniform_direct|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|uniform_numeric_all|direct_residual": {
+        "estimate": 0.33436532507739936,
+        "lower": 0.31875,
+        "upper": 0.3501577287066246,
+        "numerator": 108.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|uniform_numeric_all|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|uniform_numeric_all|business_masked": {
+        "estimate": 0.5327564894932015,
+        "lower": 0.5104039167686658,
+        "upper": 0.5565552699228792,
+        "numerator": 431.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|uniform_numeric_all|required_unmasked": {
+        "estimate": 0.3069306930693069,
+        "lower": 0.28795113228267,
+        "upper": 0.3254203758654797,
+        "numerator": 310.0,
+        "denominator": 1010.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|uniform_numeric_all|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 311.0,
+        "denominator": 311.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|uniform_numeric_all|cell_accuracy": {
+        "estimate": 0.7909642616318274,
+        "lower": 0.7754007098957453,
+        "upper": 0.8065376917945297,
+        "numerator": 1173.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|uniform_numeric_all|span_precision": {
+        "estimate": 0.7381738173817382,
+        "lower": 0.7067095829250453,
+        "upper": 0.7716535433070866,
+        "numerator": 671.0,
+        "denominator": 909.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|uniform_numeric_all|span_recall": {
+        "estimate": 0.4524612272420769,
+        "lower": 0.4385243132476739,
+        "upper": 0.46724613599352943,
+        "numerator": 671.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|uniform_numeric_all|span_f1": {
+        "estimate": 0.5610367892976589,
+        "lower": 0.5418594867480017,
+        "upper": 0.5812319140140554,
+        "numerator": 1342.0,
+        "denominator": 2392.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|uniform_numeric_all|locate_f1": {
+        "estimate": 0.6103678929765887,
+        "lower": 0.5992570423071206,
+        "upper": 0.6219821812399234,
+        "numerator": 1460.0,
+        "denominator": 2392.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|uniform_numeric_all|p3_linkage_top1": {
+        "estimate": 0.1111111111111111,
+        "lower": 0.0,
+        "upper": 0.2413793103448276,
+        "numerator": 3.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|uniform_numeric_all|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P1|direct_residual": {
+        "estimate": 0.33436532507739936,
+        "lower": 0.31875,
+        "upper": 0.3501577287066246,
+        "numerator": 108.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P1|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|P1|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|P1|required_unmasked": {
+        "estimate": 0.6008902077151336,
+        "lower": 0.5849056603773585,
+        "upper": 0.6155989845710109,
+        "numerator": 405.0,
+        "denominator": 674.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P1|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 176.0,
+        "denominator": 176.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|P1|cell_accuracy": {
+        "estimate": 0.7269049224544841,
+        "lower": 0.709054265737684,
+        "upper": 0.7462992841712296,
+        "numerator": 1078.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P1|span_precision": {
+        "estimate": 0.7381738173817382,
+        "lower": 0.7067095829250453,
+        "upper": 0.7716535433070866,
+        "numerator": 671.0,
+        "denominator": 909.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P1|span_recall": {
+        "estimate": 0.4524612272420769,
+        "lower": 0.4385243132476739,
+        "upper": 0.46724613599352943,
+        "numerator": 671.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P1|span_f1": {
+        "estimate": 0.5610367892976589,
+        "lower": 0.5418594867480017,
+        "upper": 0.5812319140140554,
+        "numerator": 1342.0,
+        "denominator": 2392.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P1|locate_f1": {
+        "estimate": 0.6103678929765887,
+        "lower": 0.5992570423071206,
+        "upper": 0.6219821812399234,
+        "numerator": 1460.0,
+        "denominator": 2392.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P1|p3_linkage_top1": {
+        "estimate": 0.1111111111111111,
+        "lower": 0.0,
+        "upper": 0.2413793103448276,
+        "numerator": 3.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P1|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P2|direct_residual": {
+        "estimate": 0.33436532507739936,
+        "lower": 0.31875,
+        "upper": 0.3501577287066246,
+        "numerator": 108.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P2|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|P2|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|P2|required_unmasked": {
+        "estimate": 0.33436532507739936,
+        "lower": 0.31875,
+        "upper": 0.3501577287066246,
+        "numerator": 108.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P2|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 472.0,
+        "denominator": 472.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|P2|cell_accuracy": {
+        "estimate": 0.9271746459878625,
+        "lower": 0.9226027397260274,
+        "upper": 0.9315436241610738,
+        "numerator": 1375.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P2|span_precision": {
+        "estimate": 0.7381738173817382,
+        "lower": 0.7067095829250453,
+        "upper": 0.7716535433070866,
+        "numerator": 671.0,
+        "denominator": 909.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P2|span_recall": {
+        "estimate": 0.4524612272420769,
+        "lower": 0.4385243132476739,
+        "upper": 0.46724613599352943,
+        "numerator": 671.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P2|span_f1": {
+        "estimate": 0.5610367892976589,
+        "lower": 0.5418594867480017,
+        "upper": 0.5812319140140554,
+        "numerator": 1342.0,
+        "denominator": 2392.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P2|locate_f1": {
+        "estimate": 0.6103678929765887,
+        "lower": 0.5992570423071206,
+        "upper": 0.6219821812399234,
+        "numerator": 1460.0,
+        "denominator": 2392.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P2|p3_linkage_top1": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P2|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P3|direct_residual": {
+        "estimate": 0.33436532507739936,
+        "lower": 0.31875,
+        "upper": 0.3501577287066246,
+        "numerator": 108.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P3|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|P3|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|P3|required_unmasked": {
+        "estimate": 0.474609375,
+        "lower": 0.450199203187251,
+        "upper": 0.4953275378965871,
+        "numerator": 243.0,
+        "denominator": 512.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P3|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 404.0,
+        "denominator": 404.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|P3|cell_accuracy": {
+        "estimate": 0.8361429534726905,
+        "lower": 0.8195286195286196,
+        "upper": 0.8537939042773695,
+        "numerator": 1240.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P3|span_precision": {
+        "estimate": 0.7381738173817382,
+        "lower": 0.7067095829250453,
+        "upper": 0.7716535433070866,
+        "numerator": 671.0,
+        "denominator": 909.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P3|span_recall": {
+        "estimate": 0.4524612272420769,
+        "lower": 0.4385243132476739,
+        "upper": 0.46724613599352943,
+        "numerator": 671.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P3|span_f1": {
+        "estimate": 0.5610367892976589,
+        "lower": 0.5418594867480017,
+        "upper": 0.5812319140140554,
+        "numerator": 1342.0,
+        "denominator": 2392.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P3|locate_f1": {
+        "estimate": 0.6103678929765887,
+        "lower": 0.5992570423071206,
+        "upper": 0.6219821812399234,
+        "numerator": 1460.0,
+        "denominator": 2392.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P3|p3_linkage_top1": {
+        "estimate": 0.1111111111111111,
+        "lower": 0.0,
+        "upper": 0.2413793103448276,
+        "numerator": 3.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P3|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P4|direct_residual": {
+        "estimate": 0.33436532507739936,
+        "lower": 0.31875,
+        "upper": 0.3501577287066246,
+        "numerator": 108.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P4|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|P4|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|P4|required_unmasked": {
+        "estimate": 0.2864721485411141,
+        "lower": 0.27445652173913043,
+        "upper": 0.2992125984251969,
+        "numerator": 108.0,
+        "denominator": 377.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P4|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 445.0,
+        "denominator": 445.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|P4|cell_accuracy": {
+        "estimate": 0.9271746459878625,
+        "lower": 0.9226027397260274,
+        "upper": 0.9315436241610738,
+        "numerator": 1375.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P4|span_precision": {
+        "estimate": 0.7381738173817382,
+        "lower": 0.7067095829250453,
+        "upper": 0.7716535433070866,
+        "numerator": 671.0,
+        "denominator": 909.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P4|span_recall": {
+        "estimate": 0.4524612272420769,
+        "lower": 0.4385243132476739,
+        "upper": 0.46724613599352943,
+        "numerator": 671.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P4|span_f1": {
+        "estimate": 0.5610367892976589,
+        "lower": 0.5418594867480017,
+        "upper": 0.5812319140140554,
+        "numerator": 1342.0,
+        "denominator": 2392.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P4|locate_f1": {
+        "estimate": 0.6103678929765887,
+        "lower": 0.5992570423071206,
+        "upper": 0.6219821812399234,
+        "numerator": 1460.0,
+        "denominator": 2392.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P4|p3_linkage_top1": {
+        "estimate": 0.1111111111111111,
+        "lower": 0.0,
+        "upper": 0.2413793103448276,
+        "numerator": 3.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P4|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P5|direct_residual": {
+        "estimate": 0.33436532507739936,
+        "lower": 0.31875,
+        "upper": 0.3501577287066246,
+        "numerator": 108.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P5|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|P5|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|P5|required_unmasked": {
+        "estimate": 0.5567010309278351,
+        "lower": 0.5376782077393075,
+        "upper": 0.5758196721311475,
+        "numerator": 270.0,
+        "denominator": 485.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P5|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 566.0,
+        "denominator": 566.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|P5|cell_accuracy": {
+        "estimate": 0.8179366149696561,
+        "lower": 0.8074828989767652,
+        "upper": 0.8277479892761395,
+        "numerator": 1213.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P5|span_precision": {
+        "estimate": 0.7381738173817382,
+        "lower": 0.7067095829250453,
+        "upper": 0.7716535433070866,
+        "numerator": 671.0,
+        "denominator": 909.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P5|span_recall": {
+        "estimate": 0.4524612272420769,
+        "lower": 0.4385243132476739,
+        "upper": 0.46724613599352943,
+        "numerator": 671.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P5|span_f1": {
+        "estimate": 0.5610367892976589,
+        "lower": 0.5418594867480017,
+        "upper": 0.5812319140140554,
+        "numerator": 1342.0,
+        "denominator": 2392.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P5|locate_f1": {
+        "estimate": 0.6103678929765887,
+        "lower": 0.5992570423071206,
+        "upper": 0.6219821812399234,
+        "numerator": 1460.0,
+        "denominator": 2392.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P5|p3_linkage_top1": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|P5|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|purpose_matched|direct_residual": {
+        "estimate": 0.33436532507739936,
+        "lower": 0.31875,
+        "upper": 0.3501577287066246,
+        "numerator": 108.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|purpose_matched|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|purpose_matched|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|purpose_matched|required_unmasked": {
+        "estimate": 0.5010309278350515,
+        "lower": 0.4874476987447699,
+        "upper": 0.5139442231075697,
+        "numerator": 243.0,
+        "denominator": 485.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|purpose_matched|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 581.0,
+        "denominator": 581.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "korean_num_norm_regex_raw|purpose_matched|cell_accuracy": {
+        "estimate": 0.8361429534726905,
+        "lower": 0.8278852568378919,
+        "upper": 0.8443568425404613,
+        "numerator": 1240.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|purpose_matched|span_precision": {
+        "estimate": 0.7381738173817382,
+        "lower": 0.7067095829250453,
+        "upper": 0.7716535433070866,
+        "numerator": 671.0,
+        "denominator": 909.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|purpose_matched|span_recall": {
+        "estimate": 0.4524612272420769,
+        "lower": 0.4385243132476739,
+        "upper": 0.46724613599352943,
+        "numerator": 671.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|purpose_matched|span_f1": {
+        "estimate": 0.5610367892976589,
+        "lower": 0.5418594867480017,
+        "upper": 0.5812319140140554,
+        "numerator": 1342.0,
+        "denominator": 2392.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|purpose_matched|locate_f1": {
+        "estimate": 0.6103678929765887,
+        "lower": 0.5992570423071206,
+        "upper": 0.6219821812399234,
+        "numerator": 1460.0,
+        "denominator": 2392.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|purpose_matched|p3_linkage_top1": {
+        "estimate": 0.1111111111111111,
+        "lower": 0.0,
+        "upper": 0.2413793103448276,
+        "numerator": 3.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|purpose_matched|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "korean_num_norm_regex_raw|purpose_matched|P5_required_unmasked": {
+        "estimate": 0.6,
+        "lower": 0.6,
+        "upper": 0.6,
+        "numerator": 81.0,
+        "denominator": 135.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "purpose_policy_oracle|uniform_direct|direct_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|uniform_direct|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|uniform_direct|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|uniform_direct|required_unmasked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|uniform_direct|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 795.0,
+        "denominator": 795.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|uniform_direct|cell_accuracy": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|uniform_direct|span_precision": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|uniform_direct|span_recall": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|uniform_direct|span_f1": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 2966.0,
+        "denominator": 2966.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|uniform_direct|locate_f1": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 2966.0,
+        "denominator": 2966.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|uniform_direct|p3_linkage_top1": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "purpose_policy_oracle|uniform_direct|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "purpose_policy_oracle|uniform_numeric_all|direct_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|uniform_numeric_all|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|uniform_numeric_all|business_masked": {
+        "estimate": 0.7490729295426453,
+        "lower": 0.73855380630328,
+        "upper": 0.7595572877274526,
+        "numerator": 606.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "purpose_policy_oracle|uniform_numeric_all|required_unmasked": {
+        "estimate": 0.026732673267326732,
+        "lower": 0.02056807051909892,
+        "upper": 0.03272413091800724,
+        "numerator": 27.0,
+        "denominator": 1010.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "purpose_policy_oracle|uniform_numeric_all|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 311.0,
+        "denominator": 311.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|uniform_numeric_all|cell_accuracy": {
+        "estimate": 0.9817936614969656,
+        "lower": 0.9775204359673024,
+        "upper": 0.9860834990059643,
+        "numerator": 1456.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "purpose_policy_oracle|uniform_numeric_all|span_precision": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|uniform_numeric_all|span_recall": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|uniform_numeric_all|span_f1": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 2966.0,
+        "denominator": 2966.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|uniform_numeric_all|locate_f1": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 2966.0,
+        "denominator": 2966.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|uniform_numeric_all|p3_linkage_top1": {
+        "estimate": 0.1111111111111111,
+        "lower": 0.0,
+        "upper": 0.2413793103448276,
+        "numerator": 3.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "purpose_policy_oracle|uniform_numeric_all|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "purpose_policy_oracle|P1|direct_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P1|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P1|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P1|required_unmasked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 674.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P1|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 176.0,
+        "denominator": 176.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P1|cell_accuracy": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P1|span_precision": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P1|span_recall": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P1|span_f1": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 2966.0,
+        "denominator": 2966.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P1|locate_f1": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 2966.0,
+        "denominator": 2966.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P1|p3_linkage_top1": {
+        "estimate": 0.037037037037037035,
+        "lower": 0.0,
+        "upper": 0.125,
+        "numerator": 1.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "purpose_policy_oracle|P1|p3_linkage_top5": {
+        "estimate": 0.1111111111111111,
+        "lower": 0.0,
+        "upper": 0.25,
+        "numerator": 3.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "purpose_policy_oracle|P2|direct_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P2|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P2|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P2|required_unmasked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P2|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 472.0,
+        "denominator": 472.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P2|cell_accuracy": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P2|span_precision": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P2|span_recall": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P2|span_f1": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 2966.0,
+        "denominator": 2966.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P2|locate_f1": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 2966.0,
+        "denominator": 2966.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P2|p3_linkage_top1": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "purpose_policy_oracle|P2|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "purpose_policy_oracle|P3|direct_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P3|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P3|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P3|required_unmasked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 512.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P3|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 404.0,
+        "denominator": 404.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P3|cell_accuracy": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P3|span_precision": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P3|span_recall": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P3|span_f1": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 2966.0,
+        "denominator": 2966.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P3|locate_f1": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 2966.0,
+        "denominator": 2966.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P3|p3_linkage_top1": {
+        "estimate": 0.037037037037037035,
+        "lower": 0.0,
+        "upper": 0.125,
+        "numerator": 1.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "purpose_policy_oracle|P3|p3_linkage_top5": {
+        "estimate": 0.1111111111111111,
+        "lower": 0.0,
+        "upper": 0.25,
+        "numerator": 3.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "purpose_policy_oracle|P4|direct_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P4|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P4|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P4|required_unmasked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 377.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P4|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 445.0,
+        "denominator": 445.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P4|cell_accuracy": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P4|span_precision": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P4|span_recall": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P4|span_f1": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 2966.0,
+        "denominator": 2966.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P4|locate_f1": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 2966.0,
+        "denominator": 2966.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P4|p3_linkage_top1": {
+        "estimate": 0.1111111111111111,
+        "lower": 0.0,
+        "upper": 0.2413793103448276,
+        "numerator": 3.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "purpose_policy_oracle|P4|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "purpose_policy_oracle|P5|direct_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P5|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P5|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P5|required_unmasked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 485.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P5|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 566.0,
+        "denominator": 566.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P5|cell_accuracy": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P5|span_precision": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P5|span_recall": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P5|span_f1": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 2966.0,
+        "denominator": 2966.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P5|locate_f1": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 2966.0,
+        "denominator": 2966.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|P5|p3_linkage_top1": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "purpose_policy_oracle|P5|p3_linkage_top5": {
+        "estimate": 0.6666666666666666,
+        "lower": 0.4782608695652174,
+        "upper": 0.8387096774193549,
+        "numerator": 18.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "purpose_policy_oracle|purpose_matched|direct_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|purpose_matched|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|purpose_matched|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|purpose_matched|required_unmasked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 485.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|purpose_matched|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 581.0,
+        "denominator": 581.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|purpose_matched|cell_accuracy": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|purpose_matched|span_precision": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|purpose_matched|span_recall": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 1483.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|purpose_matched|span_f1": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 2966.0,
+        "denominator": 2966.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|purpose_matched|locate_f1": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 2966.0,
+        "denominator": 2966.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "purpose_policy_oracle|purpose_matched|p3_linkage_top1": {
+        "estimate": 0.037037037037037035,
+        "lower": 0.0,
+        "upper": 0.125,
+        "numerator": 1.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "purpose_policy_oracle|purpose_matched|p3_linkage_top5": {
+        "estimate": 0.1111111111111111,
+        "lower": 0.0,
+        "upper": 0.25,
+        "numerator": 3.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "purpose_policy_oracle|purpose_matched|P5_required_unmasked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 135.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.12770286761543237,
+          "n_clusters": 27
+        }
+      },
+      "gemma4:12b_cascade|purpose_matched|direct_residual": {
+        "estimate": 0.006191950464396285,
+        "lower": 0.0,
+        "upper": 0.015772870662460567,
+        "numerator": 2.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:12b_cascade|purpose_matched|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "gemma4:12b_cascade|purpose_matched|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "gemma4:12b_cascade|purpose_matched|required_unmasked": {
+        "estimate": 0.1154639175257732,
+        "lower": 0.08921062716388721,
+        "upper": 0.14256198347107438,
+        "numerator": 56.0,
+        "denominator": 485.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:12b_cascade|purpose_matched|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 581.0,
+        "denominator": 581.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "gemma4:12b_cascade|purpose_matched|cell_accuracy": {
+        "estimate": 0.9622387053270398,
+        "lower": 0.9536464517778218,
+        "upper": 0.9707088661006779,
+        "numerator": 1427.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:12b_cascade|purpose_matched|span_precision": {
+        "estimate": 0.9478476821192053,
+        "lower": 0.9369951534733441,
+        "upper": 0.9585105098273802,
+        "numerator": 1145.0,
+        "denominator": 1208.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:12b_cascade|purpose_matched|span_recall": {
+        "estimate": 0.7720836142953472,
+        "lower": 0.761808367071525,
+        "upper": 0.7818930041152263,
+        "numerator": 1145.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:12b_cascade|purpose_matched|span_f1": {
+        "estimate": 0.8509847640282423,
+        "lower": 0.8451541032305978,
+        "upper": 0.8567197334320622,
+        "numerator": 2290.0,
+        "denominator": 2691.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:12b_cascade|purpose_matched|locate_f1": {
+        "estimate": 0.8755109624674842,
+        "lower": 0.8697588126159554,
+        "upper": 0.8809698750918442,
+        "numerator": 2356.0,
+        "denominator": 2691.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:12b_cascade|purpose_matched|p3_linkage_top1": {
+        "estimate": 0.037037037037037035,
+        "lower": 0.0,
+        "upper": 0.125,
+        "numerator": 1.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "gemma4:12b_cascade|purpose_matched|p3_linkage_top5": {
+        "estimate": 0.1111111111111111,
+        "lower": 0.0,
+        "upper": 0.25,
+        "numerator": 3.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "gemma4:12b_cascade|purpose_matched|P5_required_unmasked": {
+        "estimate": 0.4,
+        "lower": 0.4,
+        "upper": 0.4,
+        "numerator": 54.0,
+        "denominator": 135.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "gemma4:12b_llm_only|purpose_matched|direct_residual": {
+        "estimate": 0.0030959752321981426,
+        "lower": 0.0,
+        "upper": 0.009523809523809525,
+        "numerator": 1.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:12b_llm_only|purpose_matched|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "gemma4:12b_llm_only|purpose_matched|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "gemma4:12b_llm_only|purpose_matched|required_unmasked": {
+        "estimate": 0.09690721649484536,
+        "lower": 0.07024705468612626,
+        "upper": 0.12396736209097628,
+        "numerator": 47.0,
+        "denominator": 485.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:12b_llm_only|purpose_matched|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 581.0,
+        "denominator": 581.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "gemma4:12b_llm_only|purpose_matched|cell_accuracy": {
+        "estimate": 0.9683074848280513,
+        "lower": 0.959541469993257,
+        "upper": 0.9770734996628456,
+        "numerator": 1436.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:12b_llm_only|purpose_matched|span_precision": {
+        "estimate": 0.9317607413647851,
+        "lower": 0.9182338511856092,
+        "upper": 0.9449154365646606,
+        "numerator": 1106.0,
+        "denominator": 1187.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:12b_llm_only|purpose_matched|span_recall": {
+        "estimate": 0.7457855697909642,
+        "lower": 0.7295636066603659,
+        "upper": 0.7613254225828262,
+        "numerator": 1106.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:12b_llm_only|purpose_matched|span_f1": {
+        "estimate": 0.8284644194756554,
+        "lower": 0.8175292784284095,
+        "upper": 0.8390032698162138,
+        "numerator": 2212.0,
+        "denominator": 2670.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:12b_llm_only|purpose_matched|locate_f1": {
+        "estimate": 0.851685393258427,
+        "lower": 0.8405136956444804,
+        "upper": 0.8627454549347953,
+        "numerator": 2274.0,
+        "denominator": 2670.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:12b_llm_only|purpose_matched|p3_linkage_top1": {
+        "estimate": 0.037037037037037035,
+        "lower": 0.0,
+        "upper": 0.125,
+        "numerator": 1.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "gemma4:12b_llm_only|purpose_matched|p3_linkage_top5": {
+        "estimate": 0.1111111111111111,
+        "lower": 0.0,
+        "upper": 0.25,
+        "numerator": 3.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "gemma4:12b_llm_only|purpose_matched|P5_required_unmasked": {
+        "estimate": 0.34074074074074073,
+        "lower": 0.2833333333333333,
+        "upper": 0.38620689655172413,
+        "numerator": 46.0,
+        "denominator": 135.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "gemma4:26b_cascade|purpose_matched|direct_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "gemma4:26b_cascade|purpose_matched|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "gemma4:26b_cascade|purpose_matched|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "gemma4:26b_cascade|purpose_matched|required_unmasked": {
+        "estimate": 0.11134020618556702,
+        "lower": 0.08416496859264748,
+        "upper": 0.13934426229508196,
+        "numerator": 54.0,
+        "denominator": 485.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:26b_cascade|purpose_matched|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 581.0,
+        "denominator": 581.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "gemma4:26b_cascade|purpose_matched|cell_accuracy": {
+        "estimate": 0.9635873229939312,
+        "lower": 0.9547565363100959,
+        "upper": 0.9721300597213006,
+        "numerator": 1429.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:26b_cascade|purpose_matched|span_precision": {
+        "estimate": 0.9468937875751503,
+        "lower": 0.9337410805300713,
+        "upper": 0.9594861660079052,
+        "numerator": 945.0,
+        "denominator": 998.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:26b_cascade|purpose_matched|span_recall": {
+        "estimate": 0.6372218476062036,
+        "lower": 0.6061219301279834,
+        "upper": 0.6686669684775318,
+        "numerator": 945.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:26b_cascade|purpose_matched|span_f1": {
+        "estimate": 0.7617896009673518,
+        "lower": 0.7367552333333999,
+        "upper": 0.7862782775727284,
+        "numerator": 1890.0,
+        "denominator": 2481.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:26b_cascade|purpose_matched|locate_f1": {
+        "estimate": 0.7891979040709391,
+        "lower": 0.7663926786369131,
+        "upper": 0.8112391799022578,
+        "numerator": 1958.0,
+        "denominator": 2481.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:26b_cascade|purpose_matched|p3_linkage_top1": {
+        "estimate": 0.037037037037037035,
+        "lower": 0.0,
+        "upper": 0.125,
+        "numerator": 1.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "gemma4:26b_cascade|purpose_matched|p3_linkage_top5": {
+        "estimate": 0.1111111111111111,
+        "lower": 0.0,
+        "upper": 0.25,
+        "numerator": 3.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "gemma4:26b_cascade|purpose_matched|P5_required_unmasked": {
+        "estimate": 0.4,
+        "lower": 0.4,
+        "upper": 0.4,
+        "numerator": 54.0,
+        "denominator": 135.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "gemma4:26b_llm_only|purpose_matched|direct_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "gemma4:26b_llm_only|purpose_matched|numeral_residual": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "gemma4:26b_llm_only|purpose_matched|business_masked": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "numerator": 0.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.0,
+          "upper": 0.07870510040684309,
+          "n_clusters": 45
+        }
+      },
+      "gemma4:26b_llm_only|purpose_matched|required_unmasked": {
+        "estimate": 0.09072164948453608,
+        "lower": 0.06374501992031872,
+        "upper": 0.11864406779661017,
+        "numerator": 44.0,
+        "denominator": 485.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:26b_llm_only|purpose_matched|essential_retention": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "numerator": 581.0,
+        "denominator": 581.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0,
+        "exact_cluster_bound": {
+          "lower": 0.9212948995931569,
+          "upper": 1.0,
+          "n_clusters": 45
+        }
+      },
+      "gemma4:26b_llm_only|purpose_matched|cell_accuracy": {
+        "estimate": 0.9703304113283884,
+        "lower": 0.9614855570839065,
+        "upper": 0.9788359788359788,
+        "numerator": 1439.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:26b_llm_only|purpose_matched|span_precision": {
+        "estimate": 0.9182156133828996,
+        "lower": 0.906046511627907,
+        "upper": 0.9299242424242424,
+        "numerator": 988.0,
+        "denominator": 1076.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:26b_llm_only|purpose_matched|span_recall": {
+        "estimate": 0.6662171274443696,
+        "lower": 0.6466255804782256,
+        "upper": 0.6855600539811066,
+        "numerator": 988.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:26b_llm_only|purpose_matched|span_f1": {
+        "estimate": 0.7721766314966784,
+        "lower": 0.7566919037019717,
+        "upper": 0.7868852459016393,
+        "numerator": 1976.0,
+        "denominator": 2559.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:26b_llm_only|purpose_matched|locate_f1": {
+        "estimate": 0.8190699491989059,
+        "lower": 0.804897073081428,
+        "upper": 0.8326848249027238,
+        "numerator": 2096.0,
+        "denominator": 2559.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "gemma4:26b_llm_only|purpose_matched|p3_linkage_top1": {
+        "estimate": 0.037037037037037035,
+        "lower": 0.0,
+        "upper": 0.125,
+        "numerator": 1.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "gemma4:26b_llm_only|purpose_matched|p3_linkage_top5": {
+        "estimate": 0.1111111111111111,
+        "lower": 0.0,
+        "upper": 0.25,
+        "numerator": 3.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "gemma4:26b_llm_only|purpose_matched|P5_required_unmasked": {
+        "estimate": 0.32592592592592595,
+        "lower": 0.26153846153846155,
+        "upper": 0.3826086956521739,
+        "numerator": 44.0,
+        "denominator": 135.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "llama3.1:8b_llm_only|purpose_matched|direct_residual": {
+        "estimate": 0.5046439628482973,
+        "lower": 0.44999620060790274,
+        "upper": 0.562111801242236,
+        "numerator": 163.0,
+        "denominator": 323.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "llama3.1:8b_llm_only|purpose_matched|numeral_residual": {
+        "estimate": 0.3592814371257485,
+        "lower": 0.29012345679012347,
+        "upper": 0.4353013352580295,
+        "numerator": 60.0,
+        "denominator": 167.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "llama3.1:8b_llm_only|purpose_matched|business_masked": {
+        "estimate": 0.0173053152039555,
+        "lower": 0.00875,
+        "upper": 0.0266497461928934,
+        "numerator": 14.0,
+        "denominator": 809.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "llama3.1:8b_llm_only|purpose_matched|required_unmasked": {
+        "estimate": 0.5876288659793815,
+        "lower": 0.5249974066390042,
+        "upper": 0.6497892430687233,
+        "numerator": 285.0,
+        "denominator": 485.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "llama3.1:8b_llm_only|purpose_matched|essential_retention": {
+        "estimate": 0.9793459552495697,
+        "lower": 0.9690721649484536,
+        "upper": 0.9891131559362311,
+        "numerator": 569.0,
+        "denominator": 581.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "llama3.1:8b_llm_only|purpose_matched|cell_accuracy": {
+        "estimate": 0.7983816587997303,
+        "lower": 0.7764128737633339,
+        "upper": 0.8210461081654488,
+        "numerator": 1184.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "llama3.1:8b_llm_only|purpose_matched|span_precision": {
+        "estimate": 0.6397849462365591,
+        "lower": 0.5953235906258271,
+        "upper": 0.6850102347263518,
+        "numerator": 357.0,
+        "denominator": 558.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "llama3.1:8b_llm_only|purpose_matched|span_recall": {
+        "estimate": 0.24072825354012137,
+        "lower": 0.21908571962012618,
+        "upper": 0.26052174677553364,
+        "numerator": 357.0,
+        "denominator": 1483.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "llama3.1:8b_llm_only|purpose_matched|span_f1": {
+        "estimate": 0.349828515433611,
+        "lower": 0.324078045227126,
+        "upper": 0.3727672073586991,
+        "numerator": 714.0,
+        "denominator": 2041.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "llama3.1:8b_llm_only|purpose_matched|locate_f1": {
+        "estimate": 0.4429201371876531,
+        "lower": 0.4079800498753117,
+        "upper": 0.47457667744608933,
+        "numerator": 904.0,
+        "denominator": 2041.0,
+        "clusters_with_data": 45,
+        "undefined_replicates": 0
+      },
+      "llama3.1:8b_llm_only|purpose_matched|p3_linkage_top1": {
+        "estimate": 0.4074074074074074,
+        "lower": 0.22580645161290322,
+        "upper": 0.6,
+        "numerator": 11.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "llama3.1:8b_llm_only|purpose_matched|p3_linkage_top5": {
+        "estimate": 0.4444444444444444,
+        "lower": 0.25925925925925924,
+        "upper": 0.6363636363636364,
+        "numerator": 12.0,
+        "denominator": 27.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      },
+      "llama3.1:8b_llm_only|purpose_matched|P5_required_unmasked": {
+        "estimate": 0.8074074074074075,
+        "lower": 0.8,
+        "upper": 0.825,
+        "numerator": 109.0,
+        "denominator": 135.0,
+        "clusters_with_data": 27,
+        "undefined_replicates": 0
+      }
+    },
+    "contrasts": {
+      "direct_residual: regex - normalizer": {
+        "a": "regex_baseline|uniform_direct|direct_residual",
+        "b": "korean_num_norm_regex|uniform_direct|direct_residual",
+        "estimate": 0.6099071207430341,
+        "lower": 0.5779816513761468,
+        "upper": 0.6394984326018809,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "numeral_residual: regex - normalizer": {
+        "a": "regex_baseline|uniform_direct|numeral_residual",
+        "b": "korean_num_norm_regex|uniform_direct|numeral_residual",
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "locate_f1: normalizer - regex": {
+        "a": "korean_num_norm_regex|uniform_direct|locate_f1",
+        "b": "regex_baseline|uniform_direct|locate_f1",
+        "estimate": 0.6964646519806469,
+        "lower": 0.6794249230716323,
+        "upper": 0.7132950584982805,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "locate_f1: normalizer - guard-off ablation": {
+        "a": "korean_num_norm_regex|uniform_direct|locate_f1",
+        "b": "korean_num_norm_regex_raw|uniform_direct|locate_f1",
+        "estimate": 0.11008076966361846,
+        "lower": 0.09451297013027758,
+        "upper": 0.12526030251305642,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "business_masked (normalizer): uniform_numeric_all - purpose_matched": {
+        "a": "korean_num_norm_regex|uniform_numeric_all|business_masked",
+        "b": "korean_num_norm_regex|purpose_matched|business_masked",
+        "estimate": 0.6996291718170581,
+        "lower": 0.6938775510204082,
+        "upper": 0.7049576783555018,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "P3 linkage top-1 under P3: regex - normalizer": {
+        "a": "regex_baseline|P3|p3_linkage_top1",
+        "b": "korean_num_norm_regex|P3|p3_linkage_top1",
+        "estimate": 0.5555555555555556,
+        "lower": 0.36666666666666664,
+        "upper": 0.7407407407407407,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "P3 linkage top-1 under P3: normalizer - oracle": {
+        "a": "korean_num_norm_regex|P3|p3_linkage_top1",
+        "b": "purpose_policy_oracle|P3|p3_linkage_top1",
+        "estimate": 0.07407407407407407,
+        "lower": 0.0,
+        "upper": 0.18518518518518517,
+        "undefined_replicates": 0,
+        "excludes_zero": false
+      },
+      "P3 linkage top-1 (normalizer): uniform_direct - P3": {
+        "a": "korean_num_norm_regex|uniform_direct|p3_linkage_top1",
+        "b": "korean_num_norm_regex|P3|p3_linkage_top1",
+        "estimate": 0.5555555555555556,
+        "lower": 0.36666666666666664,
+        "upper": 0.7407407407407407,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "direct_residual: gemma4:12b_cascade - normalizer": {
+        "a": "gemma4:12b_cascade|purpose_matched|direct_residual",
+        "b": "korean_num_norm_regex|purpose_matched|direct_residual",
+        "estimate": -0.32817337461300305,
+        "lower": -0.3448275862068966,
+        "upper": -0.311727392977393,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "span_f1: gemma4:12b_cascade - normalizer": {
+        "a": "gemma4:12b_cascade|purpose_matched|span_f1",
+        "b": "korean_num_norm_regex|purpose_matched|span_f1",
+        "estimate": 0.15555767170727597,
+        "lower": 0.1455065759987772,
+        "upper": 0.16564292109299994,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "direct_residual: gemma4:12b_llm_only - normalizer": {
+        "a": "gemma4:12b_llm_only|purpose_matched|direct_residual",
+        "b": "korean_num_norm_regex|purpose_matched|direct_residual",
+        "estimate": -0.33126934984520123,
+        "lower": -0.34687820386435336,
+        "upper": -0.31610942249240126,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "span_f1: gemma4:12b_llm_only - normalizer": {
+        "a": "gemma4:12b_llm_only|purpose_matched|span_f1",
+        "b": "korean_num_norm_regex|purpose_matched|span_f1",
+        "estimate": 0.13303732715468908,
+        "lower": 0.1163085419894961,
+        "upper": 0.14968292956735427,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "direct_residual: gemma4:26b_cascade - normalizer": {
+        "a": "gemma4:26b_cascade|purpose_matched|direct_residual",
+        "b": "korean_num_norm_regex|purpose_matched|direct_residual",
+        "estimate": -0.33436532507739936,
+        "lower": -0.3501577287066246,
+        "upper": -0.31875,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "span_f1: gemma4:26b_cascade - normalizer": {
+        "a": "gemma4:26b_cascade|purpose_matched|span_f1",
+        "b": "korean_num_norm_regex|purpose_matched|span_f1",
+        "estimate": 0.06636250864638549,
+        "lower": 0.040390527312745124,
+        "upper": 0.09126056959726483,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "direct_residual: gemma4:26b_llm_only - normalizer": {
+        "a": "gemma4:26b_llm_only|purpose_matched|direct_residual",
+        "b": "korean_num_norm_regex|purpose_matched|direct_residual",
+        "estimate": -0.33436532507739936,
+        "lower": -0.3501577287066246,
+        "upper": -0.31875,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "span_f1: gemma4:26b_llm_only - normalizer": {
+        "a": "gemma4:26b_llm_only|purpose_matched|span_f1",
+        "b": "korean_num_norm_regex|purpose_matched|span_f1",
+        "estimate": 0.07674953917571203,
+        "lower": 0.05559153859069816,
+        "upper": 0.0966987007662651,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "direct_residual: llama3.1:8b_llm_only - normalizer": {
+        "a": "llama3.1:8b_llm_only|purpose_matched|direct_residual",
+        "b": "korean_num_norm_regex|purpose_matched|direct_residual",
+        "estimate": 0.1702786377708979,
+        "lower": 0.11479977678141902,
+        "upper": 0.22781065088757396,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      },
+      "span_f1: llama3.1:8b_llm_only - normalizer": {
+        "a": "llama3.1:8b_llm_only|purpose_matched|span_f1",
+        "b": "korean_num_norm_regex|purpose_matched|span_f1",
+        "estimate": -0.34559857688735535,
+        "lower": -0.37339628867269703,
+        "upper": -0.3202993012657325,
+        "undefined_replicates": 0,
+        "excludes_zero": true
+      }
+    }
+  }
+}
