@@ -490,3 +490,9 @@ def test_resolver_rejects_ambiguous_name_matches(tmp_path: Path):
     assert resolver.resolve("missing/dir/only.txt", json_path).name == "only.txt"
     assert resolver.methods["name_index_ambiguous_rejected"] == 1
     assert resolver.methods["name_index"] == 1
+
+
+def test_spaced_slash_pairs_are_counted():
+    views = build_views("(3)/(삼) 번과 (4) / (사) 번")
+    assert len(views.pairs) == 2
+    assert views.counts["dual_pairs_spaced_slash"] == 1

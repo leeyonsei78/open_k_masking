@@ -222,6 +222,9 @@ def build_views(raw: str) -> UtteranceViews:
     leftover = SINGLE_PAREN_RE.sub("", remainder)
     counts = {
         "dual_pairs": len(pairs),
+        "dual_pairs_spaced_slash": sum(
+            1 for match in DUAL_RE.finditer(raw) if ")/(" not in match.group(0)
+        ),
         "single_paren_groups": len(single_parens),
         "unbalanced_paren_chars": leftover.count("(") + leftover.count(")"),
         "noise_markers": len(NOISE_MARKER_RE.findall(remainder)),
@@ -500,6 +503,7 @@ def empty_pair_stats() -> dict[str, Any]:
         "digit_bucket": Counter(),
         "type_guess": Counter(),
         "bucket_by_type": Counter(),
+        "dual_pairs_spaced_slash": 0,
         "single_paren_groups": 0,
         "unbalanced_paren_chars": 0,
         "noise_markers": 0,
@@ -520,7 +524,7 @@ def add_utterance_stats(stats: dict[str, Any], raw: str, views: UtteranceViews) 
             stats["dual_pairs_without_digits"] += 1
         stats["second_paren_class"][pair.pron_class] += 1
         stats["second_paren_zero_word"] += int(pair.has_zero_word)
-    for key in ("single_paren_groups", "unbalanced_paren_chars", "noise_markers"):
+    for key in ("dual_pairs_spaced_slash", "single_paren_groups", "unbalanced_paren_chars", "noise_markers"):
         stats[key] += views.counts.get(key, 0)
     for start, end in views.protected_spelling:
         token = views.spelling[start:end]
@@ -543,6 +547,7 @@ def finalize_pair_stats(stats: Mapping[str, Any], *, rare_threshold: int = 20) -
         "digit_bucket": {bucket: stats["digit_bucket"].get(bucket, 0) for bucket in DIGIT_BUCKETS},
         "type_guess": {name: stats["type_guess"].get(name, 0) for name in TYPE_GUESSES},
         "bucket_by_type": dict(sorted(stats["bucket_by_type"].items())),
+        "dual_pairs_spaced_slash": stats["dual_pairs_spaced_slash"],
         "single_paren_groups": stats["single_paren_groups"],
         "unbalanced_paren_chars": stats["unbalanced_paren_chars"],
         "noise_markers": stats["noise_markers"],
